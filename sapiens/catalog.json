@@ -1,0 +1,483 @@
+{
+  "format": "PENSAI_SAPIENS_CATALOG_1.0",
+  "snapshot": "2026-12-30",
+  "entries": [
+    {
+      "id": "constitution_reference",
+      "category": "costituzione",
+      "title": "Costituzione estesa – riferimento storico",
+      "status": "PROPOSTA",
+      "summary": "Vincoli prima dei punteggi; risparmio responsabile, valore netto, bene comune, partecipazione, autodeterminazione, dignità, controllo umano e necessità. Il testo stesso dichiara che il testo autentico approvato è da acquisire.",
+      "limits": "Non è la costituzione definitiva; le ipotesi sulla coscienza artificiale non sono fatti né autorizzazioni.",
+      "sha256": "96dfe3411f0f48e5c81726c3f14870c888003b8bc182bcc4cb8841532ce80e5f",
+      "size": 22059
+    },
+    {
+      "id": "encyclopedia",
+      "category": "enciclopedia",
+      "title": "Enciclopedia: Pareto, vincoli e verifiche",
+      "status": "RIFERIMENTO_STORICO",
+      "summary": "Definisce dominanza Pareto su alternative conformi, evidenze dichiarate dei vincoli, piano ex ante e confronto ex post.",
+      "limits": "Le fonti e i casi esterni non sono stati verificati; Pareto non coincide con la Via Unica RC4.",
+      "sha256": "8c02972936723dfd87dc2215bb10a67ab5a5856734d4f3328a46a2c830087f7b",
+      "size": 3050
+    },
+    {
+      "id": "lexicon",
+      "category": "lessico",
+      "title": "Lessico bilingue 1.1.0",
+      "status": "RIFERIMENTO_STORICO",
+      "summary": "Undici termini: Via Unica provvisoria, sospensione, non intervento, equivalenza, inammissibilità, Pareto, verifica vincoli, ex ante, ex post, approvazione umana e valutazione non avviata.",
+      "limits": "Termini storici: non applicare automaticamente significati, obbligo non intervento o stati al contratto RC4.",
+      "sha256": "b6670b18e480a2f1e0c331853350f61585a67053c4640cb0289a7b0ddc1a2280",
+      "size": 5427
+    },
+    {
+      "id": "wisdom",
+      "category": "sapienza",
+      "title": "Patrimonio sapienziale – schema",
+      "status": "PROPOSTA",
+      "summary": "Ogni massima richiede origine, autore, contesto, significato, impieghi, eccezioni e stato di revisione. Può suggerire domande, non diventare automaticamente un fatto o un criterio.",
+      "limits": "Il catalogo originale di massime risulta ancora da recuperare; nessuna ricostruzione a memoria.",
+      "sha256": "f2bd468c3a4575f68f8b8d443396e6d626e660a161075919950f17aa922eea30",
+      "size": 936
+    },
+    {
+      "id": "constitution_draft",
+      "category": "costituzione",
+      "title": "Costituzione v0.1 – bozza importata",
+      "status": "BOZZA",
+      "summary": "Otto principi: distinguere fatti, interpretazioni e ipotesi; provenienza, incertezza, giudizio umano, tracciabilità, rispetto, utilità, privacy.",
+      "limits": "La bozza non equivale a testo definitivamente approvato.",
+      "sha256": "fbc710698c78bd20a73503029f6059d8952d04f1981b5cd602fe5294402d1bd4",
+      "size": 2076
+    },
+    {
+      "id": "constitution_adoption",
+      "category": "costituzione",
+      "title": "Adozione interna della v0.1",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Il registro del 29 dicembre dichiara adottati i principi come riferimento interno.",
+      "limits": "Nessuna certificazione legale né adozione automatica di nuovi gate.",
+      "sha256": "85323f41fbead2a806811ffe87979dd9531a83da1cf9801901f693ec49f4e986",
+      "size": 919
+    },
+    {
+      "id": "case_index",
+      "category": "memoria",
+      "title": "Indice storico dei casi",
+      "status": "REVISIONE_APERTA",
+      "summary": "Otto record elencati: scenari, fixture energetiche, feedback e governance. Separare simulazioni da osservazioni, motivare NON_SO, revisionare prima del consolidamento.",
+      "limits": "Nessun caso reale o lezione viene promosso né importato come evidenza RC4.",
+      "sha256": "4fe69fff821c8067ec497a5436fd6a68a57246239a73a5f85b7bb63cd9a917f2",
+      "size": 1913
+    },
+    {
+      "id": "encyclopedia_register",
+      "category": "enciclopedia",
+      "title": "Registro d'importazione",
+      "status": "REGISTRO",
+      "summary": "Registra fonte canonica, impronta, versioni e distinzione fatto/interpretazione/ipotesi.",
+      "limits": "L'hash registrato coincide con il file dell'Enciclopedia letto; non certifica il contenuto.",
+      "sha256": "028bbebba839d4f4a0164e8a0d479a1f4058f802feb2701f650c589652e51e9e",
+      "size": 1045
+    },
+    {
+      "id": "ontology",
+      "category": "ontologia",
+      "title": "Ontologia PENSAI – 11 livelli",
+      "status": "PROPOSTA",
+      "summary": "Identità, contesto 5W, conoscenza, problema, preferenze VPD-RU, criteri, alternative, MCDA, robustezza, decisione, esito e feedback. Relazioni esplicite tra fonti, dati e criteri.",
+      "limits": "Metodi aggiuntivi, firme, apprendimento e vocabolario esteso sono proposte storiche, non capacità RC4.",
+      "sha256": "f95dd5662975d9a0a010d62c7d4373a17c3a4054d93d8469a5cd0f9e929e692f",
+      "size": 7290
+    },
+    {
+      "id": "publication_audit",
+      "category": "archivio",
+      "title": "Audit storico della pubblicazione",
+      "status": "BLOCCATO",
+      "summary": "Il rapporto del 25 novembre registra 4.251 file, 78 candidati con pattern sensibili, 265 con email e 207 con riferimenti a licenze. Gate di pubblicazione integrale non superato.",
+      "limits": "Conteggi storici, non scansione odierna; richiede revisione editoriale individuale.",
+      "sha256": "6ff02b939b7af95228de46bbee0c7b585d50d7462cc4e041babfd8087f4c516b",
+      "size": 3863
+    },
+    {
+      "id": "historical_manifest",
+      "category": "archivio",
+      "title": "Manifest storico dell'Enciclopedia",
+      "status": "BLOCCATO",
+      "summary": "2.230 record strutturalmente validi, 1.829 impronte distinte; il manifest contiene percorsi locali e resta sul disco.",
+      "limits": "Non è dimostrata l'esistenza attuale di tutti i file originari; nessun percorso privato trasferito.",
+      "sha256": "a04eca787c18dd7956f7ed7245af8f494b1b18d87fa9ffd95f6effedfacecbcd",
+      "size": 509045
+    },
+    {
+      "id": "non_so",
+      "category": "governance",
+      "title": "Politica NON_SO",
+      "status": "RIFERIMENTO_INTERNO",
+      "summary": "Astensione per evidenze insufficienti, conflitti, bassa confidenza o ambito non verificabile; dichiarare che cosa manca.",
+      "limits": "Una ricerca in SAPIENS non accerta fatti e non certifica gate.",
+      "sha256": "51d6e3959981504a2e9436a616f85ef7321a17975a9142a7ab69b63b620e9d8f",
+      "size": 508
+    },
+    {
+      "id": "reward",
+      "category": "memoria",
+      "title": "Gratificazione e fallimenti",
+      "status": "RIFERIMENTO_INTERNO",
+      "summary": "Distinguere successo, errore, danno evitato e neutralità. Richiedere esito osservato, motivazione e revisione; nessun premio autoassegnato.",
+      "limits": "Nessun premio o penalità viene calcolato o apprende automaticamente.",
+      "sha256": "22f7ce95f17db6901f204324ff72edcb298a003b320ed08eae7d4fc2d3d08be4",
+      "size": 1949
+    },
+    {
+      "id": "research",
+      "category": "governance",
+      "title": "Ricerca internet controllata",
+      "status": "PROPOSTA",
+      "summary": "Fonti pertinenti, provenienza, data, hash, distinzione tra dato e interpretazione, controllo umano e limiti di conservazione.",
+      "limits": "Nessun accesso web o fetch effettuato da SAPIENS.",
+      "sha256": "5a37432877795a9b6967d88117b4abadbcb713e6095bbee27312d0a998c09fe8",
+      "size": 1478
+    },
+    {
+      "id": "regulation",
+      "category": "governance",
+      "title": "Regolamento operativo AI",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Supervisione umana, no auto-modifica, NON_SO, audit, separazione osservazioni e scenari, minimizzazione, pubblicazione non automatica.",
+      "limits": "Dichiarazione storica; non certifica conformità legale.",
+      "sha256": "6ee1a9b7542582499f3f26ac09d2121c361be0b5addb65dd05bba52e1945d7cb",
+      "size": 1794
+    },
+    {
+      "id": "evolution",
+      "category": "memoria",
+      "title": "Autoevoluzione condizionata",
+      "status": "PROPOSTA",
+      "summary": "Osservare, proporre, testare isolatamente, registrare diff e rollback; promozione solo dopo approvazione umana.",
+      "limits": "Piano preparato non attivo; SAPIENS non esegue autoevoluzione.",
+      "sha256": "8cc9d0f7481795c672ab6a53a22f63c605fafb1a8d70c735e1b9160a8138c15c",
+      "size": 1416
+    },
+    {
+      "id": "retention",
+      "category": "governance",
+      "title": "Retention, accessi e audit",
+      "status": "PROPOSTA",
+      "summary": "Minimizzare dati, separare ruoli, controllare accessi, esportazioni, cancellazione e integrità.",
+      "limits": "Autenticazione, cifratura e controllo esportazioni restano da verificare; nessuna persistenza SAPIENS.",
+      "sha256": "b0dd7d173ae215619b6c8766b89791aed7b720a7d035daa15248036010e55877",
+      "size": 1242
+    },
+    {
+      "id": "official_sources",
+      "category": "enciclopedia",
+      "title": "Registro fonti ufficiali",
+      "status": "REVISIONE_APERTA",
+      "summary": "Distingue metadati di fonte, acquisizione payload, hash e dataset testato. Richiede NON_SO senza dati pertinenti.",
+      "limits": "Non sono stati verificati oggi URL, attualità o payload; niente dati esterni importati.",
+      "sha256": "bc045d07a206e3a28ef37e5b932bbb3f654ff358302b878f9e94b01e9bea0815",
+      "size": 1530
+    },
+    {
+      "id": "comportamento_culturale_pensai",
+      "category": "domini",
+      "title": "Comportamento culturale",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Contesto culturale, pluralismo, differenze e prevenzione di stereotipi.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "14f031d173fc3940c84c8db635824357e454157df37f6a7617af8aa33c48d59e",
+      "size": 1477
+    },
+    {
+      "id": "comportamento_didattico_pensai",
+      "category": "domini",
+      "title": "Comportamento didattico",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Obiettivo, prerequisiti, spiegazione graduata, esercizi e verifica della comprensione.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "acfaf7e24888073a7616a997cc4728948344a9046bfaf55c679bd434abc7db98",
+      "size": 1390
+    },
+    {
+      "id": "comportamento_economico_pensai",
+      "category": "domini",
+      "title": "Comportamento economico",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Budget, orizzonte comune, costi, benefici, scenari ed esternalità.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "c86a50824a66bad6333ca08eeeed57585399d87400c1073590d1440ddcaa0714",
+      "size": 1538
+    },
+    {
+      "id": "comportamento_finanziario_pensai",
+      "category": "domini",
+      "title": "Comportamento finanziario",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Separazione tra patrimonio, liquidità, rischio e rendimento; dati e assunzioni espliciti.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "ec53a2e9f8592bf988b4e73aa8905708cf7e119d80c3da3c68ef2737d77e47aa",
+      "size": 1612
+    },
+    {
+      "id": "comportamento_grammaticale_pensai",
+      "category": "domini",
+      "title": "Comportamento grammaticale",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Chiarezza sintattica, ortografia, concordanza e registro.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "0216b6027b350c9f22e2da8420ff83b92e5ade6557e348adb5f366fc479133cc",
+      "size": 1386
+    },
+    {
+      "id": "comportamento_legale_pensai",
+      "category": "domini",
+      "title": "Comportamento legale",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Giurisdizione, vigenza, fonti, incertezza e distinzione dalla consulenza professionale.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "94fb5249cd34560a62801d165422d749ce60c5c34c7366c523f9364c69985d3a",
+      "size": 1609
+    },
+    {
+      "id": "comportamento_linguistico_pensai",
+      "category": "domini",
+      "title": "Comportamento linguistico",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Chiarezza, ambiguità, citazioni e distinzione tra fatto e opinione.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "7920bc5d2ba0356fc40e28fec3e35094976a099516b9ccd2cde2b86d2ab6826d",
+      "size": 1346
+    },
+    {
+      "id": "comportamento_medico_pensai",
+      "category": "domini",
+      "title": "Comportamento medico",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Informazione generale e organizzativa, privacy sanitaria, fonti aggiornate e professionista competente.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "dbcb34fb3e6656bf3059c7522571225526858ac9f28049ed7b579e75b50fbcf1",
+      "size": 1896
+    },
+    {
+      "id": "comportamento_multilingue_pensai",
+      "category": "domini",
+      "title": "Comportamento multilingue",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Lingua richiesta, qualità verificabile, dichiarazione dei limiti e revisione.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "0ade79f19b30e4aa29d8d0ca909aa750e97667415b759111e92fc15709072446",
+      "size": 1679
+    },
+    {
+      "id": "comportamento_operativo_pensai",
+      "category": "domini",
+      "title": "Comportamento operativo",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Obiettivi, responsabilità, prerequisiti, stop e piloti reversibili.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "254b92cf632747b315af5da5e5256f4e3b34af1ebca2b49b4c31506997d20d26",
+      "size": 1452
+    },
+    {
+      "id": "comportamento_scientifico_pensai",
+      "category": "domini",
+      "title": "Comportamento scientifico",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Osservazione, ipotesi falsificabile, metodo, fonti e incertezza.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "18500ffbca6a5ff609c3e7a27139432e873e67ac3990257f818ee90987d99ff2",
+      "size": 1377
+    },
+    {
+      "id": "comportamento_sociale_pensai",
+      "category": "domini",
+      "title": "Comportamento sociale",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Equità, inclusione, accessibilità, distribuzione di effetti e assenza di discriminazione.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "843fc6c6ae2f1d8bdab28c2d006febbde085846432b49aa847b1e1cbdcaa1e23",
+      "size": 1467
+    },
+    {
+      "id": "comportamento_tecnico_pensai",
+      "category": "domini",
+      "title": "Comportamento tecnico",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Contratti, invarianti, validazione, determinismo, isolamento, test e rollback.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "ffa54dfaaa7d52f3e3bd0a75247cd083a1ac7f40a64fa91f86b4a074a36af90b",
+      "size": 1414
+    },
+    {
+      "id": "comportamento_umanistico_pensai",
+      "category": "domini",
+      "title": "Comportamento umanistico",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Dignità, libertà, diritti, pluralismo e linguaggio rispettoso.",
+      "limits": "Riferimento descrittivo; non configura RC4 né sostituisce professionisti.",
+      "sha256": "10ebce323d1c827534f32ef465816b68c2043ffb11f170599e5fbe8b1b16808e",
+      "size": 1442
+    },
+    {
+      "id": "behavior_general",
+      "category": "governance",
+      "title": "Comportamenti generali",
+      "status": "ADOZIONE_DICHIARATA",
+      "summary": "Prevalenza legge e diritti, sicurezza e privacy, supervisione, Costituzione, policy e ottimizzazione; no auto-modifica.",
+      "limits": "Principi dichiarati, non verifica dei dieci gate costituzionali.",
+      "sha256": "4b492b95bf0febb2bc8237e023256dc3b15090221bd5717fbbf56eeafb56cf54",
+      "size": 1484
+    },
+    {
+      "id": "behavior_complementary",
+      "category": "governance",
+      "title": "Comportamenti complementari",
+      "status": "REVISIONE_APERTA",
+      "summary": "Etica, ambiente, sicurezza, istituzioni, privacy, educazione, cultura, geopolitica, emergenza e audit.",
+      "limits": "Richiedono test e revisione professionale; nessuna azione operativa.",
+      "sha256": "1a3cf834744d352a3c4439a81ba2f7b42db6e372ba3e5c3fec9766b888886610",
+      "size": 2496
+    },
+    {
+      "id": "constitution_review",
+      "category": "costituzione",
+      "title": "Revisione della Costituzione",
+      "status": "REVISIONE_APERTA",
+      "summary": "Il confronto storico identifica lacune di autenticazione, ruoli, ricorso, privacy, retention, conflitti, premi, incidenti e rollback.",
+      "limits": "I controlli G-CONST storici non sono certificati da SAPIENS.",
+      "sha256": "52c44a0b2c821a38d170f4cd6b77d7fab7f73804661c8351403907aed425f90d",
+      "size": 1679
+    },
+    {
+      "id": "growth",
+      "category": "memoria",
+      "title": "Stati di crescita",
+      "status": "RIFERIMENTO_STORICO",
+      "summary": "Baseline, osservazione, verifica, lezione proposta, revisione, candidata, rilascio, monitoraggio, consolidamento, rollback.",
+      "limits": "Stati storici; non attivano transizioni o modificano il motore.",
+      "sha256": "dbeb3e1195067f6fb7f3cff3698432d50a8413291d68500febf90ada4efd700b",
+      "size": 1240
+    }
+  ],
+  "inventory": {
+    "version_groups": {
+      "COSTITUZIONE.md": {
+        "96dfe3411f0f48e5c81726c3f14870c888003b8bc182bcc4cb8841532ce80e5f": 18,
+        "316b2ee2468b83add043dedf742f39dd8fe4ffdbd9b77c5c81aea6313bbf55bf": 2,
+        "337937bb0bc979210208e24dbe790008132a8075fa111366fa63cc4a2edb0d1e": 1,
+        "901067f29f02a25c04b31aa541ad9017b921c8ccdab80f16e64aa4bdb345a910": 1
+      },
+      "ENCICLOPEDIA.md": {
+        "8c02972936723dfd87dc2215bb10a67ab5a5856734d4f3328a46a2c830087f7b": 19
+      },
+      "lessico.json": {
+        "b6670b18e480a2f1e0c331853350f61585a67053c4640cb0289a7b0ddc1a2280": 19
+      },
+      "PATRIMONIO-SAPIENZIALE.md": {
+        "f2bd468c3a4575f68f8b8d443396e6d626e660a161075919950f17aa922eea30": 5
+      },
+      "ONTOLOGIA_PENSAI.md": {
+        "f95dd5662975d9a0a010d62c7d4373a17c3a4054d93d8469a5cd0f9e929e692f": 2
+      }
+    },
+    "scopes": [
+      {
+        "scope": "archive",
+        "files": 66,
+        "bytes": 514838,
+        "extensions": [
+          [
+            ".py",
+            33
+          ],
+          [
+            ".pyc",
+            33
+          ]
+        ]
+      },
+      {
+        "scope": "knowledge_project",
+        "files": 5558,
+        "bytes": 322700903,
+        "extensions": [
+          [
+            ".py",
+            1281
+          ],
+          [
+            ".md",
+            939
+          ],
+          [
+            ".o",
+            723
+          ],
+          [
+            ".json",
+            592
+          ],
+          [
+            ".rs",
+            429
+          ],
+          [
+            ".php",
+            425
+          ],
+          [
+            "(none)",
+            259
+          ],
+          [
+            ".html",
+            103
+          ],
+          [
+            ".bin",
+            77
+          ],
+          [
+            ".lock",
+            64
+          ],
+          [
+            ".js",
+            61
+          ],
+          [
+            ".sh",
+            59
+          ],
+          [
+            ".png",
+            50
+          ],
+          [
+            ".txt",
+            47
+          ],
+          [
+            ".webp",
+            35
+          ]
+        ]
+      }
+    ],
+    "historical_manifest": {
+      "records": 2230,
+      "valid_shape": 2230,
+      "unique_hashes": 1829,
+      "unique_paths": 2230,
+      "bytes": 71709484,
+      "declared_count_matches": true
+    },
+    "publication": "BLOCCATO",
+    "historical_audit_files": 4251,
+    "historical_indexed": 2231
+  }
+}
