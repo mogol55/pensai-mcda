@@ -1,0 +1,296 @@
+{
+  "format": "PENSAI_SAPIENS_VALIDATION_1.0",
+  "date": "2026-12-30",
+  "triage": {
+    "bytes": 42124387783,
+    "categories": {
+      "archive": 1066,
+      "office": 1511,
+      "other": 13720,
+      "text": 13361
+    },
+    "distinct_text_hashes": 6694,
+    "duplicate_text_copies": 6629,
+    "files": 29658,
+    "flags": {
+      "active_markup": 2797,
+      "encoding_unknown": 52,
+      "personal_email": 705,
+      "possible_personal_id": 15,
+      "possible_secret": 75,
+      "rights_reference": 654,
+      "source_reference": 3423
+    },
+    "format": "PENSAI_SAPIENS_TRIAGE_1.0",
+    "hashed_text_files": 13323,
+    "max_text_bytes": 2097152,
+    "publication": "BLOCKED_PENDING_EDITORIAL_REVIEW",
+    "skipped": 600,
+    "statuses": {
+      "EDITORIAL_REVIEW_REQUIRED": 10155,
+      "METADATA_ONLY": 16297,
+      "QUARANTINE": 3168,
+      "SIZE_LIMIT_REVIEW": 38
+    },
+    "text_read_bytes": 195954358,
+    "validated_knowledge": 0
+  },
+  "manifest": {
+    "bytes_read": 55045124,
+    "format": "PENSAI_SAPIENS_MANIFEST_CHECK_1.0",
+    "knowledge_verified": 0,
+    "publication": "BLOCKED_PENDING_EDITORIAL_REVIEW",
+    "records": 2230,
+    "statuses": {
+      "HASH_MATCH": 2057,
+      "MISSING": 173
+    }
+  },
+  "sources": [
+    {
+      "id": "constitution_reference",
+      "status": "HASH_MATCH",
+      "anchor_count": 2,
+      "anchors_matched": 2
+    },
+    {
+      "id": "encyclopedia",
+      "status": "HASH_MATCH",
+      "anchor_count": 3,
+      "anchors_matched": 3
+    },
+    {
+      "id": "lexicon",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "wisdom",
+      "status": "HASH_MATCH",
+      "anchor_count": 3,
+      "anchors_matched": 3
+    },
+    {
+      "id": "constitution_draft",
+      "status": "HASH_MATCH",
+      "anchor_count": 3,
+      "anchors_matched": 3
+    },
+    {
+      "id": "constitution_adoption",
+      "status": "HASH_MATCH",
+      "anchor_count": 2,
+      "anchors_matched": 2
+    },
+    {
+      "id": "case_index",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "encyclopedia_register",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "ontology",
+      "status": "HASH_MATCH",
+      "anchor_count": 3,
+      "anchors_matched": 3
+    },
+    {
+      "id": "publication_audit",
+      "status": "HASH_MATCH",
+      "anchor_count": 2,
+      "anchors_matched": 2
+    },
+    {
+      "id": "historical_manifest",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "non_so",
+      "status": "HASH_MATCH",
+      "anchor_count": 3,
+      "anchors_matched": 3
+    },
+    {
+      "id": "reward",
+      "status": "HASH_MATCH",
+      "anchor_count": 2,
+      "anchors_matched": 2
+    },
+    {
+      "id": "research",
+      "status": "HASH_MATCH",
+      "anchor_count": 2,
+      "anchors_matched": 2
+    },
+    {
+      "id": "regulation",
+      "status": "HASH_MATCH",
+      "anchor_count": 2,
+      "anchors_matched": 2
+    },
+    {
+      "id": "evolution",
+      "status": "HASH_MATCH",
+      "anchor_count": 2,
+      "anchors_matched": 2
+    },
+    {
+      "id": "retention",
+      "status": "HASH_MATCH",
+      "anchor_count": 2,
+      "anchors_matched": 2
+    },
+    {
+      "id": "official_sources",
+      "status": "HASH_MATCH",
+      "anchor_count": 3,
+      "anchors_matched": 3
+    },
+    {
+      "id": "comportamento_culturale_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_didattico_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_economico_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_finanziario_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_grammaticale_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_legale_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_linguistico_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_medico_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_multilingue_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_operativo_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_scientifico_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_sociale_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_tecnico_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "comportamento_umanistico_pensai",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "behavior_general",
+      "status": "HASH_MATCH",
+      "anchor_count": 2,
+      "anchors_matched": 2
+    },
+    {
+      "id": "behavior_complementary",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "constitution_review",
+      "status": "HASH_MATCH",
+      "anchor_count": 0,
+      "anchors_matched": 0
+    },
+    {
+      "id": "growth",
+      "status": "HASH_MATCH",
+      "anchor_count": 1,
+      "anchors_matched": 1
+    }
+  ],
+  "external": [
+    {
+      "id": "iea",
+      "status": "HTTP_RESPONSE",
+      "http": 200
+    },
+    {
+      "id": "ember",
+      "status": "HTTP_RESPONSE",
+      "http": 200
+    },
+    {
+      "id": "world_bank",
+      "status": "HTTP_RESPONSE",
+      "http": 200
+    },
+    {
+      "id": "who",
+      "status": "HTTP_RESPONSE",
+      "http": 200
+    },
+    {
+      "id": "nist",
+      "status": "HTTP_RESPONSE",
+      "http": 200
+    }
+  ],
+  "verified_external_claims": 0,
+  "publication": "BLOCKED_PENDING_EDITORIAL_REVIEW"
+}

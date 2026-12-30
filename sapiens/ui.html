@@ -596,6 +596,7 @@ function clearSapiens(){sapiensLocal=[];sapiensInventory=null;sapiensQuery="";sa
 const sapiensBase=SAPIENS.base(SAPIENS_CATALOG);
 function renderSapiens(){
  const p=panel("PENSAI SAPIENS · laboratorio",notice("Consultazione del patrimonio conoscitivo. Le schede sono sintesi con provenienza, non fonti verificate né gate RC4. Nessuna modifica alla decisione o alla memoria del motore."));
+ p.append(renderValidation());
  p.append(el("p","36 fonti documentali censite · 2.230 record del manifest storico · pubblicazione integrale bloccata.","hint"));
  const q=el("input");q.type="search";q.maxLength=160;q.id="sapiensQuery";q.value=sapiensQuery;q.setAttribute("aria-label","Cerca riferimenti SAPIENS");q.placeholder="Cerca: provenienza, Pareto, incertezza...";
  const s=el("select");s.setAttribute("aria-label","Categoria SAPIENS");
@@ -605,7 +606,7 @@ function renderSapiens(){
   sapiensQuery=q.value;sapiensCategory=s.value;output.replaceChildren();
   const r=SAPIENS.search([...sapiensBase,...sapiensLocal],sapiensQuery,sapiensCategory);
   output.append(el("p",r.status==="NON_SO"?"NON_SO · nessun riferimento pertinente nel catalogo; acquisire e verificare altre fonti.":r.entries.length+" riferimenti consultivi; non sono evidenze RC4.","hint"));
-  for(const item of r.entries){const d=el("details");d.append(el("summary",item.title+" · "+item.status),el("p",item.summary),el("p","Limite: "+item.limits,"hint"),el("p","Impronta della fonte dichiarata: "+item.sha256,"hint"));output.append(d);}
+  for(const item of r.entries){const d=el("details");d.append(el("summary",item.title+" · "+item.status),el("p",item.summary),el("p","Limite: "+item.limits,"hint"),el("p","Impronta della fonte dichiarata: "+item.sha256,"hint"),el("p",SAPIENS_VALIDATION.label(sapiensValidation,item.id),"hint"));output.append(d);}
  };
  q.addEventListener("input",update);s.addEventListener("change",update);p.append(q,s,output);update();
  p.append(connectFile("Inventario aggregato locale (JSON)",(data,hash,start)=>{
@@ -621,6 +622,61 @@ function renderSapiens(){
  },"sapiensLocalImport"));
  if(sapiensLocal.length||sapiensInventory)p.append(button("Rimuovi riferimenti locali","small",()=>{sapiensLocal=[];sapiensInventory=null;render();}));
  p.append(el("p","Non inserire dati personali. I dati locali restano in memoria della pagina, non diventano fonti RC4 e non sono conservati automaticamente.","hint"));
+ return p;
+}
+
+const SAPIENS_VALIDATION_REPORT={"format":"PENSAI_SAPIENS_VALIDATION_1.0","date":"2026-12-30","triage":{"bytes":42124387783,"categories":{"archive":1066,"office":1511,"other":13720,"text":13361},"distinct_text_hashes":6694,"duplicate_text_copies":6629,"files":29658,"flags":{"active_markup":2797,"encoding_unknown":52,"personal_email":705,"possible_personal_id":15,"possible_secret":75,"rights_reference":654,"source_reference":3423},"format":"PENSAI_SAPIENS_TRIAGE_1.0","hashed_text_files":13323,"max_text_bytes":2097152,"publication":"BLOCKED_PENDING_EDITORIAL_REVIEW","skipped":600,"statuses":{"EDITORIAL_REVIEW_REQUIRED":10155,"METADATA_ONLY":16297,"QUARANTINE":3168,"SIZE_LIMIT_REVIEW":38},"text_read_bytes":195954358,"validated_knowledge":0},"manifest":{"bytes_read":55045124,"format":"PENSAI_SAPIENS_MANIFEST_CHECK_1.0","knowledge_verified":0,"publication":"BLOCKED_PENDING_EDITORIAL_REVIEW","records":2230,"statuses":{"HASH_MATCH":2057,"MISSING":173}},"sources":[{"id":"constitution_reference","status":"HASH_MATCH","anchor_count":2,"anchors_matched":2},{"id":"encyclopedia","status":"HASH_MATCH","anchor_count":3,"anchors_matched":3},{"id":"lexicon","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"wisdom","status":"HASH_MATCH","anchor_count":3,"anchors_matched":3},{"id":"constitution_draft","status":"HASH_MATCH","anchor_count":3,"anchors_matched":3},{"id":"constitution_adoption","status":"HASH_MATCH","anchor_count":2,"anchors_matched":2},{"id":"case_index","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"encyclopedia_register","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"ontology","status":"HASH_MATCH","anchor_count":3,"anchors_matched":3},{"id":"publication_audit","status":"HASH_MATCH","anchor_count":2,"anchors_matched":2},{"id":"historical_manifest","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"non_so","status":"HASH_MATCH","anchor_count":3,"anchors_matched":3},{"id":"reward","status":"HASH_MATCH","anchor_count":2,"anchors_matched":2},{"id":"research","status":"HASH_MATCH","anchor_count":2,"anchors_matched":2},{"id":"regulation","status":"HASH_MATCH","anchor_count":2,"anchors_matched":2},{"id":"evolution","status":"HASH_MATCH","anchor_count":2,"anchors_matched":2},{"id":"retention","status":"HASH_MATCH","anchor_count":2,"anchors_matched":2},{"id":"official_sources","status":"HASH_MATCH","anchor_count":3,"anchors_matched":3},{"id":"comportamento_culturale_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_didattico_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_economico_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_finanziario_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_grammaticale_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_legale_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_linguistico_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_medico_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_multilingue_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_operativo_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_scientifico_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_sociale_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_tecnico_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"comportamento_umanistico_pensai","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"behavior_general","status":"HASH_MATCH","anchor_count":2,"anchors_matched":2},{"id":"behavior_complementary","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"constitution_review","status":"HASH_MATCH","anchor_count":0,"anchors_matched":0},{"id":"growth","status":"HASH_MATCH","anchor_count":1,"anchors_matched":1}],"external":[{"id":"iea","status":"HTTP_RESPONSE","http":200},{"id":"ember","status":"HTTP_RESPONSE","http":200},{"id":"world_bank","status":"HTTP_RESPONSE","http":200},{"id":"who","status":"HTTP_RESPONSE","http":200},{"id":"nist","status":"HTTP_RESPONSE","http":200}],"verified_external_claims":0,"publication":"BLOCKED_PENDING_EDITORIAL_REVIEW"};
+/* Observations of source integrity only, never factual attestation or authorization. */
+const SAPIENS_VALIDATION=(()=>{
+"use strict";
+const need=(v,m)=>{if(!v)throw Error("SAPIENS validation: "+m);};
+const obj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+const keys=(v,k)=>obj(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
+const num=v=>Number.isSafeInteger(v)&&v>=0;
+const sum=v=>Object.values(v).reduce((a,b)=>a+b,0);
+function counters(x,allowed){need(obj(x)&&Object.entries(x).every(([k,v])=>allowed.includes(k)&&num(v)),"invalid counters");return x;}
+function parse(report,catalog){
+ need(keys(report,["format","date","triage","manifest","sources","external","verified_external_claims","publication"])&&report.format==="PENSAI_SAPIENS_VALIDATION_1.0"&&report.date==="2026-12-30"&&report.publication==="BLOCKED_PENDING_EDITORIAL_REVIEW"&&report.verified_external_claims===0,"invalid report");
+ const m=report.manifest;
+ need(keys(m,["format","records","statuses","bytes_read","knowledge_verified","publication"])&&m.format==="PENSAI_SAPIENS_MANIFEST_CHECK_1.0"&&m.knowledge_verified===0&&m.publication===report.publication&&num(m.records)&&num(m.bytes_read),"manifest invalid");
+ need(sum(counters(m.statuses,["HASH_MATCH","MISSING","SIZE_MISMATCH","HASH_MISMATCH","INVALID_RECORD","UNSAFE_OR_UNREADABLE","LIMIT_REVIEW"]))===m.records,"manifest count mismatch");
+ const t=report.triage;
+ if(t!==null){
+  need(keys(t,["format","files","bytes","skipped","categories","statuses","flags","text_read_bytes","hashed_text_files","distinct_text_hashes","duplicate_text_copies","max_text_bytes","validated_knowledge","publication"])&&t.format==="PENSAI_SAPIENS_TRIAGE_1.0"&&t.publication===report.publication&&t.validated_knowledge===0,"triage invalid");
+  need(["files","bytes","skipped","text_read_bytes","hashed_text_files","distinct_text_hashes","duplicate_text_copies","max_text_bytes"].every(k=>num(t[k]))&&t.max_text_bytes===2097152,"triage count invalid");
+  need(sum(counters(t.categories,["text","office","archive","other"]))===t.files&&sum(counters(t.statuses,["METADATA_ONLY","SIZE_LIMIT_REVIEW","READ_ERROR_OR_CHANGED","QUARANTINE","EDITORIAL_REVIEW_REQUIRED"]))===t.files,"triage totals mismatch");
+  need(t.hashed_text_files===(t.statuses.QUARANTINE||0)+(t.statuses.EDITORIAL_REVIEW_REQUIRED||0)&&t.distinct_text_hashes+t.duplicate_text_copies===t.hashed_text_files&&t.hashed_text_files<=(t.categories.text||0),"hash count mismatch");
+  need(Object.values(counters(t.flags,["personal_email","possible_personal_id","possible_secret","rights_reference","source_reference","active_markup","encoding_unknown","binary_or_nul","json_invalid"])).every(x=>x<=t.hashed_text_files),"flag count invalid");
+ }
+ need(Array.isArray(report.sources)&&report.sources.length===catalog.length,"catalog coverage invalid");
+ const seen=new Set();
+ for(const x of report.sources){
+  need(keys(x,["id","status","anchor_count","anchors_matched"])&&catalog.some(c=>c.id===x.id)&&!seen.has(x.id)&&["HASH_MATCH","HASH_MISMATCH","MISSING","UNREADABLE"].includes(x.status)&&num(x.anchor_count)&&x.anchor_count<=20&&num(x.anchors_matched)&&x.anchors_matched<=x.anchor_count&&(x.status==="HASH_MATCH"||x.anchors_matched===0),"source check invalid");
+  seen.add(x.id);
+ }
+ need(Array.isArray(report.external)&&report.external.length===5&&new Set(report.external.map(x=>x.id)).size===5,"external checks invalid");
+ for(const x of report.external)need(keys(x,["id","status","http"])&&["iea","ember","world_bank","who","nist"].includes(x.id)&&((x.status==="HTTP_RESPONSE"&&num(x.http)&&x.http>=100&&x.http<=599)||(x.status==="UNREACHABLE"&&x.http===null)),"external status invalid");
+ return structuredClone(report);
+}
+function label(report,id){
+ const x=report.sources.find(s=>s.id===id);
+ if(!x)return "Nessun controllo documentale locale registrato.";
+ if(x.status!=="HASH_MATCH")return "Impronta non confermata: revisione obbligatoria.";
+ return "Impronta fonte confermata il "+report.date+(x.anchor_count?" · "+x.anchors_matched+"/"+x.anchor_count+" ancore testuali riscontrate":" · nessun controllo testuale mirato")+". Non è verifica del fatto o dei diritti.";
+}
+return Object.freeze({parse,label});
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=SAPIENS_VALIDATION;
+
+const sapiensValidation=SAPIENS_VALIDATION.parse(SAPIENS_VALIDATION_REPORT,sapiensBase);
+function renderValidation(){
+ const r=sapiensValidation,p=panel("Validazione documentale · snapshot "+r.date,notice("Integrità, ancore testuali e raggiungibilità non dimostrano verità, autenticità o diritti. Nessuna pubblicazione integrale; nessun gate RC4."));
+ const n=r.sources.filter(x=>x.status==="HASH_MATCH").length, a=r.sources.reduce((s,x)=>s+x.anchors_matched,0), total=r.sources.reduce((s,x)=>s+x.anchor_count,0);
+ p.append(el("p",n+"/"+r.sources.length+" impronte delle fonti confermate · "+a+"/"+total+" ancore testuali riscontrate.","hint"));
+ p.append(el("p","Manifest storico: "+(r.manifest.statuses.HASH_MATCH||0)+"/"+r.manifest.records+" impronte corrispondenti; "+(r.manifest.statuses.MISSING||0)+" mancanti.","hint"));
+ if(r.triage){const t=r.triage;p.append(el("p",t.files+" file censiti · "+t.hashed_text_files+" testi sottoposti a triage · "+(t.statuses.QUARANTINE||0)+" quarantena · "+(t.statuses.EDITORIAL_REVIEW_REQUIRED||0)+" revisione editoriale.","hint"));}
+ else p.append(el("p","Triage esteso in attesa di risultato; nessun conteggio attribuito.","hint"));
+ p.append(el("p","Fonti esterne: "+r.external.filter(x=>x.http===200).length+"/"+r.external.length+" risposte HTTP 200. Nessuna verifica semantica dei contenuti o dei dati esterni.","hint"));
  return p;
 }
 
