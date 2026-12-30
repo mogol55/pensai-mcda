@@ -1,4 +1,4 @@
-name: PENSAI security remediation candidate
+name: PENSAI RC4 frozen security and release candidate
 on:
   push:
     branches: ['security/rc4-candidate']
@@ -13,18 +13,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Resolve patched crate versions on the original supported toolchain
+      - name: Verify recovered source and committed new lockfile
         run: |
-          rustup toolchain install 1.85.0 --profile minimal
-          cargo +1.85.0 update --manifest-path operational/rust_rc2/Cargo.toml
-          cat operational/rust_rc2/Cargo.lock
-      - name: Preserve candidate lockfile for independent review
-        uses: actions/upload-artifact@v4
-        with:
-          name: rc4-proposed-lockfile
-          path: operational/rust_rc2/Cargo.lock
+          cd operational/rust_rc2
+          sha256sum -c MANIFEST.sha256
+          sha256sum Cargo.lock
       - name: Build and verify Rust and Python conformance
         run: |
+          rustup toolchain install 1.85.0 --profile minimal
           cargo +1.85.0 test --locked --all-targets --manifest-path operational/rust_rc2/Cargo.toml
           cargo +1.85.0 build --locked --release --manifest-path operational/rust_rc2/Cargo.toml
           cd operational
@@ -33,7 +29,20 @@ jobs:
           python -m unittest discover -s tests -v
           python -m playwright install --with-deps chromium
           python tests/ui_smoke.py
-      - name: RustSec audit against newly resolved candidate lockfile
+      - name: RustSec audit against committed lockfile
         run: |
           cargo install cargo-audit --version 0.23.0 --locked
           cargo audit --file operational/rust_rc2/Cargo.lock
+      - name: Package tested local Linux candidate only (omit vulnerable public demo app)
+        run: |
+          bundle="$RUNNER_TEMP/pensai-rc4-bundle"
+          mkdir -p "$bundle"
+          git archive --format=tar HEAD operational LICENSE | tar -xf - -C "$bundle"
+          rm -f "$bundle/operational/hf_demo/Dockerfile" "$bundle/operational/hf_demo/app.py"
+          install -Dm755 operational/rust_rc2/target/release/pensai-mcda "$bundle/operational/rust_rc2/target/release/pensai-mcda"
+          (cd "$bundle" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          tar -czf "$RUNNER_TEMP/pensai-rc4-linux-x86_64.tar.gz" -C "$bundle" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pensai-rc4-linux-x86_64-candidate
+          path: ${{ runner.temp }}/pensai-rc4-linux-x86_64.tar.gz

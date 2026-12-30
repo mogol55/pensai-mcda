@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PensAI MCDA 0.2 RC3</title>
+<title>PensAI MCDA 0.2 RC4</title>
 <style>
 :root{color-scheme:light;--bg:#f4f6f7;--ink:#172e35;--muted:#52666b;--line:#d6e0e2;--accent:#176c63}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -15,7 +15,7 @@ button{border:1px solid var(--accent);padding:10px 15px;border-radius:7px;backgr
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.muted{color:var(--muted);font-size:14px}.heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.result{font-size:21px;font-weight:700}.row{display:grid;grid-template-columns:minmax(90px,1fr) 4fr 90px;gap:10px;align-items:center;margin:10px 0}.track{height:13px;border-radius:6px;background:#dce7e7;overflow:hidden}.bar{height:100%;background:var(--accent)}details{margin-top:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;background:#edf3f3;padding:10px;border-radius:6px}#error{color:#973232;font-weight:600}[hidden]{display:none!important}
 </style>
 </head>
-<body><header><h1>PensAI MCDA 0.2 RC3</h1><p>Valutazione multicriterio deterministica · governance unificata</p></header>
+<body><header><h1>PensAI MCDA 0.2 RC4</h1><p>Valutazione multicriterio deterministica · governance unificata</p></header>
 <main><div class="notice"><strong>Supporto decisionale formale.</strong> Le attestazioni sono dichiarate, non verificate dal motore. L’esito non autorizza azioni. Il gate sicurezza deve essere esplicitamente superato e documentato dal responsabile umano. L’audit conserva esclusivamente metadati strutturati: non inserire dati personali.</div>
 <section><h2>Problema decisionale</h2><div class="grid"><label>Titolo<input id="title"></label><label>Obiettivo<input id="objective"></label><label>Scadenza (solo validazione)<input id="deadline" type="date"></label><label>Priorità<select id="priority"><option value="LOW">Bassa</option><option value="MEDIUM" selected>Media</option><option value="HIGH">Alta</option><option value="CRITICAL">Critica</option></select></label><label>ID pseudonimo proponente<input id="proposer" placeholder="PROPOSER_1"></label></div></section>
 <section><h2>Policy</h2><div class="grid"><label>Versione policy<input id="policy" value="0.2.0"></label><label>Soglia minima (0–1)<input id="threshold" type="number" min="0" max="1" step="any" placeholder="Obbligatoria"></label></div></section>

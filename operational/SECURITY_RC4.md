@@ -1,0 +1,4 @@
+# RC4 security remediation candidate
+The frozen RC3 revision and original Rust manifest remain untouched. RustSec scan of RC3 identified three serde_json and two tiny_http advisories; the candidate requests patched versions 1.0.157 and 0.12.2, respectively. The new lockfile was produced by the original Rust 1.85 toolchain in run 52751850687 and retrieved via its SHA-256-verified artifact. No mathematical or governance source changes; software version bumped to 0.2.0rc4 and new isolated audit filename. The prior README/release gate/runbook history pertains to RC3, not RC4 certification.
+
+NO-GO until the committed RC4 lockfile audit, build, conformance, browser and operator checks pass. The separate Gradio demo candidate remains NO-GO (known vulnerabilities), not part of local runtime and not to be published. Package is an experimental local candidate, not independently certified for high-impact decisions.

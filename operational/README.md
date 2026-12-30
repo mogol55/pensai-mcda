@@ -1,4 +1,4 @@
-# PENSAI MCDA 0.2 RC3 — candidato di rilascio
+# PENSAI MCDA 0.2 RC4 — candidato di rilascio
 
 **NO-GO per l'uso operativo non validato.** Candidato separato dalla baseline congelata.
 La governance Python resta l'autorità formale; il motore Rust RC2 effettua la verifica indipendente
