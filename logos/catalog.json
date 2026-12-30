@@ -1,0 +1,1585 @@
+{
+  "format": "PENSAI_LOGOS_1.0",
+  "source": {
+    "hashes": {
+      "DIZIONARIO_TERMINOLOGICO_IT_EN.json": "52a06ab8ce9a43a35a4d105b6a57b2fe561df6e6b87059c04863822f590db990",
+      "TERM_CODE_LOCK.json": "d21ad4320d4b662f769f093f6a753dcd885e6fdfe7f663f53fa973cd0af45616",
+      "SCHEMA_DIZIONARIO_TERMINOLOGICO.schema.json": "3cc591b2c72542756b46c8bfcc2528f62261d133c3cddfb97f05ff2dd8536f27",
+      "SCHEMA_TERM_CODE_LOCK.schema.json": "ba641daa40c4d66c1b0bcda815ee668f1996c782f1c2adf1935ae78ebf3a8038"
+    },
+    "schema_errors": 0,
+    "lock_errors": 0,
+    "lock_matches": 101,
+    "count": 101,
+    "version": "0.9.0",
+    "status": "REVIEW"
+  },
+  "concepts": [
+    {
+      "code": "PEN-0001",
+      "id": "participant",
+      "domain": "governance",
+      "labels": {
+        "it": "partecipante",
+        "en": "participant"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0002",
+      "id": "nickname",
+      "domain": "identity",
+      "labels": {
+        "it": "nickname",
+        "en": "nickname"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Nickname e pseudonimo hanno aree sovrapposte, ma non sono necessariamente equivalenti."
+    },
+    {
+      "code": "PEN-0003",
+      "id": "internal_participant_identifier",
+      "domain": "identity",
+      "labels": {
+        "it": "identificativo interno del partecipante",
+        "en": "internal participant identifier"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0004",
+      "id": "evolutionary_protocol",
+      "domain": "governance",
+      "labels": {
+        "it": "protocollo evolutivo",
+        "en": "evolution protocol"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0005",
+      "id": "evolution_fragment",
+      "domain": "workflow",
+      "labels": {
+        "it": "frammento evolutivo",
+        "en": "evolution fragment"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0006",
+      "id": "task",
+      "domain": "workflow",
+      "labels": {
+        "it": "task",
+        "en": "task"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Task e unità di lavoro: mantenere distinti i due identificatori."
+    },
+    {
+      "code": "PEN-0007",
+      "id": "work_unit",
+      "domain": "workflow",
+      "labels": {
+        "it": "unità di lavoro",
+        "en": "work unit"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Distinguere pacchetto di materiali e attività."
+    },
+    {
+      "code": "PEN-0008",
+      "id": "proposal",
+      "domain": "workflow",
+      "labels": {
+        "it": "proposta",
+        "en": "proposal"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0009",
+      "id": "evidence",
+      "domain": "audit",
+      "labels": {
+        "it": "evidenza",
+        "en": "evidence",
+        "es": "evidencia"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0010",
+      "id": "contribution",
+      "domain": "recognition",
+      "labels": {
+        "it": "contribuzione",
+        "en": "contribution"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0011",
+      "id": "contribution_score",
+      "domain": "recognition",
+      "labels": {
+        "it": "punteggio di contribuzione",
+        "en": "contribution score"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0012",
+      "id": "ingestor",
+      "domain": "software",
+      "labels": {
+        "it": "ingestore",
+        "en": "ingestor"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0013",
+      "id": "registry",
+      "domain": "software",
+      "labels": {
+        "it": "registro",
+        "en": "registry"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0014",
+      "id": "author_decision",
+      "domain": "governance",
+      "labels": {
+        "it": "decisione dell’autore",
+        "en": "author decision"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0015",
+      "id": "integration",
+      "domain": "workflow",
+      "labels": {
+        "it": "integrazione",
+        "en": "integration"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0016",
+      "id": "hold",
+      "domain": "status",
+      "labels": {
+        "it": "in sospeso",
+        "en": "on hold"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0017",
+      "id": "provisional",
+      "domain": "status",
+      "labels": {
+        "it": "provvisorio",
+        "en": "provisional"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0018",
+      "id": "audit_event",
+      "domain": "audit",
+      "labels": {
+        "it": "evento di audit",
+        "en": "audit event"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0019",
+      "id": "checksum",
+      "domain": "integrity",
+      "labels": {
+        "it": "digest crittografico",
+        "en": "cryptographic digest"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Possibile sovrapposizione con PEN-0076; non fondere gli identificatori."
+    },
+    {
+      "code": "PEN-0020",
+      "id": "open_source_release",
+      "domain": "release",
+      "labels": {
+        "it": "rilascio open source",
+        "en": "open-source release"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0021",
+      "id": "rationale",
+      "domain": "fragment_fields",
+      "labels": {
+        "it": "motivazione",
+        "en": "rationale"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0022",
+      "id": "expected_effect",
+      "domain": "fragment_fields",
+      "labels": {
+        "it": "effetto atteso",
+        "en": "expected effect"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0023",
+      "id": "risk",
+      "domain": "fragment_fields",
+      "labels": {
+        "it": "rischio",
+        "en": "risk",
+        "es": "riesgo"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0024",
+      "id": "validation_status",
+      "domain": "status",
+      "labels": {
+        "it": "stato di validazione",
+        "en": "validation status"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0025",
+      "id": "author_review_decision",
+      "domain": "status",
+      "labels": {
+        "it": "esito della revisione dell’autore",
+        "en": "author review decision"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0026",
+      "id": "submission_token",
+      "domain": "security",
+      "labels": {
+        "it": "token di consegna",
+        "en": "submission token"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0027",
+      "id": "received",
+      "domain": "status",
+      "labels": {
+        "it": "ricevuto",
+        "en": "received"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0028",
+      "id": "accepted_for_review",
+      "domain": "status",
+      "labels": {
+        "it": "accettato per la valutazione",
+        "en": "accepted for review"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0029",
+      "id": "declined",
+      "domain": "status",
+      "labels": {
+        "it": "rifiutato dall’autore",
+        "en": "declined by author"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0030",
+      "id": "deferred",
+      "domain": "status",
+      "labels": {
+        "it": "rinviato dall’autore",
+        "en": "deferred by author"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0031",
+      "id": "fragment_validation",
+      "domain": "validation",
+      "labels": {
+        "it": "validazione del frammento",
+        "en": "fragment validation"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0032",
+      "id": "private_api",
+      "domain": "software",
+      "labels": {
+        "it": "API privata",
+        "en": "private API"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0033",
+      "id": "schema_version",
+      "domain": "schema",
+      "labels": {
+        "it": "versione dello schema",
+        "en": "schema version"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0034",
+      "id": "artifact_id",
+      "domain": "target",
+      "labels": {
+        "it": "identificativo dell’artefatto",
+        "en": "artifact identifier"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0035",
+      "id": "version",
+      "domain": "versioning",
+      "labels": {
+        "it": "versione",
+        "en": "version"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0036",
+      "id": "section",
+      "domain": "target",
+      "labels": {
+        "it": "sezione",
+        "en": "section"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0037",
+      "id": "evidence_kind",
+      "domain": "evidence",
+      "labels": {
+        "it": "tipo di evidenza",
+        "en": "evidence kind"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0038",
+      "id": "reference",
+      "domain": "evidence",
+      "labels": {
+        "it": "riferimento",
+        "en": "reference"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0039",
+      "id": "description",
+      "domain": "metadata",
+      "labels": {
+        "it": "descrizione",
+        "en": "description"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0040",
+      "id": "used",
+      "domain": "metadata",
+      "labels": {
+        "it": "utilizzato",
+        "en": "used"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": false,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0041",
+      "id": "author",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "autore",
+        "en": "author"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0042",
+      "id": "reviewer",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "revisore",
+        "en": "reviewer"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0043",
+      "id": "decision",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "decisione",
+        "en": "decision",
+        "es": "decisión"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0044",
+      "id": "review",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "revisione",
+        "en": "review",
+        "es": "revisión"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0045",
+      "id": "approval",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "approvazione",
+        "en": "approval",
+        "es": "aprobación"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0046",
+      "id": "rejection",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "rifiuto",
+        "en": "rejection"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0047",
+      "id": "revision",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "revisione correttiva",
+        "en": "revision"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0048",
+      "id": "change",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "modifica",
+        "en": "change"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0049",
+      "id": "change_log",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "registro delle modifiche",
+        "en": "change log"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0050",
+      "id": "version_control",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "controllo di versione",
+        "en": "version control"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0051",
+      "id": "source_code",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "codice sorgente",
+        "en": "source code"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0052",
+      "id": "software",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "software",
+        "en": "software"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0053",
+      "id": "engine",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "motore software",
+        "en": "software engine"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0054",
+      "id": "module",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "modulo",
+        "en": "module"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0055",
+      "id": "function",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "funzione",
+        "en": "function"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0056",
+      "id": "identifier",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "identificatore",
+        "en": "identifier"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0057",
+      "id": "field",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "campo",
+        "en": "field"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0058",
+      "id": "value",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "valore",
+        "en": "value"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0059",
+      "id": "data_schema",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "schema dei dati",
+        "en": "data schema"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0060",
+      "id": "json_document",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "documento JSON",
+        "en": "JSON document"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0061",
+      "id": "fragment",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "frammento",
+        "en": "fragment"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0062",
+      "id": "record",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "record",
+        "en": "record"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0063",
+      "id": "database",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "base di dati",
+        "en": "database"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0064",
+      "id": "public_database",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "base di dati pubblica",
+        "en": "public database"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0065",
+      "id": "private_data",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "dati riservati",
+        "en": "private data"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0066",
+      "id": "public_data",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "dati pubblici",
+        "en": "public data"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0067",
+      "id": "data_protection",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "protezione dei dati",
+        "en": "data protection"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0068",
+      "id": "privacy",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "riservatezza dei dati",
+        "en": "privacy"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Privacy è più ampio della sola riservatezza: verificare la portata bilingue."
+    },
+    {
+      "code": "PEN-0069",
+      "id": "consent",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "consenso",
+        "en": "consent",
+        "es": "consentimiento"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0070",
+      "id": "access_control",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "controllo degli accessi",
+        "en": "access control"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0071",
+      "id": "authentication",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "autenticazione",
+        "en": "authentication"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0072",
+      "id": "authorization",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "autorizzazione",
+        "en": "authorization"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "I permessi non implicano necessariamente autenticazione preventiva in ogni sistema."
+    },
+    {
+      "code": "PEN-0073",
+      "id": "pseudonym",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "pseudonimo",
+        "en": "pseudonym"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0074",
+      "id": "hash_function",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "funzione hash",
+        "en": "hash function"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0075",
+      "id": "sha256",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "SHA-256",
+        "en": "SHA-256"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Distinguere funzione SHA-256 e valore digest."
+    },
+    {
+      "code": "PEN-0076",
+      "id": "cryptographic_hash",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "hash crittografico",
+        "en": "cryptographic hash"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Possibile sovrapposizione con PEN-0019; distinguere valore e funzione."
+    },
+    {
+      "code": "PEN-0077",
+      "id": "integrity",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "integrità",
+        "en": "integrity",
+        "es": "integridad"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0078",
+      "id": "provenance",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "provenienza",
+        "en": "provenance",
+        "es": "procedencia"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0079",
+      "id": "timestamp",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "marcatura temporale",
+        "en": "timestamp"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0080",
+      "id": "log",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "registro eventi",
+        "en": "log"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0081",
+      "id": "resource",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "risorsa",
+        "en": "resource"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0082",
+      "id": "computing_resource",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "risorsa di calcolo",
+        "en": "computing resource"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0083",
+      "id": "cpu",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "unità centrale di elaborazione",
+        "en": "central processing unit"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0084",
+      "id": "ram",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "memoria ad accesso casuale",
+        "en": "random-access memory"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "La volatilità è tipica della RAM comune, non una proprietà universale."
+    },
+    {
+      "code": "PEN-0085",
+      "id": "bandwidth",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "larghezza di banda",
+        "en": "bandwidth"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0086",
+      "id": "storage",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "spazio di archiviazione",
+        "en": "storage"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0087",
+      "id": "availability",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "disponibilità",
+        "en": "availability"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0088",
+      "id": "participation_limit",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "limite di partecipazione",
+        "en": "participation limit"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0089",
+      "id": "workload",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "carico di lavoro",
+        "en": "workload"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0090",
+      "id": "contribution_record",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "registrazione della contribuzione",
+        "en": "contribution record"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0091",
+      "id": "contribution_method",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "metodo di calcolo della contribuzione",
+        "en": "contribution calculation method"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0092",
+      "id": "attribution",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "attribuzione",
+        "en": "attribution"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0093",
+      "id": "ownership",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "titolarità",
+        "en": "ownership"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0094",
+      "id": "license",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "licenza",
+        "en": "licence"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0095",
+      "id": "open_license",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "licenza aperta",
+        "en": "open licence"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0096",
+      "id": "project_objective",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "obiettivo di progetto",
+        "en": "project objective"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0097",
+      "id": "milestone",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "traguardo",
+        "en": "milestone"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0098",
+      "id": "requirement",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "requisito",
+        "en": "requirement",
+        "es": "requisito"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0099",
+      "id": "acceptance_criteria",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "criteri di accettazione",
+        "en": "acceptance criteria"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0100",
+      "id": "release",
+      "domain": "project_glossary",
+      "labels": {
+        "it": "rilascio",
+        "en": "release"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Corrispondenza IT/EN plausibile nel contesto PENSAI; fonte linguistica da confermare."
+    },
+    {
+      "code": "PEN-0101",
+      "id": "official_language",
+      "domain": "multilingual_governance",
+      "labels": {
+        "it": "lingua ufficiale",
+        "en": "official language",
+        "es": "lengua oficial"
+      },
+      "status": "IN_REVIEW",
+      "notes_present": true,
+      "review": "Verificare il contesto ordinamentale; nessuna lingua è ufficiale in assoluto."
+    }
+  ],
+  "relations": [
+    {
+      "from": "PEN-0002",
+      "to": "PEN-0073",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0003",
+      "to": "PEN-0073",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0006",
+      "to": "PEN-0007",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0019",
+      "to": "PEN-0076",
+      "type": "POSSIBLE_OVERLAP",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0074",
+      "to": "PEN-0076",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0075",
+      "to": "PEN-0074",
+      "type": "SPECIALIZATION",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0075",
+      "to": "PEN-0076",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0071",
+      "to": "PEN-0072",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0067",
+      "to": "PEN-0068",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0009",
+      "to": "PEN-0038",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0024",
+      "to": "PEN-0025",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0027",
+      "to": "PEN-0028",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0028",
+      "to": "PEN-0015",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0008",
+      "to": "PEN-0014",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0001",
+      "to": "PEN-0010",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0010",
+      "to": "PEN-0011",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0011",
+      "to": "PEN-0091",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0010",
+      "to": "PEN-0090",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0012",
+      "to": "PEN-0031",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0018",
+      "to": "PEN-0080",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0019",
+      "to": "PEN-0077",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0020",
+      "to": "PEN-0095",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0033",
+      "to": "PEN-0059",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0034",
+      "to": "PEN-0056",
+      "type": "SPECIALIZATION",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0037",
+      "to": "PEN-0009",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0041",
+      "to": "PEN-0042",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0043",
+      "to": "PEN-0045",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0044",
+      "to": "PEN-0047",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0045",
+      "to": "PEN-0046",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0048",
+      "to": "PEN-0049",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0049",
+      "to": "PEN-0050",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0051",
+      "to": "PEN-0052",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0052",
+      "to": "PEN-0053",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0053",
+      "to": "PEN-0054",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0054",
+      "to": "PEN-0055",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0057",
+      "to": "PEN-0058",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0059",
+      "to": "PEN-0060",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0063",
+      "to": "PEN-0064",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0065",
+      "to": "PEN-0066",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0067",
+      "to": "PEN-0070",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0069",
+      "to": "PEN-0067",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0070",
+      "to": "PEN-0072",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0077",
+      "to": "PEN-0078",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0079",
+      "to": "PEN-0080",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0081",
+      "to": "PEN-0082",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0082",
+      "to": "PEN-0083",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0082",
+      "to": "PEN-0084",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0082",
+      "to": "PEN-0085",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0082",
+      "to": "PEN-0086",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0081",
+      "to": "PEN-0087",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0088",
+      "to": "PEN-0089",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0092",
+      "to": "PEN-0093",
+      "type": "DISTINCT_FROM",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0095",
+      "to": "PEN-0094",
+      "type": "SPECIALIZATION",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0096",
+      "to": "PEN-0097",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0098",
+      "to": "PEN-0099",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0100",
+      "to": "PEN-0020",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    },
+    {
+      "from": "PEN-0101",
+      "to": "PEN-0004",
+      "type": "RELATED_TO",
+      "status": "PROPOSED"
+    }
+  ]
+}
