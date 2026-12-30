@@ -506,7 +506,7 @@
               "const": "0.1"
             },
             "software_version": {
-              "const": "0.2.0rc3"
+              "const": "0.2.0rc4"
             },
             "governance_version": {
               "const": "0.2.1"
