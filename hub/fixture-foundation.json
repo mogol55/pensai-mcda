@@ -1,0 +1,124 @@
+{
+  "normalized_state": {
+    "title": "Caso sintetico Foundation",
+    "objective": "Confrontare alternative fittizie",
+    "deadline": "2027-01-15",
+    "priority": "LOW"
+  },
+  "weights": {
+    "impact": 0.5,
+    "feasibility": 0.3,
+    "efficiency": 0.2
+  },
+  "options": [
+    {
+      "id": "A1",
+      "label": "Alternativa sintetica 1",
+      "gates": {
+        "logic": "PASS",
+        "ethics": "PASS",
+        "feasibility": "PASS",
+        "uncertainty": "PASS",
+        "revisability": "PASS",
+        "evidence": "PASS"
+      },
+      "eligible": true,
+      "exclusion_reasons": [],
+      "score": 0.82,
+      "risk_level": 0.3,
+      "confidence": 0.8,
+      "ratings": {
+        "impact": 0.8,
+        "feasibility": 0.9,
+        "efficiency": 0.75
+      },
+      "evidence_count": 1,
+      "confidence_kind": "declared_not_calibrated"
+    },
+    {
+      "id": "A2",
+      "label": "Alternativa sintetica 2",
+      "gates": {
+        "logic": "PASS",
+        "ethics": "PASS",
+        "feasibility": "PASS",
+        "uncertainty": "PASS",
+        "revisability": "UNKNOWN",
+        "evidence": "UNKNOWN"
+      },
+      "eligible": false,
+      "exclusion_reasons": [
+        "revisability: UNKNOWN",
+        "evidence: UNKNOWN"
+      ],
+      "score": 0.825,
+      "risk_level": 0.8,
+      "confidence": 0.6,
+      "ratings": {
+        "impact": 0.95,
+        "feasibility": 0.7,
+        "efficiency": 0.7
+      },
+      "evidence_count": 1,
+      "confidence_kind": "declared_not_calibrated"
+    }
+  ],
+  "options_eligible": [
+    "A1"
+  ],
+  "via_unica": {
+    "option_id": "A1",
+    "status": "RACCOMANDAZIONE",
+    "score": 0.82,
+    "confidence": 0.8,
+    "risk_level": 0.3,
+    "reasons": [
+      "Tutte le condizioni formali di ammissibilità dichiarate sono soddisfatte.",
+      "Punteggio maggiore tra le ammissibili; parità risolta per rischio minore e ID."
+    ],
+    "review_triggers": []
+  },
+  "actions": {
+    "24h": [
+      "Presentare la raccomandazione e le evidenze a un responsabile umano."
+    ],
+    "72h": [
+      "Richiedere verifica indipendente delle valutazioni e ricalcolare se cambiano."
+    ],
+    "7-30gg": [
+      "Registrare risultati osservati, errori e proposta di revisione delle regole."
+    ]
+  },
+  "non_fare": [
+    "Non interpretare score/confidence come probabilità di successo.",
+    "Non scambiare le attestazioni fornite per una verifica effettiva del motore.",
+    "Non automatizzare decisioni ad alto impatto o vincolanti."
+  ],
+  "signals": [
+    "Nuova evidenza o contraddizione",
+    "Variazione di rischio, fattibilità o condizioni",
+    "Esito osservato divergente dalle stime"
+  ],
+  "metadata": {
+    "algorithm_version": "PENSAI_RISOLVO_2.1",
+    "foundation_version": "0.1",
+    "software_version": "0.1.0",
+    "timestamp": "2026-12-30T14:55:06.059861+00:00",
+    "request_id": "52c7502c-79ef-41fa-a693-f72d417338c6",
+    "policy": {
+      "risk_threshold": 0.7,
+      "score_threshold": 0.4,
+      "confidence_threshold": 0.4,
+      "critical_priority_requires_review": true,
+      "evidence_requires_independent_attestation": true
+    },
+    "evidence_verification": "DECLARED_ATTESTATIONS_ONLY",
+    "execution_authorized": false,
+    "scope": "formal_decision_support_only"
+  },
+  "output_formatted": {
+    "status": "RACCOMANDAZIONE",
+    "selected_option_id": "A1",
+    "summary": "Esito formale, non certificazione di verità né autorizzazione ad agire."
+  }
+}

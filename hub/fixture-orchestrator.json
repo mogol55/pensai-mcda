@@ -1,0 +1,137 @@
+{
+  "status": "RACCOMANDATA",
+  "normalized_state": {
+    "title": "Caso sintetico Orchestrator",
+    "objective": "Confrontare attività di prova",
+    "deadline": "2030-01-31",
+    "priority": "media",
+    "context": "",
+    "constraints": [],
+    "domain": "generale",
+    "risk_level": 0.2
+  },
+  "weights": {
+    "impact": 0.35,
+    "feasibility": 0.25,
+    "speed": 0.15,
+    "safety": 0.25
+  },
+  "options": [
+    {
+      "id": "ALFA",
+      "title": "Alfa prova",
+      "description": "Opzione sintetica",
+      "impact": 0.9,
+      "feasibility": 0.8,
+      "speed": 0.7,
+      "risk_level": 0.2,
+      "assessment_confidence": 0.8,
+      "permitted": true,
+      "constraint_violations": [],
+      "source": "user",
+      "score": 0.82,
+      "eligible": true,
+      "exclusion_reasons": []
+    },
+    {
+      "id": "BETA",
+      "title": "Beta prova",
+      "description": "Opzione sintetica",
+      "impact": 0.8,
+      "feasibility": 0.7,
+      "speed": 0.6,
+      "risk_level": 0.3,
+      "assessment_confidence": 0.7,
+      "permitted": false,
+      "constraint_violations": [],
+      "source": "user",
+      "score": null,
+      "eligible": false,
+      "exclusion_reasons": [
+        "Opzione non autorizzata dal richiedente."
+      ]
+    },
+    {
+      "id": "GAMMA",
+      "title": "Gamma prova",
+      "description": "Opzione sintetica",
+      "impact": 0.7,
+      "feasibility": 0.6,
+      "speed": 0.5,
+      "risk_level": 0.3,
+      "assessment_confidence": 0.8,
+      "permitted": true,
+      "constraint_violations": [],
+      "source": "user",
+      "score": 0.645,
+      "eligible": true,
+      "exclusion_reasons": []
+    }
+  ],
+  "options_eligible": [
+    "ALFA",
+    "GAMMA"
+  ],
+  "via_unica": {
+    "option_id": "ALFA",
+    "title": "Alfa prova",
+    "score": 0.82,
+    "confidence": 0.775,
+    "reasons": [
+      "Score pesato 0.8200, primo tra 2 opzioni ammissibili.",
+      "Rischio dichiarato della candidata 0.20; rischio effettivo 0.20."
+    ],
+    "status": "RACCOMANDATA"
+  },
+  "actions": {
+    "24h": [
+      "Rivedere la candidata, confermare i dati e definire una prima attività reversibile."
+    ],
+    "72h": [
+      "Verificare esito, risorse, vincoli e criteri di arresto."
+    ],
+    "7-30gg": [
+      "Misurare i risultati rispetto all'obiettivo e rivalutare se cambiano le condizioni."
+    ]
+  },
+  "non_fare": [
+    "Non eseguire azioni automaticamente.",
+    "Non considerare le stime come fatti verificati.",
+    "Non inserire dati personali o credenziali."
+  ],
+  "signals": [
+    {
+      "code": "REVISIONE",
+      "severity": "info",
+      "message": "Rivalutare al cambiamento di rischio, dati o vincoli."
+    }
+  ],
+  "metadata": {
+    "contract_version": "1.0.0",
+    "algorithm_version": "PENSAI_RISOLVO_2.1",
+    "timestamp": "2026-12-30T00:00:00+00:00",
+    "request_id": "00000000-0000-4000-8000-000000000022",
+    "software_version": "1.3.0",
+    "engine": "deterministic_rules",
+    "effective_risk": 0.2,
+    "approval_required": false,
+    "assumptions": [
+      "I punteggi non rappresentano probabilità statistiche.",
+      "Il sistema non esegue azioni e non verifica fatti esterni.",
+      "La redazione dei dati personali è parziale: evitare informazioni identificative."
+    ],
+    "pipeline": [
+      "NORMALIZE",
+      "GENERATE_OPTIONS",
+      "FILTER",
+      "SCORE",
+      "VIA_UNICA",
+      "AZIONI",
+      "NON_FARE",
+      "SEGNALI"
+    ]
+  },
+  "output_formatted": "RACCOMANDATA — candidata: Alfa prova; score 0.8200; confidenza 0.7750. Da confermare da parte dell'operatore.",
+  "clarification_questions": [],
+  "integrity_seal": null
+}

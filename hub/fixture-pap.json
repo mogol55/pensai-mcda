@@ -1,0 +1,122 @@
+{
+  "packets": [
+    {
+      "protocol_version": "1.0",
+      "request_id": "PAP-DEMO",
+      "packet_id": "L0-1",
+      "layer_id": "L0",
+      "revision": 1,
+      "status": "READY",
+      "dependencies": [],
+      "artifact": {
+        "synthetic": true
+      },
+      "evidence_refs": [],
+      "assumptions": [],
+      "conflicts": [],
+      "validation": [
+        "Controllo strutturale dichiarato"
+      ]
+    },
+    {
+      "protocol_version": "1.0",
+      "request_id": "PAP-DEMO",
+      "packet_id": "L1-1",
+      "layer_id": "L1",
+      "revision": 1,
+      "status": "READY",
+      "dependencies": [
+        "L0-1"
+      ],
+      "artifact": {
+        "synthetic": true
+      },
+      "evidence_refs": [],
+      "assumptions": [],
+      "conflicts": [],
+      "validation": [
+        "Controllo strutturale dichiarato"
+      ]
+    },
+    {
+      "protocol_version": "1.0",
+      "request_id": "PAP-DEMO",
+      "packet_id": "L2-1",
+      "layer_id": "L2",
+      "revision": 1,
+      "status": "READY",
+      "dependencies": [
+        "L1-1"
+      ],
+      "artifact": {
+        "synthetic": true
+      },
+      "evidence_refs": [],
+      "assumptions": [],
+      "conflicts": [],
+      "validation": [
+        "Controllo strutturale dichiarato"
+      ]
+    },
+    {
+      "protocol_version": "1.0",
+      "request_id": "PAP-DEMO",
+      "packet_id": "L3-1",
+      "layer_id": "L3",
+      "revision": 1,
+      "status": "READY",
+      "dependencies": [
+        "L2-1"
+      ],
+      "artifact": {
+        "synthetic": true
+      },
+      "evidence_refs": [],
+      "assumptions": [],
+      "conflicts": [],
+      "validation": [
+        "Controllo strutturale dichiarato"
+      ]
+    },
+    {
+      "protocol_version": "1.0",
+      "request_id": "PAP-DEMO",
+      "packet_id": "L4-1",
+      "layer_id": "L4",
+      "revision": 1,
+      "status": "READY",
+      "dependencies": [
+        "L3-1"
+      ],
+      "artifact": {
+        "synthetic": true
+      },
+      "evidence_refs": [],
+      "assumptions": [],
+      "conflicts": [],
+      "validation": [
+        "Controllo strutturale dichiarato"
+      ]
+    },
+    {
+      "protocol_version": "1.0",
+      "request_id": "PAP-DEMO",
+      "packet_id": "L5-1",
+      "layer_id": "L5",
+      "revision": 1,
+      "status": "READY",
+      "dependencies": [
+        "L4-1"
+      ],
+      "artifact": {
+        "synthetic": true
+      },
+      "evidence_refs": [],
+      "assumptions": [],
+      "conflicts": [],
+      "validation": [
+        "Controllo strutturale dichiarato"
+      ]
+    }
+  ]
+}

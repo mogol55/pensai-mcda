@@ -1,0 +1,124 @@
+{
+  "sequence": 1,
+  "record_id": "00000000-0000-4000-8000-000000000033",
+  "created_at": "2026-12-30T12:00:00Z",
+  "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "report_hash": "3c9ebcb62892b7a7f9b924d9bdbe2782917d364275daa8e415cf003da6a1b9ad",
+  "report": {
+    "normalized_state": {
+      "title": "Caso sintetico di integrazione",
+      "problem": "Test di interoperabilità",
+      "objective": "Confrontare alternative fittizie",
+      "deadline": "7 giorni",
+      "priority": "Equilibrio",
+      "constraints": "",
+      "domain": "Generale"
+    },
+    "weights": {
+      "impact": 0.3,
+      "cost": 0.15,
+      "time": 0.15,
+      "safety": 0.2,
+      "ethics": 0.2
+    },
+    "options": [
+      {
+        "id": "op1",
+        "name": "Opzione Alfa",
+        "description": "Alternativa sintetica",
+        "ratings": {
+          "impact": 9,
+          "cost": 8,
+          "time": 8,
+          "safety": 8,
+          "ethics": 9
+        },
+        "score": 0.85,
+        "risk_level": 0.2,
+        "evidence": "medium",
+        "feasibility": "yes",
+        "action": "",
+        "score_kind": "Valutazione dichiarata",
+        "eligible": true,
+        "conditional": false,
+        "exclusion_reasons": []
+      },
+      {
+        "id": "op2",
+        "name": "Opzione Beta",
+        "description": "Alternativa sintetica",
+        "ratings": {
+          "impact": 6,
+          "cost": 8,
+          "time": 8,
+          "safety": 8,
+          "ethics": 9
+        },
+        "score": 0.76,
+        "risk_level": 0.2,
+        "evidence": "medium",
+        "feasibility": "no",
+        "action": "",
+        "score_kind": "Valutazione dichiarata",
+        "eligible": false,
+        "conditional": false,
+        "exclusion_reasons": [
+          "Vincoli non rispettati"
+        ]
+      }
+    ],
+    "options_eligible": [
+      "op1"
+    ],
+    "options_conditional": [],
+    "via_unica": {
+      "option_id": "op1",
+      "label": "Opzione Alfa",
+      "score": 0.85,
+      "confidence": 0.55,
+      "confidence_kind": "Indice euristico di supporto, non probabilità",
+      "risk_level": 0.2,
+      "status": "PROPOSTA_DA_CONFERMARE",
+      "reasons": [
+        "Punteggio ponderato più alto tra le alternative ammissibili: 85%.",
+        "Efficacia contribuisce maggiormente al punteggio; nessun’altra alternativa è ammissibile."
+      ]
+    },
+    "actions": {
+      "24h": [
+        "Verificare presupposti, risorse e responsabilità di «Opzione Alfa». Confermare la decisione."
+      ],
+      "72h": [
+        "Dopo conferma, definire il primo passo reversibile e il criterio di successo."
+      ],
+      "7-30gg": [
+        "Misurare l’avanzamento verso l’obiettivo; riesaminare vincoli e risultati entro la scadenza."
+      ]
+    },
+    "non_fare": [
+      "Non trattare punteggi e confidenza come probabilità statistiche.",
+      "Non assumere impegni irreversibili senza verifica e consenso.",
+      "Non inserire dati personali superflui."
+    ],
+    "signals": [
+      "Emergono nuovi fatti o cambiano i vincoli.",
+      "La scadenza o la disponibilità di risorse non è più realistica.",
+      "L’azione viola un principio etico o aumenta il rischio.",
+      "Le prime alternative sono quasi equivalenti: raccogliere nuove evidenze."
+    ],
+    "metadata": {
+      "algorithm_version": "PENSAI_RISOLVO_2.2",
+      "timestamp": "2026-12-30T00:00:00Z",
+      "request_id": "fixture-connect",
+      "professional_domain": false,
+      "method": "Scoring multicriterio deterministico su valutazioni dichiarate dall’utente",
+      "temperature": "non applicabile: nessun modello generativo",
+      "privacy": "Mascheramento esemplificativo di email, IBAN, codice fiscale e sequenze numeriche; non garantisce anonimizzazione completa"
+    },
+    "output_formatted": {
+      "summary": "Alternativa raccomandata da confermare: Opzione Alfa.",
+      "technical": "Somma ponderata dei giudizi da 0 a 10 normalizzati in [0,1]. Filtri di fattibilità ed etica; spareggio per rischio minore, poi ordine di inserimento. Rischio = 1 − sicurezza normalizzata. La confidenza usa evidenze dichiarate e distacco dalla seconda opzione."
+    }
+  },
+  "entry_hash": "c317a1caeb6a3a6fdb4519ebd9f4d06ddcc7e6ef3f3a7cedff2874d585e13664"
+}
