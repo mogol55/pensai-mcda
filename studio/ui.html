@@ -183,9 +183,9 @@ function renderResult(){
  ranking.append(el("p","I punteggi non misurano probabilità di successo. Concordanza SAW/TOPSIS: "+(d.concordance===null?"non valutabile":d.concordance?"sì":"no")+".","hint"));
  const scoreRow=d.ranking.find(x=>x.id===v.option_id);
  if(scoreRow&&scoreRow.details){let breakdown=el("details",null,"detailbox"),tbl=el("table",null,"contrib-table"),thead=el("thead"),tbody=el("tbody"),tr=el("tr");
- ["Criterio","Utilità","Peso effettivo","Contributo"].forEach(x=>tr.append(el("th",x)));thead.append(tr);tbl.append(thead);
+ ["Criterio","Utilità","Peso effettivo","Contributo"].forEach(x=>{let h=el("th",x);h.scope="col";tr.append(h)});thead.append(tr);tbl.append(thead);
  scoreRow.details.forEach(x=>{let row=el("tr"),label=state.criteria.find(c=>c.key===x.criterion)?.label||x.criterion;[label,pretty(x.utility),pretty(x.weight),pretty(x.contribution)].forEach(value=>row.append(el("td",value)));tbody.append(row)});
- tbl.append(tbody);breakdown.append(el("summary","Come si forma il punteggio"),box("contrib-scroll",tbl),el("p","Utilità, pesi normalizzati e contributi sono restituiti dal motore RC4.","hint"));ranking.append(breakdown);}
+ tbl.append(tbody);breakdown.id="scoreBreakdown";breakdown.append(el("summary","Come si forma il punteggio"),box("contrib-scroll",tbl),el("p","Utilità, pesi normalizzati e contributi sono restituiti dal motore RC4.","hint"));ranking.append(breakdown);}
 
  let acts=panel("Passi successivi");Object.entries(r.actions).forEach(([k,arr])=>{acts.append(el("h3",k==="24h"?"Entro 24 ore":k==="72h"?"Entro 72 ore":"7–30 giorni"));let ul=el("ul",null,"list");arr.forEach(a=>ul.append(el("li",a)));acts.append(ul,box("divider"));});acts.append(el("h3","Non fare"));let list=el("ul",null,"list");r.non_fare.forEach(x=>list.append(el("li",x)));acts.append(list);acts.append(el("h3","Segnali da monitorare"));let signals=el("ul",null,"list");r.signals.forEach(x=>signals.append(el("li",x)));acts.append(signals);
  let audit=panel("Tracciabilità");append(audit,box("summary-list",summaryRow("Motore",m.software_version.toUpperCase()),summaryRow("Verifica Rust","MATCHED"),summaryRow("Autorizzazione all'esecuzione","NO"),summaryRow("Evento audit",m.audit.sequence),summaryRow("Algoritmo",m.algorithm_version)),el("p","ID richiesta: "+m.request_id,"mono"),el("p","Impronta audit: "+m.audit.head,"mono"));

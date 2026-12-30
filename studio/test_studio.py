@@ -76,7 +76,10 @@ def run(source, studio, binary, screenshots=None):
                 assert abs(r["via_unica"]["score"]-.9091666666666666)<1e-12
                 assert r["metadata"]["audit"]["sequence"]==1
                 page.get_by_text("Come si forma il punteggio",exact=True).click()
-                expect(page.get_by_role("columnheader",name="Contributo")).to_be_visible()
+                expect(page.locator("#scoreBreakdown")).to_have_attribute("open", "")
+                expect(page.locator("#scoreBreakdown th").last).to_have_text("Contributo")
+                expect(page.locator("#scoreBreakdown tbody tr")).to_have_count(len(r["diagnostic"]["ranking"][0]["details"]))
+                expect(page.locator("#scoreBreakdown tbody tr").first).to_be_visible()
                 expect(page.get_by_role("heading",name="Esito della valutazione")).to_be_visible()
                 page.get_by_text("Come si forma il punteggio",exact=True).click()
                 if screenshots:page.screenshot(path=str(screenshots/"result.png"),full_page=True)
