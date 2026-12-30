@@ -44,6 +44,7 @@ def run(source, studio, binary, screenshots=None):
                 page.on("pageerror",lambda e: errors.append(str(e)))
                 page.goto(url+"/");expect(page.get_by_text("RC4 online")).to_be_visible()
                 expect(page.get_by_role("heading",name="Definisci il problema")).to_be_visible()
+                expect(page.locator("#sampleBanner")).to_be_hidden()
                 if screenshots:
                     screenshots.mkdir(parents=True,exist_ok=True)
                     page.screenshot(path=str(screenshots/"problem.png"),full_page=True)
@@ -51,6 +52,7 @@ def run(source, studio, binary, screenshots=None):
                 expect(page.get_by_role("alert")).to_contain_text("titolo")
                 page.get_by_role("button",name="Carica esempio").click()
                 expect(page.get_by_label("Titolo",exact=True)).to_have_value("Organizzare attività di prova")
+                expect(page.locator("#sampleBanner")).to_be_visible()
                 page.get_by_role("button",name="Continua").click()
                 expect(page.get_by_role("heading",name="Definisci come confrontare")).to_be_visible()
                 if screenshots:page.screenshot(path=str(screenshots/"criteria.png"),full_page=True)
@@ -73,6 +75,10 @@ def run(source, studio, binary, screenshots=None):
                 r=evaluate("RACCOMANDAZIONE","B")
                 assert abs(r["via_unica"]["score"]-.9091666666666666)<1e-12
                 assert r["metadata"]["audit"]["sequence"]==1
+                page.get_by_text("Come si forma il punteggio",exact=True).click()
+                expect(page.get_by_role("columnheader",name="Contributo")).to_be_visible()
+                expect(page.get_by_role("heading",name="Esito della valutazione")).to_be_visible()
+                page.get_by_text("Come si forma il punteggio",exact=True).click()
                 if screenshots:page.screenshot(path=str(screenshots/"result.png"),full_page=True)
                 page.get_by_role("button",name="Fase 4: Controlli").click()
                 page.get_by_label("Sicurezza alternativa 2",exact=True).select_option("FAIL")
@@ -97,6 +103,7 @@ def run(source, studio, binary, screenshots=None):
                 # Blank new case remains blank: no synthetic PASS, no fabricated evidence.
                 page.get_by_role("button",name="Nuovo caso").click()
                 expect(page.get_by_label("Titolo",exact=True)).to_have_value("")
+                expect(page.locator("#sampleBanner")).to_be_hidden()
                 # Complete manually with one measured criterion.
                 page.get_by_label("Titolo",exact=True).fill("Caso fittizio manuale")
                 page.get_by_label("Obiettivo",exact=True).fill("Sperimentare la compilazione senza attestazioni.")
