@@ -1,0 +1,32 @@
+PENSAI ATTRIBUTION LICENSE 1.0
+
+Copyright (c) 2026 Salvatore Martino / PENSAI
+
+Permission is granted to use, study, copy, modify and redistribute this software and
+its documentation, subject to all conditions below.
+
+1. ATTRIBUTION
+Every copy, substantial portion, modified version, fork, distribution, publication,
+demo or derivative work must visibly retain:
+- the name PENSAI;
+- the name Salvatore Martino as original author;
+- a link to the original repository:
+  https://github.com/mogol55/pensai-mcda
+
+2. MODIFICATIONS
+Modified versions must clearly state that modifications were made and must not be
+presented as the original PENSAI release.
+
+3. TRADEMARK
+This license does not grant permission to use PENSAI names, logos or trademarks to
+suggest endorsement, certification or official affiliation.
+
+4. NO WARRANTY
+The software is provided without warranty. It is a decision-support system and does
+not authorize automatic execution or replace qualified human judgment.
+
+5. NOTICE
+These attribution conditions must remain with every redistribution.
+
+If any condition above is not accepted, permission to use, copy, modify or redistribute
+the software is not granted.
