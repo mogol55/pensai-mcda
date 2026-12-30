@@ -42,24 +42,23 @@ Orchestrator ha dipendenza Pydantic 2 da risolvere su copia, directory Layer
 vuota. Non validati i flussi nativi worker/browser su rete reale, l'archivio
 storico e la compatibilità completa fra versioni. Nessun deploy pubblico.
 
-## Uso locale
+## Uso locale — candidato hardening
 
-Con Studio 0.1 installato: salvare i tre file del pacchetto e usare
-`PENSAI_CONNECT_UI_SOURCE` e `PENSAI_CONNECT_ARCHIVE_SOURCE` per indicarli,
-oppure le sorgenti SentinelX predefinite, verificare gli hash, eseguire
-`bash install_connect.sh` come utente normale. Il comando
-`bash install_connect.sh --restore` ripristina Studio; archivio e audit
-non vengono eliminati. Durante installazione non avviare altre valutazioni.
+Questa versione è candidata al secondo audit, non installata automaticamente.
+Usare solo il pacchetto completo verificato, con la struttura connect/, hub/,
+hardening/; i vecchi comandi di installazione 0.1/0.2 sono superati.
+Vedere [registro audit e procedura](../hardening/AUDIT-REGISTER.md).
 
-Aprire direttamente http://127.0.0.1:8766/ nel browser locale.
-Importare il risultato RISOLVO; facoltativamente importare il dossier Browser,
-rivedere tutti i campi e valutare solo su comando esplicito. L'esito non
-autorizza alcuna azione. Da Esito esportare una scheda esperienza minima.
-
-Esempio archivio, dopo avere esportato la scheda (sostituire il percorso file):
 ```bash
-A="$HOME/TUTTO/001-PENSAI/PENSAI-RC4-operativo/data/connect-0.1/archive.py"
-DB="$HOME/.local/share/pensai-connect/experience.sqlite3"
-python3 "$A" --db "$DB" import /percorso/scheda.json
-python3 "$A" --db "$DB" verify
+python3 hardening/install.py --target connect --check
+# Dopo revisione e durante una finestra senza valutazioni:
+python3 hardening/install.py --target connect --maintenance
+# Ripristino reversibile:
+python3 hardening/install.py --target connect --maintenance --restore
 ```
+
+Aprire direttamente http://127.0.0.1:8766/ . Importare solo dati sintetici,
+riesaminare manualmente ogni campo e valutare solo su comando esplicito.
+Le CLI sono installate in data/hardening-0.2.1/. Il database esperienza
+precedente resta separato; nessuna migrazione automatica. Il checkpoint
+esterno è opzionale e non autentica la provenienza dell'esito.

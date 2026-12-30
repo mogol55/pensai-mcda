@@ -4,13 +4,13 @@ const HUB=(()=>{
 const C=typeof CONNECT!=="undefined"?CONNECT:require("../connect/connect.js");
 const types=["MANUAL","RISOLVO","WORKER","ORCHESTRATOR","LAYER","FOUNDATION","CORE_UNICO"];
 const gateKeys=["logic","ethics","safety","feasibility","uncertainty","revisability"];
-const hex=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
+const hex=v=>typeof v==="string"&&v.length===64&&/^[a-f0-9]{64}$/.test(v);
 const token=v=>typeof v==="string"&&/^[A-Za-z][A-Za-z0-9_-]{0,39}$/.test(v);
 const obj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
 const req=(x,m)=>{if(!x)throw Error(m)};
 const unit=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=1;
 const iso=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+"T00:00:00Z"))&&new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v;
-const safe=(v,n)=>{req(typeof v==="string"&&v.trim()&&v.length<=n&&!/[\x00-\x1f\x7f]|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|\b[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]\b|\bIT\d{2}[A-Z]\d{10}[A-Z0-9]{12}\b/i.test(v),"Testo mancante, non valido o identificativo; usa un caso sintetico.");return v.trim()};
+const safe=(v,n)=>{req(typeof v==="string"&&v.trim()&&v.length<=n&&C.noBidi(v)&&!/[\x00-\x1f\x7f]|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|\b[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]\b|\bIT\d{2}[A-Z]\d{10}[A-Z0-9]{12}\b/i.test(v),"Testo mancante, non valido o identificativo; usa un caso sintetico.");return v.trim()};
 const keys=(v,ks)=>obj(v)&&Object.keys(v).length===ks.length&&ks.every(k=>Object.hasOwn(v,k));
 function criteria(weights,labels){
  req(obj(weights)&&Object.keys(weights).length>=1&&Object.keys(weights).length<=20,"Da 1 a 20 criteri richiesti.");

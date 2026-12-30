@@ -67,24 +67,23 @@ sessione locale e pipeline proprie), niente automazione distribuita PAP,
 niente sostituzione di fonti/attestazioni, niente replay integrale di archivi
 storici. Tutto resta pilot locale; nessuna licenza storica presunta.
 
-## Installazione
+## Uso locale — candidato hardening
 
-Richiede Connect 0.1 attivo. I file staged si chiamano
-pensai-hub-0.2-ui.html, pensai-hub-0.2-archive.py,
-pensai-hub-0.2-history.py, pensai-hub-0.2-browser_bridge.py.
-Verificare il pacchetto CI e lo script. Eseguire come utente normale:
-`bash install_hub.sh`. Variabili `PENSAI_HUB_ROOT`, `PENSAI_HUB_STAGE`,
-`PENSAI_HUB_PORT`; `PENSAI_HUB_HISTORY_SOURCE_DB` opzionale per generare
-un inventario storico minimizzato senza sovrascrivere uno esistente.
-`bash install_hub.sh --restore` ripristina Connect 0.1, preserva i dati.
-Non eseguire valutazioni durante il cambio UI.
+Questa versione è candidata al secondo audit, non installata automaticamente.
+Usare solo il pacchetto completo verificato, con la struttura connect/, hub/,
+hardening/; i vecchi comandi di installazione 0.1/0.2 sono superati.
+Vedere [registro audit e procedura](../hardening/AUDIT-REGISTER.md).
 
-Aprire direttamente http://127.0.0.1:8766/ . Caricare l'inventario nel pannello
-Memoria storica e una sola origine di bozza, poi rivedere manualmente tutto.
+```bash
+python3 hardening/install.py --target hub --check
+# Dopo revisione e durante una finestra senza valutazioni:
+python3 hardening/install.py --target hub --maintenance
+# Ripristino reversibile:
+python3 hardening/install.py --target hub --maintenance --restore
+```
 
-CLI installate in `data/hub-0.2/`. Setup Browser opzionale esplicito (con
-connessione PyPI, solo cartella Hub): `python3 browser_bridge.py setup`.
-Per prova: `python3 browser_bridge.py collect --source /percorso/pensai-browser-1.1.1 --url https://example.org/ --out /percorso/dossier.json`.
-Importare il dossier localmente, non considerarlo verificato.
-Archivio: `python3 archive.py --db ~/.local/share/pensai-hub/experience.sqlite3 import /percorso/capsula.json`;
-`python3 archive.py --db ~/.local/share/pensai-hub/experience.sqlite3 verify`.
+Aprire direttamente http://127.0.0.1:8766/ . Importare solo dati sintetici,
+riesaminare manualmente ogni campo e valutare solo su comando esplicito.
+Le CLI sono installate in data/hardening-0.2.1/. Il database esperienza
+precedente resta separato; nessuna migrazione automatica. Il checkpoint
+esterno è opzionale e non autentica la provenienza dell'esito.
