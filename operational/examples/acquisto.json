@@ -1,0 +1,93 @@
+{
+  "version": "pensai-mcda-0.2",
+  "policy": {
+    "version": "0.2.0",
+    "minimum_score": 0.65,
+    "criteria": [
+      {
+        "key": "quality",
+        "label": "Qualità",
+        "weight": 0.6,
+        "direction": "benefit",
+        "scale": {
+          "type": "unit",
+          "meaning_min": "Insufficiente",
+          "meaning_max": "Ottima"
+        }
+      },
+      {
+        "key": "price",
+        "label": "Prezzo",
+        "weight": 0.4,
+        "direction": "cost",
+        "scale": {
+          "type": "measured",
+          "min": 0,
+          "max": 50,
+          "unit": "EUR"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "id": "A",
+      "name": "Alternativa A",
+      "values": {
+        "quality": 1,
+        "price": 20
+      },
+      "gates": {
+        "logic": "PASS",
+        "ethics": "PASS",
+        "feasibility": "PASS",
+        "uncertainty": "PASS",
+        "revisability": "PASS",
+        "safety": "PASS"
+      },
+      "risk_level": 0.2,
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "source_id": "SOURCE_A",
+          "reviewer_id": "REVIEWER_DEMO",
+          "outcome": "SUPPORTS",
+          "independent_attestation": true
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Alternativa B",
+      "values": {
+        "quality": 0.9,
+        "price": 10
+      },
+      "gates": {
+        "logic": "PASS",
+        "ethics": "PASS",
+        "feasibility": "PASS",
+        "uncertainty": "PASS",
+        "revisability": "PASS",
+        "safety": "PASS"
+      },
+      "risk_level": 0.2,
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "source_id": "SOURCE_B",
+          "reviewer_id": "REVIEWER_DEMO",
+          "outcome": "SUPPORTS",
+          "independent_attestation": true
+        }
+      ]
+    }
+  ],
+  "case": {
+    "title": "Scelta dimostrativa",
+    "objective": "Confrontare due forniture fittizie",
+    "deadline": "2027-01-31",
+    "priority": "MEDIUM",
+    "proposer_id": "PROPOSER_DEMO"
+  }
+}

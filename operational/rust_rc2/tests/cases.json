@@ -1,0 +1,1001 @@
+[
+  {
+    "id": "base",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "candidate",
+      "winner": "B",
+      "scores": {
+        "A": 0.84,
+        "B": 0.86
+      }
+    }
+  },
+  {
+    "id": "dominated",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        },
+        {
+          "id": "C",
+          "name": "Alternativa C",
+          "values": {
+            "quality": 0,
+            "price": 20
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "candidate",
+      "winner": "B",
+      "scores": {
+        "A": 0.84,
+        "B": 0.86,
+        "C": 0.24
+      }
+    }
+  },
+  {
+    "id": "single_mediocre",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "M",
+          "name": "Mediocre",
+          "values": {
+            "quality": 0.5,
+            "price": 25
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "abstention",
+      "reason": "below_minimum_score",
+      "winner": null,
+      "scores": {
+        "M": 0.5
+      }
+    }
+  },
+  {
+    "id": "unknown",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": null,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "abstention",
+      "reason": "unknown_value",
+      "winner": null,
+      "scores": {}
+    }
+  },
+  {
+    "id": "tie",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "tie",
+      "winner": null,
+      "tied_ids": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "empty",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": []
+    },
+    "expected": {
+      "status": "abstention",
+      "reason": "no_alternatives",
+      "winner": null
+    }
+  },
+  {
+    "id": "duplicate_id",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "A",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "duplicate_alternative_id"
+  },
+  {
+    "id": "duplicate_name",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "duplicate_alternative_name"
+  },
+  {
+    "id": "duplicate_key",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          },
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "duplicate_criterion"
+  },
+  {
+    "id": "out_of_bounds",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1.1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "out_of_range"
+  },
+  {
+    "id": "missing",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "missing_field"
+  },
+  {
+    "id": "extra",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20,
+            "extra": 1
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "unexpected_field"
+  },
+  {
+    "id": "zero_weights",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "zero_total_weight"
+  },
+  {
+    "id": "invalid_scale",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 0,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "invalid_scale_bounds"
+  },
+  {
+    "id": "negative_weight",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": -1,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "negative_weight"
+  },
+  {
+    "id": "missing_threshold",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "error": "missing_field"
+  },
+  {
+    "id": "zero_benefit_and_max_cost",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "X",
+          "name": "Estremi",
+          "values": {
+            "quality": 0,
+            "price": 50
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "abstention",
+      "reason": "below_minimum_score",
+      "scores": {
+        "X": 0
+      }
+    }
+  },
+  {
+    "id": "max_benefit_and_min_cost",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "X",
+          "name": "Estremi",
+          "values": {
+            "quality": 1,
+            "price": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "candidate",
+      "winner": "X",
+      "scores": {
+        "X": 1
+      }
+    }
+  }
+]

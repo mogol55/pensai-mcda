@@ -1,0 +1,5 @@
+"""Motore deterministico PensAI, foundation 0.1 con integrazione MCDA 0.2."""
+__version__ = "0.2.0rc3"
+FOUNDATION_VERSION = "0.1"
+ALGORITHM_VERSION = "PENSAI_RISOLVO_2.1"
+GOVERNANCE_VERSION = "0.2.1"

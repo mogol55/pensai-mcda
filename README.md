@@ -37,3 +37,10 @@ Il pacchetto è distribuito con manifest SHA-256. Verificare sempre l’integrit
 ## Licenza
 
 Il progetto usa la **PENSAI Attribution License 1.0**. Consultare `LICENSE` per le condizioni di utilizzo e attribuzione.
+
+
+## Candidato RC3 operativo (branch separata)
+
+Il percorso [operational/](operational/) contiene la baseline Python recuperata, i sorgenti
+Rust RC2, la proposta di gate sicurezza e il servizio locale con verifica Python/Rust.
+Vedi [gate di rilascio](operational/RELEASE_GATE.md). Il candidato non è una release certificata.

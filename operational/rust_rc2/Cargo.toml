@@ -1,0 +1,27 @@
+[package]
+name = "pensai-mcda"
+version = "0.2.0-rc.2"
+edition = "2021"
+rust-version = "1.85"
+description = "PensAI MCDA: motore diagnostico deterministico, senza autorizzazione decisionale"
+publish = false
+
+[lib]
+name = "pensai_mcda"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pensai-mcda"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "=1.0.219", features = ["derive"] }
+serde_json = { version = "=1.0.140", features = ["raw_value", "float_roundtrip"] }
+sha2 = "=0.10.8"
+num-bigint = "=0.4.6"
+num-rational = "=0.4.2"
+num-traits = "=0.2.19"
+tiny_http = "=0.12.0"
+
+[profile.release]
+overflow-checks = true

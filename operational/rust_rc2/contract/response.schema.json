@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "response.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "decision_status": {
+          "const": "abstention"
+        },
+        "decision_reason": {
+          "const": "original_governance_not_integrated"
+        },
+        "recommendation": {
+          "type": "null"
+        },
+        "authorization": {
+          "const": false
+        },
+        "diagnostic": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "pensai-mcda-0.2"
+            },
+            "policy_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "policy_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "minimum_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "governance": {
+              "const": "not_evaluated"
+            },
+            "status": {
+              "enum": [
+                "candidate",
+                "tie",
+                "abstention"
+              ]
+            },
+            "reason": {
+              "enum": [
+                "no_alternatives",
+                "no_admissible_alternatives",
+                "unknown_value",
+                "below_minimum_score",
+                "no_unique_candidate",
+                "saw_candidate"
+              ]
+            },
+            "winner": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tied_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "uniqueItems": true
+            },
+            "ranking": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "score": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "topsis": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "details": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "criterion": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "utility": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "weight": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "contribution": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [
+                        "criterion",
+                        "utility",
+                        "weight",
+                        "contribution"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "score",
+                  "topsis",
+                  "details"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "concordance": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "topsis_top_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "version",
+            "policy_version",
+            "policy_sha256",
+            "minimum_score",
+            "governance",
+            "status",
+            "reason",
+            "winner",
+            "tied_ids",
+            "ranking",
+            "concordance",
+            "topsis_top_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "decision_status",
+        "decision_reason",
+        "recommendation",
+        "authorization",
+        "diagnostic"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "input_error"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "status",
+        "code",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

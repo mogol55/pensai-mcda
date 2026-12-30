@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PensAI MCDA 0.2 RC3</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f7;--ink:#172e35;--muted:#52666b;--line:#d6e0e2;--accent:#176c63}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#163b3b;color:white;padding:28px 5vw}header h1{font-size:clamp(24px,4vw,36px);margin:0}header p{margin:4px 0;color:#d0e5e3}
+main{max-width:1180px;margin:24px auto;padding:0 20px}.notice{border-left:4px solid #aa6b19;background:#fff2df;padding:14px 18px;margin-bottom:20px}
+section{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.item{border-top:1px solid var(--line);padding:14px 0}.item:first-child{border-top:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}input,select{width:100%;font:inherit;font-weight:400;border:1px solid #aebfc2;padding:8px 10px;border-radius:6px;background:white;color:var(--ink)}input:focus,select:focus,button:focus{outline:2px solid #16877b;outline-offset:2px}
+button{border:1px solid var(--accent);padding:10px 15px;border-radius:7px;background:white;color:var(--accent);font:inherit;font-weight:650;cursor:pointer}button.primary{background:var(--accent);color:white}button.remove{border-color:#b9c9cc;color:#52666b;padding:5px 10px}button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.muted{color:var(--muted);font-size:14px}.heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.result{font-size:21px;font-weight:700}.row{display:grid;grid-template-columns:minmax(90px,1fr) 4fr 90px;gap:10px;align-items:center;margin:10px 0}.track{height:13px;border-radius:6px;background:#dce7e7;overflow:hidden}.bar{height:100%;background:var(--accent)}details{margin-top:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;background:#edf3f3;padding:10px;border-radius:6px}#error{color:#973232;font-weight:600}[hidden]{display:none!important}
+</style>
+</head>
+<body><header><h1>PensAI MCDA 0.2 RC3</h1><p>Valutazione multicriterio deterministica · governance unificata</p></header>
+<main><div class="notice"><strong>Supporto decisionale formale.</strong> Le attestazioni sono dichiarate, non verificate dal motore. L’esito non autorizza azioni. Il gate sicurezza deve essere esplicitamente superato e documentato dal responsabile umano. L’audit conserva esclusivamente metadati strutturati: non inserire dati personali.</div>
+<section><h2>Problema decisionale</h2><div class="grid"><label>Titolo<input id="title"></label><label>Obiettivo<input id="objective"></label><label>Scadenza (solo validazione)<input id="deadline" type="date"></label><label>Priorità<select id="priority"><option value="LOW">Bassa</option><option value="MEDIUM" selected>Media</option><option value="HIGH">Alta</option><option value="CRITICAL">Critica</option></select></label><label>ID pseudonimo proponente<input id="proposer" placeholder="PROPOSER_1"></label></div></section>
+<section><h2>Policy</h2><div class="grid"><label>Versione policy<input id="policy" value="0.2.0"></label><label>Soglia minima (0–1)<input id="threshold" type="number" min="0" max="1" step="any" placeholder="Obbligatoria"></label></div></section>
+<section><div class="heading"><h2>Criteri</h2><button id="addCriterion">+ Aggiungi criterio</button></div><div id="criteria"></div></section>
+<section><div class="heading"><h2>Alternative</h2><button id="addAlternative">+ Aggiungi alternativa</button></div><p class="muted">I campi di valutazione vuoti sono considerati ignoti, mai zero.</p><div id="alternatives"></div></section>
+<div class="actions"><button class="primary" id="evaluate">Valuta con governance</button><button id="demo">Carica esempio</button></div><p id="error" role="alert"></p>
+<section id="results" hidden aria-live="polite"><h2>Esito decisionale</h2><div class="result" id="status"></div><p id="reason"></p><div id="ranking"></div><div id="excluded"></div><p id="audit" class="muted"></p><button id="verify">Verifica audit</button><p id="verifyResult" class="muted"></p><p id="concordance"></p><p class="muted">La concordanza tra SAW e TOPSIS non misura l'affidabilità della scelta.</p><details><summary>Contributi e risultato JSON</summary><pre id="raw"></pre></details></section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let seq=0,criteria=[],alternatives=[],revision=0;
+function dirty(){revision++;$("results").hidden=true;$("verifyResult").textContent="";}
+document.addEventListener("input",dirty);
+const gates=[["logic","Logica"],["ethics","Etica"],["safety","Sicurezza"],["feasibility","Fattibilità"],["uncertainty","Incertezza"],["revisability","Revisibilità"]];
+const gateStates=[["UNKNOWN","Non noto"],["PASS","Superato (dichiarato)"],["FAIL","Non superato"]];
+const gateDefaults=()=>Object.fromEntries(gates.map(([id])=>[id,"UNKNOWN"]));
+const unique=()=>++seq;
+function element(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;}
+function field(parent,label,value,change,type="text",options){let l=element("label",label),i=document.createElement(options?"select":"input");if(options){for(const [v,t] of options){let opt=element("option",t);opt.value=v;i.append(opt);}}else{i.type=type;if(type==="number")i.step="any";}i.value=value??"";i.addEventListener("input",()=>change(i.value));l.append(i);parent.append(l);return i;}
+function criterion(data={}){criteria.push({uid:unique(),key:"",label:"",weight:"",direction:"benefit",type:"unit",meaning_min:"",meaning_max:"",min:"",max:"",unit:"",...data});render();}
+function alternative(data={}){alternatives.push({uid:unique(),id:"",name:"",source:"",values:{},gates:gateDefaults(),risk_level:"",confidence:"",evidence:[],...data});render();}
+function render(){
+  dirty();
+  $("criteria").replaceChildren();$("alternatives").replaceChildren();
+  criteria.forEach((c,n)=>{let item=element("div",undefined,"item"),head=element("div",undefined,"heading"),title=element("h3","Criterio "+(n+1)),remove=element("button","Rimuovi","remove");remove.onclick=()=>{criteria=criteria.filter(x=>x.uid!==c.uid);alternatives.forEach(a=>delete a.values[c.uid]);render();};head.append(title,remove);let grid=element("div",undefined,"grid");field(grid,"Chiave",c.key,v=>{c.key=v;refreshValueLabels();});field(grid,"Nome",c.label,v=>{c.label=v;refreshValueLabels();});field(grid,"Peso",c.weight,v=>c.weight=v,"number");field(grid,"Direzione",c.direction,v=>c.direction=v,"text",[["benefit","Beneficio"],["cost","Costo"]]);field(grid,"Scala",c.type,v=>{c.type=v;render();},"text",[["unit","Normalizzata 0–1"],["measured","Quantitativa"]]);if(c.type==="unit"){field(grid,"Significato di 0",c.meaning_min,v=>c.meaning_min=v);field(grid,"Significato di 1",c.meaning_max,v=>c.meaning_max=v);}else{field(grid,"Minimo",c.min,v=>c.min=v,"number");field(grid,"Massimo",c.max,v=>c.max=v,"number");field(grid,"Unità di misura",c.unit,v=>c.unit=v);}item.append(head,grid);$("criteria").append(item);});
+  alternatives.forEach((a,n)=>{
+    let item=element("div",undefined,"item"),head=element("div",undefined,"heading"),title=element("h3","Alternativa "+(n+1)),remove=element("button","Rimuovi","remove");
+    remove.onclick=()=>{alternatives=alternatives.filter(x=>x.uid!==a.uid);render();};head.append(title,remove);
+    let grid=element("div",undefined,"grid");
+    field(grid,"ID pseudonimo",a.id,v=>a.id=v);field(grid,"Nome",a.name,v=>a.name=v);
+    criteria.forEach(c=>{let i=field(grid,c.label||c.key||"Valore",a.values[c.uid],v=>a.values[c.uid]=v,"number");i.parentElement.dataset.criterion=String(c.uid);});
+    field(grid,"Rischio dichiarato (0–1)",a.risk_level,v=>a.risk_level=v,"number");field(grid,"Confidenza dichiarata (0–1)",a.confidence,v=>a.confidence=v,"number");
+    item.append(head,grid,element("h3","Gate obbligatori"));
+    let gg=element("div",undefined,"grid");gates.forEach(([key,label])=>field(gg,label,a.gates[key],v=>a.gates[key]=v,"text",gateStates));item.append(gg);
+    let evHead=element("div",undefined,"heading"),add=element("button","+ Evidenza");
+    add.onclick=()=>{a.evidence.push({source_id:"",reviewer_id:"",outcome:"UNDETERMINED",independent_attestation:false});render();};
+    evHead.append(element("h3","Evidenze dichiarate"),add);item.append(evHead);
+    if(!a.evidence.length)item.append(element("p","Nessuna evidenza: il gate evidence non può essere superato.","muted"));
+    a.evidence.forEach((ev,j)=>{let eg=element("div",undefined,"grid");
+      field(eg,"ID fonte",ev.source_id,v=>ev.source_id=v);field(eg,"ID revisore",ev.reviewer_id,v=>ev.reviewer_id=v);
+      field(eg,"Esito",ev.outcome,v=>ev.outcome=v,"text",[["UNDETERMINED","Indeterminato"],["SUPPORTS","Supporta"],["CONTRADICTS","Contraddice"]]);
+      field(eg,"Attestazione indipendente",ev.independent_attestation?"true":"false",v=>ev.independent_attestation=v==="true","text",[["false","No"],["true","Sì, dichiarata"]]);
+      let del=element("button","Rimuovi evidenza","remove");del.onclick=()=>{a.evidence.splice(j,1);render();};eg.append(del);item.append(eg);
+    });$("alternatives").append(item);
+  });
+}
+function refreshValueLabels(){document.querySelectorAll("[data-criterion]").forEach(l=>{let c=criteria.find(x=>String(x.uid)===l.dataset.criterion);l.firstChild.nodeValue=c.label||c.key||"Valore";});}
+function number(v,required=false){if(v.trim()===""){if(required)throw new Error("Compila i pesi, le scale e la soglia richiesti.");return null;}let n=Number(v);if(!Number.isFinite(n))throw new Error("Numero non valido.");return n;}
+function request(){
+ const keys=criteria.map(c=>c.key);if(new Set(keys).size!==keys.length)throw new Error("Le chiavi dei criteri devono essere univoche.");
+ return {
+ version:"pensai-mcda-0.2",
+ case:{title:$("title").value,objective:$("objective").value,deadline:$("deadline").value,priority:$("priority").value,proposer_id:$("proposer").value},
+ policy:{version:$("policy").value,minimum_score:number($("threshold").value,true),criteria:criteria.map(c=>({key:c.key,label:c.label,weight:number(c.weight,true),direction:c.direction,scale:c.type==="unit"?{type:"unit",meaning_min:c.meaning_min,meaning_max:c.meaning_max}:{type:"measured",min:number(c.min,true),max:number(c.max,true),unit:c.unit}}))},
+ alternatives:alternatives.map(a=>({id:a.id,name:a.name,values:Object.fromEntries(criteria.map(c=>[c.key,number(a.values[c.uid]??"")])),gates:a.gates,risk_level:number(a.risk_level),confidence:number(a.confidence),evidence:a.evidence}))};
+
+}
+const labels={RACCOMANDAZIONE:"Raccomandazione formale",APPROVAZIONE_UMANA_RICHIESTA:"Approvazione umana richiesta",ASTENSIONE:"Astensione"};
+$("evaluate").onclick=async()=>{
+ let b=$("evaluate");b.disabled=true;$("error").textContent="";$("results").hidden=true;$("verifyResult").textContent="";
+ try{
+   let submitted=revision,demand=request(),resp=await fetch("/v2/decisions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(demand)}),out=await resp.json();
+   if(submitted!==revision)return;
+   if(!resp.ok)throw new Error((out.code||out.error||"Errore")+(out.path?" — "+out.path:""));
+   let d=out.diagnostic,v=out.via_unica;
+   $("status").textContent=(d.status==="tie"?"Astensione — parità":labels[v.status])+(v.option_id?" · "+(out.options.find(r=>r.id===v.option_id)?.label??v.option_id):"");
+   $("reason").textContent=v.reasons.join(" ") + (v.review_triggers.length?" · "+v.review_triggers.join(", "):"");
+   $("ranking").replaceChildren();
+   d.ranking.forEach(r=>{let row=element("div",undefined,"row"),track=element("div",undefined,"track"),bar=element("div",undefined,"bar");bar.style.width=(100*r.score)+"%";track.append(bar);row.append(element("span",r.name),track,element("span",r.score.toFixed(5)));$("ranking").append(row);});
+   $("excluded").replaceChildren();out.options.filter(o=>!o.eligible).forEach(o=>$("excluded").append(element("p",o.label+" — esclusa: "+o.exclusion_reasons.join("; "),"muted")));
+   $("concordance").textContent="Concordanza tra metodi: "+(d.concordance===null?"non valutabile":d.concordance?"sì":"no");
+   $("audit").textContent="Audit: evento "+out.metadata.audit.sequence+" · impronta "+out.metadata.audit.head+" · Verifica Rust: "+(out.metadata.rust_verification==="MATCHED"?"concorde":"non richiesta (solo sviluppo Python)");
+   $("raw").textContent=JSON.stringify(out,null,2);$("results").hidden=false;
+ }catch(e){$("error").textContent=e.message;}finally{b.disabled=false;}
+};
+$("verify").onclick=async()=>{try{let r=await fetch("/v2/audit/verify"),o=await r.json();$("verifyResult").textContent=r.ok&&o.valid?"Catena integra: "+o.events+" eventi. Testa: "+o.head:"Audit non disponibile o non integro.";}catch(e){$("verifyResult").textContent="Verifica non riuscita.";}};
+$("demo").onclick=()=>{
+ criteria=[];alternatives=[];$("threshold").value="0.65";$("title").value="Scelta dimostrativa";$("objective").value="Confrontare due forniture fittizie";$("deadline").value="2027-01-31";$("priority").value="MEDIUM";$("proposer").value="PROPOSER_DEMO";
+ criterion({key:"quality",label:"Qualità",weight:"0.6",type:"unit",meaning_min:"Insufficiente",meaning_max:"Ottima"});criterion({key:"price",label:"Prezzo",weight:"0.4",direction:"cost",type:"measured",min:"0",max:"50",unit:"EUR"});let [q,p]=criteria;
+ for(const [id,quality,price] of [["A","1","20"],["B","0.9","10"]])alternative({id,name:"Alternativa "+id,values:{[q.uid]:quality,[p.uid]:price},gates:Object.fromEntries(gates.map(([k])=>[k,"PASS"])),risk_level:"0.2",confidence:"0.8",evidence:[{source_id:"SOURCE_"+id,reviewer_id:"REVIEWER_DEMO",outcome:"SUPPORTS",independent_attestation:true}]});
+};
+$("addCriterion").onclick=()=>criterion();$("addAlternative").onclick=()=>alternative();criterion();alternative();
+</script></body></html>
