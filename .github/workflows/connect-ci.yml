@@ -1,0 +1,63 @@
+name: PENSAI CONNECT RC4 integration checks
+on:
+  push:
+    branches: ['connect/0.1-rc4']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  connect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify entire RC4 engine and deterministic overlay
+        run: |
+          git diff --exit-code b0a36cf064c6aa9053db14c8f15e8e5838156aaa HEAD -- operational
+          (cd operational/rust_rc2 && sha256sum -c MANIFEST.sha256)
+          python3 connect/build_ui.py studio/ui.html /tmp/connect-ui.html
+          cmp connect/ui.html /tmp/connect-ui.html
+          bash -n connect/install_connect.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Adapter and separate archive unit tests
+        run: |
+          node --test connect/test_connect.cjs
+          python -m unittest discover -s connect -p test_archive.py -v
+      - name: Build exact RC4 Rust
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal
+          cargo +1.85.0 test --locked --all-targets --manifest-path operational/rust_rc2/Cargo.toml
+          cargo +1.85.0 build --locked --release --manifest-path operational/rust_rc2/Cargo.toml
+      - name: Unchanged RC4 engine regression
+        run: |
+          python -m pip install 'jsonschema==4.23.0' 'playwright==1.51.0'
+          cd operational
+          export PENSAI_REQUIRE_RUST=1 PENSAI_RUST_BIN="$PWD/rust_rc2/target/release/pensai-mcda"
+          python -m unittest discover -s tests -v
+      - name: Real browser regression and Connect end-to-end
+        run: |
+          python -m playwright install --with-deps chromium
+          python studio/test_studio.py --operational operational --studio connect/ui.html --binary operational/rust_rc2/target/release/pensai-mcda --screenshots "$RUNNER_TEMP/studio-shots"
+          python connect/test_connect_e2e.py --operational operational --studio connect/ui.html --binary operational/rust_rc2/target/release/pensai-mcda --screenshots "$RUNNER_TEMP/connect-shots"
+      - name: Save review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: connect-browser-screenshots
+          path: ${{ runner.temp }}/connect-shots/
+      - name: Package verified Connect UI and dedicated archive CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/connect-package"
+          cp connect/ui.html connect/README.md connect/install_connect.sh connect/archive.py "$RUNNER_TEMP/connect-package/"
+          (cd "$RUNNER_TEMP/connect-package" && sha256sum ui.html README.md install_connect.sh archive.py > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pensai-connect-0.1
+          path: ${{ runner.temp }}/connect-package/
