@@ -1,0 +1,52 @@
+{
+  "contract_version": "1.0.0",
+  "decision_metadata": {
+    "decision_id": "SYNTH",
+    "rubric_version": "1.0.0"
+  },
+  "title": "Caso sintetico Core",
+  "objective": "Confrontare attività",
+  "priority": "low",
+  "rubric": [
+    {
+      "key": "impact",
+      "weight_basis": 6000,
+      "critical": true,
+      "min_absolute": 0.5
+    },
+    {
+      "key": "cost",
+      "weight_basis": 4000,
+      "invert": true
+    }
+  ],
+  "hard_constraints": [
+    "blocked"
+  ],
+  "seed_options": [
+    {
+      "id": "A",
+      "label": "Alfa prova",
+      "data": {
+        "scores": {
+          "impact": 0.9,
+          "cost": 0.2
+        },
+        "violates": []
+      }
+    },
+    {
+      "id": "B",
+      "label": "Beta prova",
+      "data": {
+        "scores": {
+          "impact": 0.4,
+          "cost": 0.3
+        },
+        "violates": [
+          "blocked"
+        ]
+      }
+    }
+  ]
+}

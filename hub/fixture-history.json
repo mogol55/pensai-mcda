@@ -1,0 +1,27 @@
+{
+  "payload": {
+    "format": "PENSAI_HISTORY_0.2",
+    "source_sha256": "ff16c71265cc2b186eaa290408afc97ab846f2876c2a54d41c4cf26b43615050",
+    "captured_at": "2026-12-30T14:57:11.095929+00:00",
+    "counts": {
+      "decisions": 1,
+      "evidence": 0,
+      "feedback": 0,
+      "rubric_versions": 0,
+      "test_runs": 0,
+      "release_versions": 0,
+      "reward_events": 0,
+      "lessons_learned": 1
+    },
+    "lesson_status_counts": {
+      "PROPOSED": 1,
+      "REVIEWED": 0,
+      "APPROVED": 0,
+      "REJECTED": 0
+    },
+    "reward_marked_verified": 0,
+    "trust": "LEGACY_DECLARED_NOT_AUTHENTICATED",
+    "execution_authorized": false
+  },
+  "sha256": "aa2b691f7b548fa1e3253ba3143b172b0a0326a32a483f6df90ad48a71aa4311"
+}

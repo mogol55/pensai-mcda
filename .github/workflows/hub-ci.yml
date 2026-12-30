@@ -1,0 +1,65 @@
+name: PENSAI HUB RC4 integration checks
+on:
+  push:
+    branches: ['hub/0.2-rc4']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hub:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Frozen RC4 and reproducible overlay
+        run: |
+          git diff --exit-code b0a36cf064c6aa9053db14c8f15e8e5838156aaa HEAD -- operational
+          (cd operational/rust_rc2 && sha256sum -c MANIFEST.sha256)
+          python3 hub/build_ui.py connect/ui.html /tmp/hub-ui.html
+          cmp hub/ui.html /tmp/hub-ui.html
+          bash -n hub/install_hub.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Adapter, history and archive unit tests
+        run: |
+          node --test connect/test_connect.cjs hub/test_hub.cjs
+          python -m unittest discover -s connect -p test_archive.py -v
+          python -m unittest discover -s hub -p test_history.py -v
+      - name: Exact RC4 Rust
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal
+          cargo +1.85.0 test --locked --all-targets --manifest-path operational/rust_rc2/Cargo.toml
+          cargo +1.85.0 build --locked --release --manifest-path operational/rust_rc2/Cargo.toml
+      - name: RC4 Python regression
+        run: |
+          python -m pip install 'jsonschema==4.23.0' 'playwright==1.51.0'
+          cd operational
+          export PENSAI_REQUIRE_RUST=1 PENSAI_RUST_BIN="$PWD/rust_rc2/target/release/pensai-mcda"
+          python -m unittest discover -s tests -v
+      - name: Real browser regression and Hub end-to-end
+        run: |
+          python -m playwright install --with-deps chromium
+          python studio/test_studio.py --operational operational --studio hub/ui.html --binary operational/rust_rc2/target/release/pensai-mcda
+          python connect/test_connect_e2e.py --operational operational --studio hub/ui.html --binary operational/rust_rc2/target/release/pensai-mcda
+          python hub/test_hub_e2e.py --operational operational --studio hub/ui.html --binary operational/rust_rc2/target/release/pensai-mcda --screenshots "$RUNNER_TEMP/hub-shots"
+      - name: Save review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hub-browser-screenshots
+          path: ${{ runner.temp }}/hub-shots/
+      - name: Package verified Hub
+        run: |
+          mkdir -p "$RUNNER_TEMP/hub-package"
+          cp hub/ui.html hub/README.md hub/install_hub.sh hub/archive.py hub/history.py hub/browser_bridge.py "$RUNNER_TEMP/hub-package/"
+          (cd "$RUNNER_TEMP/hub-package" && sha256sum ui.html README.md install_hub.sh archive.py history.py browser_bridge.py > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pensai-hub-0.2
+          path: ${{ runner.temp }}/hub-package/
