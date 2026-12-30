@@ -36,11 +36,12 @@ jobs:
           python3 hardening/pin.py --check
       - name: Original ecosystem plus SAPIENS structural and privacy probes
         run: |
-          PYTHONPATH="$PWD/operational" node --test connect/test_connect.cjs hub/test_hub.cjs hardening/test_adapters.cjs sapiens/test_sapiens.cjs
+          PYTHONPATH="$PWD/operational" node --test connect/test_connect.cjs hub/test_hub.cjs hardening/test_adapters.cjs sapiens/test_sapiens.cjs sapiens/validation/test_review.cjs
           python -m unittest discover -s connect -p test_archive.py -v
           python -m unittest discover -s hub -p test_history.py -v
           python -m unittest discover -s hardening -p 'test_*.py' -v
           python -m unittest discover -s sapiens -p 'test_inventory.py' -v
+          python -m unittest discover -s sapiens/validation -p 'test_validation.py' -v
       - name: Exact RC4 Rust
         run: |
           rustup toolchain install 1.85.0 --profile minimal
@@ -72,7 +73,9 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/sapiens-lab"
           cp sapiens/{ui.html,catalog.json,inventory.py,fixture-local.json,fixture-inventory.json,README.md} "$RUNNER_TEMP/sapiens-lab/"
-          (cd "$RUNNER_TEMP/sapiens-lab" && sha256sum ui.html catalog.json inventory.py fixture-local.json fixture-inventory.json README.md > SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/sapiens-lab/validation"
+          cp sapiens/validation/{README.md,observations.json,scan.py,verify_manifest.py,verify_sources.py} "$RUNNER_TEMP/sapiens-lab/validation/"
+          (cd "$RUNNER_TEMP/sapiens-lab" && sha256sum ui.html catalog.json inventory.py fixture-local.json fixture-inventory.json README.md validation/{README.md,observations.json,scan.py,verify_manifest.py,verify_sources.py} > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: pensai-sapiens-lab
