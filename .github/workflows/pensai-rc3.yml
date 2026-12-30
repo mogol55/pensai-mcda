@@ -48,6 +48,7 @@ jobs:
           export PENSAI_REQUIRE_RUST=1
           export PENSAI_RUST_BIN="$(pwd)/rust_rc2/target/release/pensai-mcda"
           python -m unittest discover -s tests -p test_rust_integration.py -v
+          python -m unittest discover -s tests -p test_hf_demo.py -v
       - name: Browser install for E2E
         run: python -m playwright install --with-deps chromium
       - name: Governed UI with real Rust binary
@@ -55,3 +56,35 @@ jobs:
           export PENSAI_REQUIRE_RUST=1
           export PENSAI_RUST_BIN="$(pwd)/rust_rc2/target/release/pensai-mcda"
           python tests/ui_smoke.py
+      - name: Package tested Linux x86_64 candidate
+        run: |
+          bundle="$RUNNER_TEMP/pensai-rc3-bundle"
+          mkdir -p "$bundle"
+          git -C .. archive --format=tar HEAD operational LICENSE | tar -xf - -C "$bundle"
+          install -Dm755 rust_rc2/target/release/pensai-mcda "$bundle/operational/rust_rc2/target/release/pensai-mcda"
+          (cd "$bundle" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          tar -czf "$RUNNER_TEMP/pensai-rc3-linux-x86_64.tar.gz" -C "$bundle" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pensai-rc3-linux-x86_64-candidate
+          path: ${{ runner.temp }}/pensai-rc3-linux-x86_64.tar.gz
+  demo-image:
+    runs-on: ubuntu-24.04
+    needs: verify
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build synthetic CPU demo
+        run: docker build -f operational/hf_demo/Dockerfile -t pensai-demo-rc3 operational
+      - name: Verify synthetic scenario in container
+        run: |
+          docker run --rm pensai-demo-rc3 python -c "from hf_demo.scenarios import evaluate_synthetic; r=evaluate_synthetic('Veto sicurezza su B'); assert r['result']['via_unica']['option_id']=='A'; assert r['result']['metadata']['rust_verification']=='MATCHED'; print('Synthetic demo: veto and Rust match OK')"
+      - name: Verify Gradio server starts
+        run: |
+          docker run -d --name pensai-demo-ci -p 127.0.0.1:7860:7860 pensai-demo-rc3
+          trap 'docker logs pensai-demo-ci; docker rm -f pensai-demo-ci' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:7860/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1

@@ -11,3 +11,9 @@
 ## 0.2.0-rc1 — 2026-12-21
 - Nucleo puro a riferimenti fissi, validazione, concordanza e test comuni.
 - UI diagnostica senza autorità decisionale e senza audit; 48 test superati su Linux Mint.
+
+## 0.2.0rc3 — candidato
+- Ripristino della baseline verificata; governance 0.2.1: gate safety esplicito, non compensabile.
+- Bridge fail-closed con Rust RC2 (senza porting delle regole Python), metadato e tracciamento del confronto.
+- Cargo.lock generato tramite runner GitHub, CI e test browser sui casi di sicurezza.
+- Demo sintetica CPU separata, non ancora distribuita.

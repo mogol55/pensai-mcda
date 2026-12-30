@@ -86,5 +86,5 @@ def verify_rust(data, result):
                and envelope.get("decision_reason") == "original_governance_not_integrated")
         compare_diagnostics(result["diagnostic"], envelope["diagnostic"], not request["alternatives"])
         return "MATCHED"
-    except (OSError, ValueError, TypeError, KeyError, OverflowError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError, subprocess.SubprocessError) as exc:
         raise EngineVerificationError("RUST_VERIFICATION_FAILED") from exc

@@ -5,7 +5,9 @@ La governance Python resta l'autorità formale; il motore Rust RC2 effettua la v
 dello scoring. Il gate sicurezza è obbligatorio, non compensabile e non certifica la sicurezza reale.
 
 - [Gate di rilascio, provenienza e avvio](RELEASE_GATE.md)
+- [Procedura di pilot locale e rollback](RUNBOOK_PILOT.md)
 - [Contratti JSON](contract/)
+- [Demo CPU separata (candidato)](hf_demo/README.md)
 - [Esempio fittizio](examples/acquisto.json)
 - [Documentazione storica RC2](README_BASELINE_RC2.md)
 

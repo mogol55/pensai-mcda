@@ -35,7 +35,7 @@ const gateStates=[["UNKNOWN","Non noto"],["PASS","Superato (dichiarato)"],["FAIL
 const gateDefaults=()=>Object.fromEntries(gates.map(([id])=>[id,"UNKNOWN"]));
 const unique=()=>++seq;
 function element(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;}
-function field(parent,label,value,change,type="text",options){let l=element("label",label),i=document.createElement(options?"select":"input");if(options){for(const [v,t] of options){let opt=element("option",t);opt.value=v;i.append(opt);}}else{i.type=type;if(type==="number")i.step="any";}i.value=value??"";i.addEventListener("input",()=>change(i.value));l.append(i);parent.append(l);return i;}
+function field(parent,label,value,change,type="text",options){let l=element("label",label),i=document.createElement(options?"select":"input");if(options){for(const [v,t] of options){let opt=element("option",t);opt.value=v;i.append(opt);}}else{i.type=type;if(type==="number")i.step="any";}i.setAttribute("aria-label",label);i.value=value??"";i.addEventListener("input",()=>change(i.value));l.append(i);parent.append(l);return i;}
 function criterion(data={}){criteria.push({uid:unique(),key:"",label:"",weight:"",direction:"benefit",type:"unit",meaning_min:"",meaning_max:"",min:"",max:"",unit:"",...data});render();}
 function alternative(data={}){alternatives.push({uid:unique(),id:"",name:"",source:"",values:{},gates:gateDefaults(),risk_level:"",confidence:"",evidence:[],...data});render();}
 function render(){
@@ -63,7 +63,7 @@ function render(){
     });$("alternatives").append(item);
   });
 }
-function refreshValueLabels(){document.querySelectorAll("[data-criterion]").forEach(l=>{let c=criteria.find(x=>String(x.uid)===l.dataset.criterion);l.firstChild.nodeValue=c.label||c.key||"Valore";});}
+function refreshValueLabels(){document.querySelectorAll("[data-criterion]").forEach(l=>{let c=criteria.find(x=>String(x.uid)===l.dataset.criterion);l.firstChild.nodeValue=c.label||c.key||"Valore";l.querySelector("input").setAttribute("aria-label",c.label||c.key||"Valore");});}
 function number(v,required=false){if(v.trim()===""){if(required)throw new Error("Compila i pesi, le scale e la soglia richiesti.");return null;}let n=Number(v);if(!Number.isFinite(n))throw new Error("Numero non valido.");return n;}
 function request(){
  const keys=criteria.map(c=>c.key);if(new Set(keys).size!==keys.length)throw new Error("Le chiavi dei criteri devono essere univoche.");
