@@ -7,7 +7,7 @@ def rep(old,new):
  assert base.count(old)==1,(old,base.count(old))
  base=base.replace(old,new,1)
 rep('<title>PENSAI STUDIO CONNECT · RC4</title>','<title>PENSAI HUB · RC4</title>')
-rep('<span class="brand-small">STUDIO · CONNECT</span>','<span class="brand-small">HUB · 0.2.1</span>')
+rep('<span class="brand-small">STUDIO · CONNECT</span>','<span class="brand-small">HUB · 0.2.2</span>')
 rep('const $=id=>', (here/'hub.js').read_text()+'\nconst $=id=>')
 rep('let importInfo=null, dossierSources=[], dossierHashes=[];', 'let importInfo=null, dossierSources=[], dossierHashes=[];')
 rep('function clearConnect(){importInfo=null;dossierSources=[];dossierHashes=[];}','function clearConnect(){importInfo=null;dossierSources=[];dossierHashes=[];hubPap=null;hubHistory=null;}')

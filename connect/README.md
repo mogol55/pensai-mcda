@@ -42,9 +42,9 @@ Orchestrator ha dipendenza Pydantic 2 da risolvere su copia, directory Layer
 vuota. Non validati i flussi nativi worker/browser su rete reale, l'archivio
 storico e la compatibilità completa fra versioni. Nessun deploy pubblico.
 
-## Uso locale — candidato hardening
+## Uso locale — consolidamento 0.2.2 RC4
 
-Questa versione è candidata al secondo audit, non installata automaticamente.
+Questa versione consolida Hub e Hardening dopo tre audit indipendenti; non viene installata automaticamente.
 Usare solo il pacchetto completo verificato, con la struttura connect/, hub/,
 hardening/; i vecchi comandi di installazione 0.1/0.2 sono superati.
 Vedere [registro audit e procedura](../hardening/AUDIT-REGISTER.md).
@@ -59,6 +59,6 @@ python3 hardening/install.py --target connect --maintenance --restore
 
 Aprire direttamente http://127.0.0.1:8766/ . Importare solo dati sintetici,
 riesaminare manualmente ogni campo e valutare solo su comando esplicito.
-Le CLI sono installate in data/hardening-0.2.1/. Il database esperienza
+Le CLI sono installate in data/hardening-0.2.2/. Il database esperienza
 precedente resta separato; nessuna migrazione automatica. Il checkpoint
 esterno è opzionale e non autentica la provenienza dell'esito.

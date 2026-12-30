@@ -81,7 +81,7 @@ function coreUnico(data){
 }
 async function worker(entry){
  const fields=["sequence","record_id","created_at","previous_hash","report_hash","entry_hash","report"];
- req(keys(entry,fields)&&Number.isSafeInteger(entry.sequence)&&entry.sequence>=1&&typeof entry.record_id==="string"&&entry.record_id.length<=100&&typeof entry.created_at==="string"&&Number.isFinite(Date.parse(entry.created_at))&&[entry.previous_hash,entry.report_hash,entry.entry_hash].every(hex),"Attesa una singola registrazione Worker RISOLVO; non l'intera catena.");
+ req(keys(entry,fields)&&Number.isSafeInteger(entry.sequence)&&entry.sequence>=1&&typeof entry.record_id==="string"&&entry.record_id.length<=100&&C.timestamp(entry.created_at)&&[entry.previous_hash,entry.report_hash,entry.entry_hash].every(hex),"Attesa una singola registrazione Worker RISOLVO; non l'intera catena.");
  req(entry.sequence!==1||entry.previous_hash==="0".repeat(64),"Genesis Worker incoerente.");
  req(await C.digest(C.canonical(entry.report))===entry.report_hash,"Hash rapporto Worker non coincide.");
  const body={registry_version:"PENSAI_REGISTRY_1",sequence:entry.sequence,record_id:entry.record_id,created_at:entry.created_at,previous_hash:entry.previous_hash,report_hash:entry.report_hash};
@@ -119,7 +119,7 @@ function pap(data){
 async function history(env){
  const ks=["decisions","evidence","feedback","rubric_versions","test_runs","release_versions","reward_events","lessons_learned"],ss=["PROPOSED","REVIEWED","APPROVED","REJECTED"],v=env?.payload;
  const count=x=>Number.isSafeInteger(x)&&x>=0;
- req(keys(env,["payload","sha256"])&&hex(env.sha256)&&keys(v,["format","source_sha256","captured_at","counts","lesson_status_counts","reward_marked_verified","trust","execution_authorized"])&&v.format==="PENSAI_HISTORY_0.2"&&hex(v.source_sha256)&&typeof v.captured_at==="string"&&Number.isFinite(Date.parse(v.captured_at))&&v.trust==="LEGACY_DECLARED_NOT_AUTHENTICATED"&&v.execution_authorized===false,"Atteso inventario storico minimizzato 0.2.");
+ req(keys(env,["payload","sha256"])&&hex(env.sha256)&&keys(v,["format","source_sha256","captured_at","counts","lesson_status_counts","reward_marked_verified","trust","execution_authorized"])&&v.format==="PENSAI_HISTORY_0.2"&&hex(v.source_sha256)&&C.timestamp(v.captured_at)&&v.trust==="LEGACY_DECLARED_NOT_AUTHENTICATED"&&v.execution_authorized===false,"Atteso inventario storico minimizzato 0.2.");
  req(keys(v.counts,ks)&&ks.every(k=>count(v.counts[k]))&&keys(v.lesson_status_counts,ss)&&ss.every(k=>count(v.lesson_status_counts[k]))&&ss.reduce((a,k)=>a+v.lesson_status_counts[k],0)===v.counts.lessons_learned&&count(v.reward_marked_verified)&&v.reward_marked_verified<=v.counts.reward_events,"Conteggi archivio non validi.");
  req(await C.digest(C.canonical(v))===env.sha256,"Hash inventario storico non coincide.");
  return v;

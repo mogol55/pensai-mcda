@@ -30,7 +30,14 @@ def run(source,ui,binary,shots=None):
      else:external.append(r.request.url);r.abort()
     page.route("**/*",route)
     page.on("request",lambda r:posts.append(r.post_data_json) if r.url.endswith("/v2/decisions") and r.method=="POST" else None)
-    page.on("dialog",lambda d:d.accept())
+    history_dialogs=[]
+    def on_dialog(d):
+     if "Importare la sintesi storica?" in d.message:
+      history_dialogs.append(d.message)
+      if len(history_dialogs)==1:d.dismiss()
+      else:d.accept()
+     else:d.accept()
+    page.on("dialog",on_dialog)
     page.goto(url+"/");expect(page.get_by_text("RC4 online")).to_be_visible()
     for source_id,f,title in [("workerImport","worker","Caso sintetico di integrazione"),("foundationImport","foundation","Caso sintetico Foundation"),("coreImport","core","Caso sintetico Core"),("layerImport","layer","Caso sintetico Layer"),("orchestratorImport","orchestrator","Caso sintetico Orchestrator")]:
      page.get_by_text("Altri componenti PENSAI",exact=True).click()
@@ -38,8 +45,14 @@ def run(source,ui,binary,shots=None):
      expect(page.get_by_label("Titolo",exact=True)).to_have_value(title)
      expect(page.locator("#connectBanner")).to_contain_text("Nessun PASS importato")
      assert not posts
-    page.locator("#historyImport").set_input_files(str(HERE/"fixture-history.json"))
+    with page.expect_event("dialog"):
+     page.locator("#historyImport").set_input_files(str(HERE/"fixture-history.json"))
+    expect(page.get_by_text("Decisioni storiche",exact=True)).to_have_count(0)
+    expect(page.get_by_label("Titolo",exact=True)).to_have_value("Caso sintetico Orchestrator")
+    with page.expect_event("dialog"):
+     page.locator("#historyImport").set_input_files(str(HERE/"fixture-history.json"))
     expect(page.get_by_text("Decisioni storiche",exact=True)).to_be_visible()
+    assert len(history_dialogs)==2 and not posts
     partial=root/"partial.json";partial.write_text(json.dumps(json.loads((HERE/"fixture-pap.json").read_text())["packets"][0]))
     page.locator("#papImport").set_input_files(str(partial));expect(page.locator("#connectBanner")).to_contain_text("PAP REVIEW_REQUIRED")
     page.get_by_label("Priorità",exact=True).select_option("MEDIUM");page.get_by_label("ID pseudonimo proponente",exact=True).fill("DEMO_TEST")

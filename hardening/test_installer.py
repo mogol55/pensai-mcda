@@ -45,14 +45,14 @@ class InstallerTests(unittest.TestCase):
         prior=self.ui.read_bytes()
         with patch.object(I,"runtime",side_effect=self.mock_runtime):
             self.assertTrue(I.operate(self.r,ROOT,"hub",8766,check=True)["valid"])
-            self.assertFalse((self.r/"data/hardening-0.2.1").exists())
+            self.assertFalse((self.r/"data/hardening-0.2.2").exists())
             result=I.operate(self.r,ROOT,"hub",8766)
             self.assertEqual(result["current_ui"],I.PINS["hub/ui.html"])
             self.assertEqual(result,I.operate(self.r,ROOT,"hub",8766))
             self.assertEqual(I.operate(self.r,ROOT,"hub",8766,restore=True)["current_ui"],I.sha(prior))
         self.assertEqual(self.ui.read_bytes(),prior)
         self.assertEqual(I.digest(self.mod),self.manifest["operational/pensai_app/module.py"])
-        self.assertTrue((self.r/"data/hardening-0.2.1/archive-hub.py").exists())
+        self.assertTrue((self.r/"data/hardening-0.2.2/archive-hub.py").exists())
     def test_rollback_on_audit_change(self):
         prior=self.ui.read_bytes();calls=[]
         def changed(port,h):

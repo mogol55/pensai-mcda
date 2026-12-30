@@ -21,6 +21,7 @@ async function loadPap(data,sha,start){
 async function loadHistory(data,sha,start){
  const report=await HUB.history(data);
  if(revision!==start||running)return;
+ if(!window.confirm("Importare la sintesi storica? Sono conteggi dichiarati e non autenticati, senza testi o dati del caso. Non aggiornano RC4 e non autorizzano azioni. La sintesi precedente sarà sostituita."))return;
  hubHistory=report;changedRender();
 }
 function renderHubSources(){

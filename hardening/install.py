@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""PENSAI 0.2.1: reversible local UI upgrade, never elevates privileges."""
+"""PENSAI 0.2.2: reversible local UI upgrade, never elevates privileges."""
 import argparse,fcntl,hashlib,importlib.util,importlib._bootstrap_external as bytecode
 import json,os,re,stat,sys,tarfile,tempfile,urllib.request
 from pathlib import Path
 PACKAGE_SHA="2ec162ea03857bfa14815f7c5d3ce21f9aa6d13a76c47fc52090b74445dc31cd"
 UI="operational/pensai_app/ui.html"
 LEGACY_UI={
+ "connect-hardening-0.2.1":"6d927c7ea71ea8fe395a5c050a61d81a3d6fa13cc44b34531305975ffb1ea0a6",
+ "hub-hardening-0.2.1":"dc77788534117c6ab1c3ca01b16bafa5f036ee87da90d1fba346f05e022d0053",
  "studio":"9e2f923bfdbc901d0f62cc07ef6de5f437ba4e71a2bfc701ce8bd40b67610538",
  "connect":"7a8409e34070b1234daed835d75b746aec55b64750a04d61e8a02a80970fd65c",
  "hub":"c0e25aea027dffbeb4c7972a19aea5bd48550662f9f06269e9c5f15aadc50404",
 }
-PINS = {"connect/archive.py": "46237688486b5ede4b0a74d515ded82b13c6e9545dedc1dc4d329a666532d976", "connect/ui.html": "6d927c7ea71ea8fe395a5c050a61d81a3d6fa13cc44b34531305975ffb1ea0a6", "hub/archive.py": "dd1b7f4ba65c400eba9179d1198905bda569048abce904646083c6a6f7160e79", "hub/browser_bridge.py": "bc2febe22b1878b3f5066cb57f127ba138fbf51063b25a8acbf47b3dc1910c4c", "hub/history.py": "445bf2fe46bad3d96e9c5cb60c430bf34ebdca23b98620833272062809f46a84", "hub/ui.html": "dc77788534117c6ab1c3ca01b16bafa5f036ee87da90d1fba346f05e022d0053"}  # PAYLOAD_PINS
+PINS = {"connect/archive.py": "46237688486b5ede4b0a74d515ded82b13c6e9545dedc1dc4d329a666532d976", "connect/ui.html": "7c3d593ea86faddde0e5ba4ea46200d54b0d6671ea951a73a31243b11d697d43", "hub/archive.py": "dd1b7f4ba65c400eba9179d1198905bda569048abce904646083c6a6f7160e79", "hub/browser_bridge.py": "bc2febe22b1878b3f5066cb57f127ba138fbf51063b25a8acbf47b3dc1910c4c", "hub/history.py": "445bf2fe46bad3d96e9c5cb60c430bf34ebdca23b98620833272062809f46a84", "hub/ui.html": "8d28e5d93a0bdadb535561a93e3e1bb687f1f3b4030326d6c7d8c0496cf783d9"}  # PAYLOAD_PINS
 def require(ok,msg):
     if not ok:raise ValueError(msg)
 def sha(raw):return hashlib.sha256(raw).hexdigest()
@@ -52,7 +54,8 @@ def verify_engine(root,manifest,dirs):
     op=directory(root/"operational")
     # Walk first, so a symlink ancestor cannot redirect manifest checks.
     caches=0
-    for current,subdirs,files in os.walk(op,followlinks=False):
+    def walk_error(e):raise e
+    for current,subdirs,files in os.walk(op,followlinks=False,onerror=walk_error):
         cur=Path(current)
         for n in subdirs:
             p=directory(cur/n);rel=p.relative_to(root).as_posix()
@@ -110,7 +113,7 @@ def operate(root,source,target,port,restore=False,check=False):
     caches=verify_engine(root,manifest,dirs)
     before=runtime(port,prior_hash)
     if check:return {"valid":True,"cache_verified":caches,"current_ui":prior_hash,"audit":before}
-    dest=data/"hardening-0.2.1"
+    dest=data/"hardening-0.2.2"
     if not dest.exists() and not dest.is_symlink():dest.mkdir(mode=0o700)
     directory(dest);require(dest.stat().st_uid==os.getuid() and stat.S_IMODE(dest.stat().st_mode)==0o700,"cartella hardening non privata")
     lockfd=os.open(dest/"installer.lock",os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW|os.O_NONBLOCK,0o600)
