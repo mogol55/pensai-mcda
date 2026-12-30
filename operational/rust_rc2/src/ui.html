@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PensAI MCDA 0.2 Rust RC2</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f7;--ink:#172e35;--muted:#52666b;--line:#d6e0e2;--accent:#176c63}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#163b3b;color:white;padding:28px 5vw}header h1{font-size:clamp(24px,4vw,36px);margin:0}header p{margin:4px 0;color:#d0e5e3}
+main{max-width:1180px;margin:24px auto;padding:0 20px}.notice{border-left:4px solid #aa6b19;background:#fff2df;padding:14px 18px;margin-bottom:20px}
+section{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.item{border-top:1px solid var(--line);padding:14px 0}.item:first-child{border-top:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}input,select{width:100%;font:inherit;font-weight:400;border:1px solid #aebfc2;padding:8px 10px;border-radius:6px;background:white;color:var(--ink)}input:focus,select:focus,button:focus{outline:2px solid #16877b;outline-offset:2px}
+button{border:1px solid var(--accent);padding:10px 15px;border-radius:7px;background:white;color:var(--accent);font:inherit;font-weight:650;cursor:pointer}button.primary{background:var(--accent);color:white}button.remove{border-color:#b9c9cc;color:#52666b;padding:5px 10px}button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.muted{color:var(--muted);font-size:14px}.heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.result{font-size:21px;font-weight:700}.row{display:grid;grid-template-columns:minmax(90px,1fr) 4fr 90px;gap:10px;align-items:center;margin:10px 0}.track{height:13px;border-radius:6px;background:#dce7e7;overflow:hidden}.bar{height:100%;background:var(--accent)}details{margin-top:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;background:#edf3f3;padding:10px;border-radius:6px}#error{color:#973232;font-weight:600}[hidden]{display:none!important}
+</style>
+</head>
+<body><header><h1>PensAI MCDA 0.2</h1><p>Valutazione multicriterio deterministica · Rust RC2</p></header>
+<main><div class="notice"><strong>Governance originale non collegata.</strong> Questa interfaccia calcola un candidato diagnostico, non emette raccomandazioni e non autorizza azioni. Nessun dato viene conservato dal server.</div>
+<section><h2>Policy</h2><div class="grid"><label>Versione policy<input id="policy" value="0.2.0"></label><label>Soglia minima (0–1)<input id="threshold" type="number" min="0" max="1" step="any" placeholder="Obbligatoria"></label></div></section>
+<section><div class="heading"><h2>Criteri</h2><button id="addCriterion">+ Aggiungi criterio</button></div><div id="criteria"></div></section>
+<section><div class="heading"><h2>Alternative</h2><button id="addAlternative">+ Aggiungi alternativa</button></div><p class="muted">I campi di valutazione vuoti sono considerati ignoti, mai zero.</p><div id="alternatives"></div></section>
+<div class="actions"><button class="primary" id="evaluate">Calcola diagnostica</button><button id="demo">Carica esempio</button></div><p id="error" role="alert"></p>
+<section id="results" hidden aria-live="polite"><h2>Esito del calcolo</h2><div class="result" id="status"></div><p id="reason"></p><div id="ranking"></div><p id="concordance"></p><p class="muted">La concordanza tra SAW e TOPSIS non misura l'affidabilità della scelta.</p><details><summary>Contributi e risultato JSON</summary><pre id="raw"></pre></details></section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let seq=0,criteria=[],alternatives=[],generation=0;
+function invalidate(){generation++;$("results").hidden=true;$("error").textContent="";}
+document.querySelector("main").addEventListener("input",invalidate);
+document.querySelector("main").addEventListener("click",e=>{if(e.target instanceof HTMLElement&&(e.target.matches("#addCriterion,#addAlternative,#demo,button.remove")))invalidate();});
+const unique=()=>++seq;
+function element(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;}
+function field(parent,label,value,change,type="text",options){let l=element("label",label),i=document.createElement(options?"select":"input");if(options){for(const [v,t] of options){let opt=element("option",t);opt.value=v;i.append(opt);}}else{i.type=type;if(type==="number")i.step="any";}i.value=value??"";i.addEventListener("input",()=>change(i.value));l.append(i);parent.append(l);return i;}
+function criterion(data={}){criteria.push({uid:unique(),key:"",label:"",weight:"",direction:"benefit",type:"unit",meaning_min:"",meaning_max:"",min:"",max:"",unit:"",...data});render();}
+function alternative(data={}){alternatives.push({uid:unique(),id:"",name:"",source:"",values:{},...data});render();}
+function render(){
+  $("criteria").replaceChildren();$("alternatives").replaceChildren();
+  criteria.forEach((c,n)=>{let item=element("div",undefined,"item"),head=element("div",undefined,"heading"),title=element("h3","Criterio "+(n+1)),remove=element("button","Rimuovi","remove");remove.onclick=()=>{criteria=criteria.filter(x=>x.uid!==c.uid);alternatives.forEach(a=>delete a.values[c.uid]);render();};head.append(title,remove);let grid=element("div",undefined,"grid");field(grid,"Chiave",c.key,v=>{c.key=v;refreshValueLabels();});field(grid,"Nome",c.label,v=>{c.label=v;refreshValueLabels();});field(grid,"Peso",c.weight,v=>c.weight=v,"number");field(grid,"Direzione",c.direction,v=>c.direction=v,"text",[["benefit","Beneficio"],["cost","Costo"]]);field(grid,"Scala",c.type,v=>{c.type=v;render();},"text",[["unit","Normalizzata 0–1"],["measured","Quantitativa"]]);if(c.type==="unit"){field(grid,"Significato di 0",c.meaning_min,v=>c.meaning_min=v);field(grid,"Significato di 1",c.meaning_max,v=>c.meaning_max=v);}else{field(grid,"Minimo",c.min,v=>c.min=v,"number");field(grid,"Massimo",c.max,v=>c.max=v,"number");field(grid,"Unità di misura",c.unit,v=>c.unit=v);}item.append(head,grid);$("criteria").append(item);});
+  alternatives.forEach((a,n)=>{let item=element("div",undefined,"item"),head=element("div",undefined,"heading"),title=element("h3","Alternativa "+(n+1)),remove=element("button","Rimuovi","remove");remove.onclick=()=>{alternatives=alternatives.filter(x=>x.uid!==a.uid);render();};head.append(title,remove);let grid=element("div",undefined,"grid");field(grid,"ID",a.id,v=>a.id=v);field(grid,"Nome",a.name,v=>a.name=v);field(grid,"Fonte (facoltativa)",a.source,v=>a.source=v);criteria.forEach(c=>{let i=field(grid,c.label||c.key||"Valore",a.values[c.uid],v=>a.values[c.uid]=v,"number");i.parentElement.dataset.criterion=String(c.uid);});item.append(head,grid);$("alternatives").append(item);});
+}
+function refreshValueLabels(){document.querySelectorAll("[data-criterion]").forEach(l=>{let c=criteria.find(x=>String(x.uid)===l.dataset.criterion);l.firstChild.nodeValue=c.label||c.key||"Valore";});}
+function number(v,required=false){if(v.trim()===""){if(required)throw new Error("Compila i pesi, le scale e la soglia richiesti.");return null;}let n=Number(v);if(!Number.isFinite(n))throw new Error("Numero non valido.");if(/^[+-]?\d+$/.test(v)&&BigInt(v)!==BigInt(n))throw new Error("Intero non rappresentabile esattamente.");return n;}
+function request(){
+ const keys=criteria.map(c=>c.key);if(new Set(keys).size!==keys.length)throw new Error("Le chiavi dei criteri devono essere univoche.");
+ return {version:"pensai-mcda-0.2",policy:{version:$("policy").value,minimum_score:number($("threshold").value,true),criteria:criteria.map(c=>({key:c.key,label:c.label,weight:number(c.weight,true),direction:c.direction,scale:c.type==="unit"?{type:"unit",meaning_min:c.meaning_min,meaning_max:c.meaning_max}:{type:"measured",min:number(c.min,true),max:number(c.max,true),unit:c.unit}}))},alternatives:alternatives.map(a=>({id:a.id,name:a.name,...(a.source.trim()?{source:a.source}:{}),values:Object.fromEntries(criteria.map(c=>[c.key,number(a.values[c.uid]??"")]))}))};
+}
+const reasons={unknown_value:"Dati ignoti: nessuna classifica.",below_minimum_score:"Il miglior punteggio è inferiore alla soglia minima.",no_alternatives:"Nessuna alternativa.",no_unique_candidate:"Più alternative sono a pari merito entro la tolleranza.",saw_candidate:"Solo candidato matematico; serve la governance."};
+$("evaluate").onclick=async()=>{let b=$("evaluate");b.disabled=true;const snapshot=generation;$("error").textContent="";$("results").hidden=true;try{let demand=request(),resp=await fetch("/api/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(demand)}),out=await resp.json();if(snapshot!==generation)return;if(!resp.ok)throw new Error((out.code||"Errore")+" — "+(out.path||""));let d=out.diagnostic;$("status").textContent=d.status==="candidate"?"Candidato diagnostico: "+(d.ranking.find(r=>r.id===d.winner)?.name??d.winner):d.status==="tie"?"Parità":"Astensione";$("reason").textContent=reasons[d.reason]||d.reason;$("ranking").replaceChildren();d.ranking.forEach(r=>{let row=element("div",undefined,"row"),track=element("div",undefined,"track"),bar=element("div",undefined,"bar");bar.style.width=(100*r.score)+"%";track.append(bar);row.append(element("span",r.name),track,element("span",r.score.toFixed(5)));$("ranking").append(row);});$("concordance").textContent="Concordanza tra metodi: "+(d.concordance===null?"non valutabile":d.concordance?"sì":"no");$("raw").textContent=JSON.stringify(out,null,2);$("results").hidden=false;}catch(e){if(snapshot===generation)$("error").textContent=e.message;}finally{b.disabled=false;}};
+$("demo").onclick=()=>{criteria=[];alternatives=[];$("policy").value="0.2.0";$("threshold").value="0.65";criterion({key:"quality",label:"Qualità",weight:"0.6",type:"unit",meaning_min:"Insufficiente",meaning_max:"Ottima"});criterion({key:"price",label:"Prezzo",weight:"0.4",direction:"cost",type:"measured",min:"0",max:"50",unit:"EUR"});let [q,p]=criteria;alternative({id:"A",name:"Alternativa A",values:{[q.uid]:"1",[p.uid]:"20"}});alternative({id:"B",name:"Alternativa B",values:{[q.uid]:"0.9",[p.uid]:"10"}});};
+$("addCriterion").onclick=()=>criterion();$("addAlternative").onclick=()=>alternative();criterion();alternative();
+</script></body></html>

@@ -1,0 +1,142 @@
+{
+  "algorithm_version": "PENSAI_RISOLVO_2.1",
+  "timestamp": "2026-12-30T12:00:00+00:00",
+  "request_id": "LAYER-DEMO-001",
+  "normalized_state": {
+    "problem": "Caso sintetico Layer",
+    "objective": "Confrontare attività fittizie",
+    "deadline": "2030-01-31",
+    "priority": "Bassa",
+    "risk_level": 0.2,
+    "risk_reason": "Caso sintetico"
+  },
+  "weights": {
+    "impact": 0.6,
+    "speed": 0.4
+  },
+  "options": [
+    {
+      "id": "A",
+      "name": "Alfa prova",
+      "eligible": true,
+      "eligibility_reason": "Dichiarazione sintetica",
+      "criteria": {
+        "impact": 0.8,
+        "speed": 0.8
+      },
+      "criteria_reasons": {
+        "impact": "Stima sintetica",
+        "speed": "Stima sintetica"
+      },
+      "confidence": 0.7,
+      "reasons": [
+        "Motivo uno",
+        "Motivo due"
+      ],
+      "actions": {
+        "24h": [
+          "Verifica"
+        ],
+        "72h": [
+          "Verifica"
+        ],
+        "7-30gg": [
+          "Verifica"
+        ]
+      },
+      "non_fare": [
+        "Non agire"
+      ],
+      "signals": [
+        {
+          "indicator": "Test",
+          "target": "Verifica"
+        }
+      ],
+      "score": 0.8
+    },
+    {
+      "id": "B",
+      "name": "Beta prova",
+      "eligible": false,
+      "eligibility_reason": "Dichiarazione sintetica",
+      "criteria": {
+        "impact": 0.6,
+        "speed": 0.6
+      },
+      "criteria_reasons": {
+        "impact": "Stima sintetica",
+        "speed": "Stima sintetica"
+      },
+      "confidence": 0.7,
+      "reasons": [
+        "Motivo uno",
+        "Motivo due"
+      ],
+      "actions": {
+        "24h": [
+          "Verifica"
+        ],
+        "72h": [
+          "Verifica"
+        ],
+        "7-30gg": [
+          "Verifica"
+        ]
+      },
+      "non_fare": [
+        "Non agire"
+      ],
+      "signals": [
+        {
+          "indicator": "Test",
+          "target": "Verifica"
+        }
+      ],
+      "score": 0.6
+    }
+  ],
+  "options_eligible": [
+    "A"
+  ],
+  "via_unica": {
+    "selected": "A",
+    "name": "Alfa prova",
+    "score": 0.8,
+    "confidence": 0.7,
+    "reasons": [
+      "Motivo uno",
+      "Motivo due"
+    ],
+    "status": "PROPOSTA_OPERATIVA"
+  },
+  "actions": {
+    "24h": [
+      "Verifica"
+    ],
+    "72h": [
+      "Verifica"
+    ],
+    "7-30gg": [
+      "Verifica"
+    ]
+  },
+  "non_fare": [
+    "Non agire",
+    "Non eseguire azioni senza autorizzazione effettiva."
+  ],
+  "signals": [
+    {
+      "indicator": "Test",
+      "target": "Verifica"
+    }
+  ],
+  "metadata": {
+    "protocol_version": "1.0",
+    "human_approval_required": false,
+    "execution_authorized": false,
+    "scores": "Stime fornite in input; non validate empiricamente dal motore.",
+    "validation": "Controlli strutturali locali; nessuna verifica fattuale o etica automatica."
+  },
+  "output_formatted": "PROPOSTA_OPERATIVA: Alfa prova."
+}

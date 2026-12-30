@@ -1,0 +1,6897 @@
+[
+  {
+    "id": "acquisto",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità",
+            "weight": 0.6,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 0.4,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": 0,
+              "max": 50,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "2c127b704410cefc9fa0e3c4ab0ea36687263ac4808e53bbd67805381d48d93f",
+      "minimum_score": 0.65,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "B",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "score": 0.8600000000000001,
+          "topsis": 0.8625796372242165,
+          "details": [
+            {
+              "criterion": "price",
+              "utility": 0.8,
+              "weight": 0.4,
+              "contribution": 0.32000000000000006
+            },
+            {
+              "criterion": "quality",
+              "utility": 0.9,
+              "weight": 0.6,
+              "contribution": 0.54
+            }
+          ]
+        },
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "score": 0.84,
+          "topsis": 0.8015429482219835,
+          "details": [
+            {
+              "criterion": "price",
+              "utility": 0.6,
+              "weight": 0.4,
+              "contribution": 0.24
+            },
+            {
+              "criterion": "quality",
+              "utility": 1.0,
+              "weight": 0.6,
+              "contribution": 0.6
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "unicode_exponents",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.65,
+        "criteria": [
+          {
+            "key": "quality",
+            "label": "Qualità / è 😀",
+            "weight": 1e-07,
+            "direction": "benefit",
+            "scale": {
+              "type": "unit",
+              "meaning_min": "Insufficiente",
+              "meaning_max": "Ottima"
+            }
+          },
+          {
+            "key": "price",
+            "label": "Prezzo",
+            "weight": 1e+16,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -1e+308,
+              "max": 1e+308,
+              "unit": "EUR"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "values": {
+            "quality": 1,
+            "price": 20
+          }
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "values": {
+            "quality": 0.9,
+            "price": 10
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "76ca7ee4824d46b628405b88bda170efbb1970ed211f55ab5fc3b229a14d0ba0",
+      "minimum_score": 0.65,
+      "governance": "not_evaluated",
+      "status": "abstention",
+      "reason": "below_minimum_score",
+      "winner": null,
+      "tied_ids": [
+        "A",
+        "B"
+      ],
+      "ranking": [
+        {
+          "id": "A",
+          "name": "Alternativa A",
+          "score": 0.5,
+          "topsis": 0.5,
+          "details": [
+            {
+              "criterion": "price",
+              "utility": 0.5,
+              "weight": 1.0,
+              "contribution": 0.5
+            },
+            {
+              "criterion": "quality",
+              "utility": 1.0,
+              "weight": 1e-23,
+              "contribution": 1e-23
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Alternativa B",
+          "score": 0.5,
+          "topsis": 0.5,
+          "details": [
+            {
+              "criterion": "price",
+              "utility": 0.5,
+              "weight": 1.0,
+              "contribution": 0.5
+            },
+            {
+              "criterion": "quality",
+              "utility": 0.9,
+              "weight": 1e-23,
+              "contribution": 9e-24
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "random_00",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 88,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 51
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -12
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "e8327984c6d46f6f8157e1517bea2dff5043a5bbab85f88d329a387b40287bf6",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.92,
+          "topsis": 0.92,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.92,
+              "weight": 1.0,
+              "contribution": 0.92
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.29,
+          "topsis": 0.29,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.29,
+              "weight": 1.0,
+              "contribution": 0.29
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_01",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 17,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 25,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 83,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 79,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": -1,
+            "c1": 45,
+            "c2": 35,
+            "c3": -18
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 60,
+            "c1": 30,
+            "c2": 45,
+            "c3": 15
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 3,
+            "c1": 65,
+            "c2": -11,
+            "c3": 2
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "9ad6324c2ac672849043ef78478e5a0e90fcd3b97475cfc4147bba55184d6bb1",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.5279411764705882,
+          "topsis": 0.5120032031173825,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.8,
+              "weight": 0.08333333333333333,
+              "contribution": 0.06666666666666667
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.5,
+              "weight": 0.12254901960784315,
+              "contribution": 0.06127450980392157
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.65,
+              "weight": 0.4068627450980392,
+              "contribution": 0.2644607843137255
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.35,
+              "weight": 0.3872549019607843,
+              "contribution": 0.1355392156862745
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.2902450980392157,
+          "topsis": 0.3448775762962669,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.19,
+              "weight": 0.08333333333333333,
+              "contribution": 0.01583333333333333
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.35,
+              "weight": 0.12254901960784315,
+              "contribution": 0.0428921568627451
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.55,
+              "weight": 0.4068627450980392,
+              "contribution": 0.22377450980392158
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.02,
+              "weight": 0.3872549019607843,
+              "contribution": 0.007745098039215687
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.15936274509803922,
+          "topsis": 0.16357350177765023,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.23,
+              "weight": 0.08333333333333333,
+              "contribution": 0.019166666666666665
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.15,
+              "weight": 0.12254901960784315,
+              "contribution": 0.01838235294117647
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.09,
+              "weight": 0.4068627450980392,
+              "contribution": 0.036617647058823526
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.22,
+              "weight": 0.3872549019607843,
+              "contribution": 0.08519607843137256
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_02",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 86,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 68,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 68,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 74,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 1,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 40,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c6",
+            "label": "Criterio 6",
+            "weight": 10,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 20,
+            "c1": 72,
+            "c2": 60,
+            "c3": -1,
+            "c4": 56,
+            "c5": 64,
+            "c6": 17
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -2,
+            "c1": -7,
+            "c2": -10,
+            "c3": 43,
+            "c4": 36,
+            "c5": 75,
+            "c6": 13
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 27,
+            "c1": 15,
+            "c2": 61,
+            "c3": 16,
+            "c4": 2,
+            "c5": 71,
+            "c6": 59
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "445368bb853ea054eb7c0ac179777aaaba5a324b4a5a52bab46171fdc7644e79",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.6359654178674351,
+          "topsis": 0.5942336873270541,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.6,
+              "weight": 0.2478386167146974,
+              "contribution": 0.14870317002881844
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.92,
+              "weight": 0.19596541786743515,
+              "contribution": 0.18028818443804034
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.8,
+              "weight": 0.19596541786743515,
+              "contribution": 0.15677233429394813
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.19,
+              "weight": 0.2132564841498559,
+              "contribution": 0.04051873198847262
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.76,
+              "weight": 0.002881844380403458,
+              "contribution": 0.002190201729106628
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.84,
+              "weight": 0.11527377521613832,
+              "contribution": 0.09682997118155619
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.37,
+              "weight": 0.02881844380403458,
+              "contribution": 0.010662824207492795
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.5637463976945245,
+          "topsis": 0.5320304162883509,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.53,
+              "weight": 0.2478386167146974,
+              "contribution": 0.13135446685878963
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.35,
+              "weight": 0.19596541786743515,
+              "contribution": 0.0685878962536023
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.81,
+              "weight": 0.19596541786743515,
+              "contribution": 0.1587319884726225
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.36,
+              "weight": 0.2132564841498559,
+              "contribution": 0.07677233429394813
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.22,
+              "weight": 0.002881844380403458,
+              "contribution": 0.0006340057636887608
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.91,
+              "weight": 0.11527377521613832,
+              "contribution": 0.10489913544668587
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.79,
+              "weight": 0.02881844380403458,
+              "contribution": 0.02276657060518732
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.5032853025936599,
+          "topsis": 0.5065026427641499,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.82,
+              "weight": 0.2478386167146974,
+              "contribution": 0.20322766570605186
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.13,
+              "weight": 0.19596541786743515,
+              "contribution": 0.02547550432276657
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.1,
+              "weight": 0.19596541786743515,
+              "contribution": 0.019596541786743516
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.63,
+              "weight": 0.2132564841498559,
+              "contribution": 0.13435158501440922
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.56,
+              "weight": 0.002881844380403458,
+              "contribution": 0.0016138328530259367
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.95,
+              "weight": 0.11527377521613832,
+              "contribution": 0.1095100864553314
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.33,
+              "weight": 0.02881844380403458,
+              "contribution": 0.009510086455331412
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a0"
+      ]
+    }
+  },
+  {
+    "id": "random_03",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 54,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 78,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 88,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 55,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 71,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": -14,
+            "c1": -11,
+            "c2": 65,
+            "c3": 63,
+            "c4": 32
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 15,
+            "c1": -12,
+            "c2": 80,
+            "c3": 56,
+            "c4": 48
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 60,
+            "c1": -12,
+            "c2": 50,
+            "c3": 52,
+            "c4": 37
+          }
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "values": {
+            "c0": 73,
+            "c1": 6,
+            "c2": 72,
+            "c3": 35,
+            "c4": -3
+          }
+        },
+        {
+          "id": "a4",
+          "name": "A4",
+          "values": {
+            "c0": -1,
+            "c1": 72,
+            "c2": -16,
+            "c3": 12,
+            "c4": -12
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "5dd82c9990a01157cbb6e580bc00cb10bbd7a6d59493ea618c63bcdbd4144851",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.5515028901734104,
+          "topsis": 0.5490676147126734,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.65,
+              "weight": 0.15606936416184972,
+              "contribution": 0.10144508670520232
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.08,
+              "weight": 0.2254335260115607,
+              "contribution": 0.018034682080924857
+            },
+            {
+              "criterion": "c2",
+              "utility": 1.0,
+              "weight": 0.2543352601156069,
+              "contribution": 0.2543352601156069
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.24,
+              "weight": 0.15895953757225434,
+              "contribution": 0.03815028901734104
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.68,
+              "weight": 0.20520231213872833,
+              "contribution": 0.13953757225433527
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.516907514450867,
+          "topsis": 0.5165998868589954,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.94,
+              "weight": 0.15606936416184972,
+              "contribution": 0.14670520231213874
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.09,
+              "weight": 0.2254335260115607,
+              "contribution": 0.020289017341040463
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.85,
+              "weight": 0.2543352601156069,
+              "contribution": 0.21618497109826587
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.17,
+              "weight": 0.15895953757225434,
+              "contribution": 0.02702312138728324
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.52,
+              "weight": 0.20520231213872833,
+              "contribution": 0.10670520231213873
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "name": "A4",
+          "score": 0.46849710982658965,
+          "topsis": 0.45857263255652886,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.81,
+              "weight": 0.15606936416184972,
+              "contribution": 0.12641618497109827
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.92,
+              "weight": 0.2254335260115607,
+              "contribution": 0.20739884393063585
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.04,
+              "weight": 0.2543352601156069,
+              "contribution": 0.010173410404624278
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.68,
+              "weight": 0.15895953757225434,
+              "contribution": 0.10809248554913296
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.08,
+              "weight": 0.20520231213872833,
+              "contribution": 0.016416184971098268
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "score": 0.4099421965317919,
+          "topsis": 0.46442463921570254,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.07,
+              "weight": 0.15606936416184972,
+              "contribution": 0.010924855491329481
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.26,
+              "weight": 0.2254335260115607,
+              "contribution": 0.05861271676300578
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.92,
+              "weight": 0.2543352601156069,
+              "contribution": 0.23398843930635838
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.45,
+              "weight": 0.15895953757225434,
+              "contribution": 0.07153179190751445
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.17,
+              "weight": 0.20520231213872833,
+              "contribution": 0.03488439306358382
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.388757225433526,
+          "topsis": 0.4302728481734372,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.2,
+              "weight": 0.15606936416184972,
+              "contribution": 0.031213872832369944
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.08,
+              "weight": 0.2254335260115607,
+              "contribution": 0.018034682080924857
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.7,
+              "weight": 0.2543352601156069,
+              "contribution": 0.17803468208092482
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.28,
+              "weight": 0.15895953757225434,
+              "contribution": 0.04450867052023122
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.57,
+              "weight": 0.20520231213872833,
+              "contribution": 0.11696531791907513
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_04",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 95,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 31,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 86,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 35,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 44,
+            "c1": 61,
+            "c2": 80,
+            "c3": 3
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -20,
+            "c1": 80,
+            "c2": 55,
+            "c3": 47
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "bfa7b8221360cccfcdafee9f9d5ebc93e4e3602ac5b250d84cec44c6572fc205",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.5665991902834008,
+          "topsis": 0.5801988619590827,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 1.0,
+              "weight": 0.3846153846153846,
+              "contribution": 0.3846153846153846
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.0,
+              "weight": 0.12550607287449392,
+              "contribution": 0.0
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.25,
+              "weight": 0.3481781376518219,
+              "contribution": 0.08704453441295547
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.67,
+              "weight": 0.14170040485829957,
+              "contribution": 0.09493927125506071
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.1948987854251012,
+          "topsis": 0.24201373550603353,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.36,
+              "weight": 0.3846153846153846,
+              "contribution": 0.13846153846153844
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.19,
+              "weight": 0.12550607287449392,
+              "contribution": 0.023846153846153843
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.0,
+              "weight": 0.3481781376518219,
+              "contribution": 0.0
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.23,
+              "weight": 0.14170040485829957,
+              "contribution": 0.032591093117408904
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_05",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 33,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 96,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 25,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": -10,
+            "c1": 34,
+            "c2": 28
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -8,
+            "c1": -12,
+            "c2": 52
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "2fdce69ac0f33f2327e0726834ce674d82e10114339f788f1bb15331da5666e2",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.435974025974026,
+          "topsis": 0.4931997013853318,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.1,
+              "weight": 0.21428571428571427,
+              "contribution": 0.02142857142857143
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.54,
+              "weight": 0.6233766233766234,
+              "contribution": 0.33662337662337666
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.48,
+              "weight": 0.16233766233766234,
+              "contribution": 0.07792207792207792
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.19246753246753245,
+          "topsis": 0.1763808733115145,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.12,
+              "weight": 0.21428571428571427,
+              "contribution": 0.02571428571428571
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.08,
+              "weight": 0.6233766233766234,
+              "contribution": 0.04987012987012987
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.72,
+              "weight": 0.16233766233766234,
+              "contribution": 0.11688311688311688
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a0"
+      ]
+    }
+  },
+  {
+    "id": "random_06",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 28,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 17,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 65,
+            "c1": 14
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 6,
+            "c1": 5
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 28,
+            "c1": 35
+          }
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "values": {
+            "c0": 63,
+            "c1": 44
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "86ff8b4fdc03e33c0e88361523b868213030a020910807870f64027627d00e2f",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a3",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a3",
+          "name": "A3",
+          "score": 0.7582222222222221,
+          "topsis": 0.7679650567456986,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.83,
+              "weight": 0.6222222222222222,
+              "contribution": 0.5164444444444444
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.64,
+              "weight": 0.3777777777777777,
+              "contribution": 0.24177777777777773
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.6573333333333333,
+          "topsis": 0.6715209197079102,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.85,
+              "weight": 0.6222222222222222,
+              "contribution": 0.5288888888888889
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.34,
+              "weight": 0.3777777777777777,
+              "contribution": 0.12844444444444444
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.5064444444444444,
+          "topsis": 0.49885808586525443,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.48,
+              "weight": 0.6222222222222222,
+              "contribution": 0.29866666666666664
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.55,
+              "weight": 0.3777777777777777,
+              "contribution": 0.20777777777777776
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.25622222222222224,
+          "topsis": 0.2573316062211838,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.26,
+              "weight": 0.6222222222222222,
+              "contribution": 0.1617777777777778
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.25,
+              "weight": 0.3777777777777777,
+              "contribution": 0.09444444444444443
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a3"
+      ]
+    }
+  },
+  {
+    "id": "random_07",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 31,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 50,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 99,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 36,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 100,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 38,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": -3,
+            "c1": -10,
+            "c2": -16,
+            "c3": 79,
+            "c4": -14,
+            "c5": -5
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -12,
+            "c1": 69,
+            "c2": -15,
+            "c3": 72,
+            "c4": 39,
+            "c5": 29
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "c2ff2ea5bcd56928a36882914f80983c389407ab0fbd8e9c445108b48c34af4f",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.5156214689265536,
+          "topsis": 0.5933879212759423,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.08,
+              "weight": 0.08757062146892655,
+              "contribution": 0.007005649717514125
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.11,
+              "weight": 0.14124293785310735,
+              "contribution": 0.015536723163841809
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.95,
+              "weight": 0.2796610169491525,
+              "contribution": 0.26567796610169486
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.08,
+              "weight": 0.10169491525423728,
+              "contribution": 0.008135593220338983
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.59,
+              "weight": 0.2824858757062147,
+              "contribution": 0.16666666666666666
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.49,
+              "weight": 0.10734463276836158,
+              "contribution": 0.052598870056497174
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.44454802259887005,
+          "topsis": 0.49241095223003556,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.17,
+              "weight": 0.08757062146892655,
+              "contribution": 0.014887005649717514
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.9,
+              "weight": 0.14124293785310735,
+              "contribution": 0.1271186440677966
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.96,
+              "weight": 0.2796610169491525,
+              "contribution": 0.2684745762711864
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.01,
+              "weight": 0.10169491525423728,
+              "contribution": 0.001016949152542373
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.06,
+              "weight": 0.2824858757062147,
+              "contribution": 0.01694915254237288
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.15,
+              "weight": 0.10734463276836158,
+              "contribution": 0.016101694915254237
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_08",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 93,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 86,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 88,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 63,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 18,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 91,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c6",
+            "label": "Criterio 6",
+            "weight": 68,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 1,
+            "c1": 3,
+            "c2": -9,
+            "c3": 59,
+            "c4": 75,
+            "c5": 56,
+            "c6": 0
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 17,
+            "c1": -18,
+            "c2": 73,
+            "c3": 23,
+            "c4": 67,
+            "c5": 32,
+            "c6": 71
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 23,
+            "c1": -14,
+            "c2": 49,
+            "c3": 52,
+            "c4": 75,
+            "c5": 66,
+            "c6": 73
+          }
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "values": {
+            "c0": 34,
+            "c1": 57,
+            "c2": 40,
+            "c3": 58,
+            "c4": -1,
+            "c5": 38,
+            "c6": 15
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "1aa45f14d82c729e1459813f27877f24ced80213a1627fa9f631807d21d5bffa",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.7603155818540435,
+          "topsis": 0.7159445561636373,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.63,
+              "weight": 0.18343195266272191,
+              "contribution": 0.11556213017751481
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.98,
+              "weight": 0.16962524654832348,
+              "contribution": 0.16623274161735702
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.93,
+              "weight": 0.1735700197238659,
+              "contribution": 0.1614201183431953
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.57,
+              "weight": 0.1242603550295858,
+              "contribution": 0.0708284023668639
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.87,
+              "weight": 0.03550295857988166,
+              "contribution": 0.030887573964497043
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.52,
+              "weight": 0.17948717948717952,
+              "contribution": 0.09333333333333335
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.91,
+              "weight": 0.13412228796844183,
+              "contribution": 0.12205128205128207
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.7313806706114399,
+          "topsis": 0.6941340674966573,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.57,
+              "weight": 0.18343195266272191,
+              "contribution": 0.10455621301775148
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.94,
+              "weight": 0.16962524654832348,
+              "contribution": 0.15944773175542407
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.69,
+              "weight": 0.1735700197238659,
+              "contribution": 0.11976331360946746
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.28,
+              "weight": 0.1242603550295858,
+              "contribution": 0.03479289940828403
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.95,
+              "weight": 0.03550295857988166,
+              "contribution": 0.03372781065088757
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.86,
+              "weight": 0.17948717948717952,
+              "contribution": 0.1543589743589744
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.93,
+              "weight": 0.13412228796844183,
+              "contribution": 0.12473372781065091
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.51767258382643,
+          "topsis": 0.5221815964094937,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.79,
+              "weight": 0.18343195266272191,
+              "contribution": 0.14491124260355032
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.77,
+              "weight": 0.16962524654832348,
+              "contribution": 0.13061143984220908
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.11,
+              "weight": 0.1735700197238659,
+              "contribution": 0.01909270216962525
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.21,
+              "weight": 0.1242603550295858,
+              "contribution": 0.026094674556213015
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.95,
+              "weight": 0.03550295857988166,
+              "contribution": 0.03372781065088757
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.76,
+              "weight": 0.17948717948717952,
+              "contribution": 0.13641025641025642
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.2,
+              "weight": 0.13412228796844183,
+              "contribution": 0.02682445759368837
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "score": 0.4126627218934912,
+          "topsis": 0.4372471021173804,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.46,
+              "weight": 0.18343195266272191,
+              "contribution": 0.08437869822485208
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.23,
+              "weight": 0.16962524654832348,
+              "contribution": 0.0390138067061144
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.6,
+              "weight": 0.1735700197238659,
+              "contribution": 0.10414201183431954
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.22,
+              "weight": 0.1242603550295858,
+              "contribution": 0.027337278106508874
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.19,
+              "weight": 0.03550295857988166,
+              "contribution": 0.006745562130177515
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.58,
+              "weight": 0.17948717948717952,
+              "contribution": 0.10410256410256412
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.35,
+              "weight": 0.13412228796844183,
+              "contribution": 0.04694280078895464
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_09",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 86,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 55,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 22,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 42,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 22,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 56,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 23,
+            "c1": 62,
+            "c2": 55,
+            "c3": 41,
+            "c4": 80,
+            "c5": 69
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -3,
+            "c1": 24,
+            "c2": 27,
+            "c3": 12,
+            "c4": 46,
+            "c5": 13
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "0eff95a5ab866cb46f674b87b808387a8379cce72216fdc46e5641d115811d17",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.42176678445229676,
+          "topsis": 0.45313611364768397,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.43,
+              "weight": 0.303886925795053,
+              "contribution": 0.1306713780918728
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.82,
+              "weight": 0.19434628975265017,
+              "contribution": 0.15936395759717312
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.25,
+              "weight": 0.07773851590106007,
+              "contribution": 0.019434628975265017
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.61,
+              "weight": 0.14840989399293286,
+              "contribution": 0.09053003533568904
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.0,
+              "weight": 0.07773851590106007,
+              "contribution": 0.0
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.11,
+              "weight": 0.19787985865724383,
+              "contribution": 0.021766784452296822
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.38487632508833924,
+          "topsis": 0.3693833100103077,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.17,
+              "weight": 0.303886925795053,
+              "contribution": 0.051660777385159014
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.44,
+              "weight": 0.19434628975265017,
+              "contribution": 0.08551236749116607
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.53,
+              "weight": 0.07773851590106007,
+              "contribution": 0.04120141342756184
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.32,
+              "weight": 0.14840989399293286,
+              "contribution": 0.04749116607773852
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.34,
+              "weight": 0.07773851590106007,
+              "contribution": 0.026431095406360426
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.67,
+              "weight": 0.19787985865724383,
+              "contribution": 0.13257950530035337
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a0"
+      ]
+    }
+  },
+  {
+    "id": "random_10",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 22,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 80,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 24,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 42,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 5,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 9,
+            "c1": 42,
+            "c2": 62,
+            "c3": 63,
+            "c4": 5
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 39,
+            "c1": 30,
+            "c2": 8,
+            "c3": 62,
+            "c4": 43
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 28,
+            "c1": 26,
+            "c2": 23,
+            "c3": 28,
+            "c4": 57
+          }
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "values": {
+            "c0": 60,
+            "c1": 31,
+            "c2": 42,
+            "c3": 19,
+            "c4": 55
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "a633d30844ac72ba2a8644f5e892d4853ce072e50a3969ec0939d5e530aac8e0",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a3",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a3",
+          "name": "A3",
+          "score": 0.5841040462427746,
+          "topsis": 0.5369108228511579,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.8,
+              "weight": 0.12716763005780346,
+              "contribution": 0.10173410404624278
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.49,
+              "weight": 0.4624277456647399,
+              "contribution": 0.22658959537572254
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.62,
+              "weight": 0.13872832369942195,
+              "contribution": 0.0860115606936416
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.61,
+              "weight": 0.24277456647398843,
+              "contribution": 0.14809248554913293
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.75,
+              "weight": 0.028901734104046242,
+              "contribution": 0.02167630057803468
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.5189017341040463,
+          "topsis": 0.5267111490352719,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.48,
+              "weight": 0.12716763005780346,
+              "contribution": 0.06104046242774566
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.54,
+              "weight": 0.4624277456647399,
+              "contribution": 0.24971098265895955
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.43,
+              "weight": 0.13872832369942195,
+              "contribution": 0.059653179190751436
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.52,
+              "weight": 0.24277456647398843,
+              "contribution": 0.12624277456647398
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.77,
+              "weight": 0.028901734104046242,
+              "contribution": 0.022254335260115606
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.40699421965317917,
+          "topsis": 0.43512770076363155,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.59,
+              "weight": 0.12716763005780346,
+              "contribution": 0.07502890173410404
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.5,
+              "weight": 0.4624277456647399,
+              "contribution": 0.23121387283236994
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.28,
+              "weight": 0.13872832369942195,
+              "contribution": 0.03884393063583815
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.18,
+              "weight": 0.24277456647398843,
+              "contribution": 0.04369942196531792
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.63,
+              "weight": 0.028901734104046242,
+              "contribution": 0.018208092485549134
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.37485549132947976,
+          "topsis": 0.37350554080973813,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.29,
+              "weight": 0.12716763005780346,
+              "contribution": 0.036878612716763
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.38,
+              "weight": 0.4624277456647399,
+              "contribution": 0.17572254335260115
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.82,
+              "weight": 0.13872832369942195,
+              "contribution": 0.113757225433526
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.17,
+              "weight": 0.24277456647398843,
+              "contribution": 0.041271676300578035
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.25,
+              "weight": 0.028901734104046242,
+              "contribution": 0.0072254335260115606
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a3"
+      ]
+    }
+  },
+  {
+    "id": "random_11",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 7,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 40
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -14
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 22
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "16cbeebd14afe95bd5112c5f04ec15a194bc03a844df03f4aa8e305c4f4cf240",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.94,
+          "topsis": 0.94,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.94,
+              "weight": 1.0,
+              "contribution": 0.94
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.58,
+          "topsis": 0.58,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.58,
+              "weight": 1.0,
+              "contribution": 0.58
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.4,
+          "topsis": 0.4,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.4,
+              "weight": 1.0,
+              "contribution": 0.4
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_12",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 96,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 80
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 46
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "44f5cce42ee3c4b24ac4dd6521bea0152166cdf4259c51e26e2eed2f056193af",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.34,
+          "topsis": 0.34,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.34,
+              "weight": 1.0,
+              "contribution": 0.34
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.0,
+          "topsis": 0.0,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.0,
+              "weight": 1.0,
+              "contribution": 0.0
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_13",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 43,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 73,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 50,
+            "c1": 40
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 52,
+            "c1": 68
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": -17,
+            "c1": 64
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "a07ee6a76b13e3185745413ec5166842bd5800f9748ded75f8de1f22a8b87a43",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a2",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.8881896551724138,
+          "topsis": 0.8632204263899339,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.97,
+              "weight": 0.37068965517241376,
+              "contribution": 0.3595689655172413
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.84,
+              "weight": 0.6293103448275862,
+              "contribution": 0.5286206896551724
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.6575862068965517,
+          "topsis": 0.6701104416884546,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.28,
+              "weight": 0.37068965517241376,
+              "contribution": 0.10379310344827586
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.88,
+              "weight": 0.6293103448275862,
+              "contribution": 0.5537931034482758
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.4887931034482758,
+          "topsis": 0.5212559861292813,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.3,
+              "weight": 0.37068965517241376,
+              "contribution": 0.11120689655172412
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.6,
+              "weight": 0.6293103448275862,
+              "contribution": 0.3775862068965517
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a2"
+      ]
+    }
+  },
+  {
+    "id": "random_14",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 34,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 42,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 39,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 23,
+            "c1": -9,
+            "c2": 32
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 11,
+            "c1": 75,
+            "c2": 16
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": -19,
+            "c1": 66,
+            "c2": 73
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "a23abc0ea4b6257aea1f768394a827f1d0160fac106fa9351c30499689ddd24e",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.6149565217391304,
+          "topsis": 0.6090473811257668,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.43,
+              "weight": 0.2956521739130435,
+              "contribution": 0.1271304347826087
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.89,
+              "weight": 0.3652173913043478,
+              "contribution": 0.32504347826086954
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.48,
+              "weight": 0.3391304347826087,
+              "contribution": 0.16278260869565217
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.3269565217391304,
+          "topsis": 0.3597304585310403,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.31,
+              "weight": 0.2956521739130435,
+              "contribution": 0.09165217391304348
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.05,
+              "weight": 0.3652173913043478,
+              "contribution": 0.018260869565217393
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.64,
+              "weight": 0.3391304347826087,
+              "contribution": 0.21704347826086956
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.07782608695652175,
+          "topsis": 0.09581246570567258,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.01,
+              "weight": 0.2956521739130435,
+              "contribution": 0.002956521739130435
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.14,
+              "weight": 0.3652173913043478,
+              "contribution": 0.0511304347826087
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.07,
+              "weight": 0.3391304347826087,
+              "contribution": 0.02373913043478261
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a0"
+      ]
+    }
+  },
+  {
+    "id": "random_15",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 64,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 47,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 25,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 82,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 41,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 46,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c6",
+            "label": "Criterio 6",
+            "weight": 1,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 46,
+            "c1": 69,
+            "c2": 52,
+            "c3": -14,
+            "c4": 58,
+            "c5": 11,
+            "c6": 5
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 42,
+            "c1": 70,
+            "c2": 68,
+            "c3": 49,
+            "c4": 52,
+            "c5": 68,
+            "c6": 45
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 35,
+            "c1": 52,
+            "c2": 67,
+            "c3": 16,
+            "c4": 46,
+            "c5": 17,
+            "c6": -17
+          }
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "values": {
+            "c0": 22,
+            "c1": 8,
+            "c2": 66,
+            "c3": 72,
+            "c4": 21,
+            "c5": 66,
+            "c6": -5
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "19cccea9233e5843970e8bb3176fc24652cb3c6a1aba7d73337b68e07796061a",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.7044117647058823,
+          "topsis": 0.6533417994422367,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.38,
+              "weight": 0.20915032679738563,
+              "contribution": 0.07947712418300654
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.9,
+              "weight": 0.15359477124183005,
+              "contribution": 0.13823529411764704
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.88,
+              "weight": 0.08169934640522875,
+              "contribution": 0.0718954248366013
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.69,
+              "weight": 0.2679738562091503,
+              "contribution": 0.1849019607843137
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.72,
+              "weight": 0.13398692810457516,
+              "contribution": 0.09647058823529411
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.88,
+              "weight": 0.1503267973856209,
+              "contribution": 0.1322875816993464
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.35,
+              "weight": 0.0032679738562091504,
+              "contribution": 0.0011437908496732027
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "score": 0.6681045751633986,
+          "topsis": 0.6593607125748141,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.58,
+              "weight": 0.20915032679738563,
+              "contribution": 0.12130718954248365
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.28,
+              "weight": 0.15359477124183005,
+              "contribution": 0.043006535947712414
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.86,
+              "weight": 0.08169934640522875,
+              "contribution": 0.07026143790849672
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.92,
+              "weight": 0.2679738562091503,
+              "contribution": 0.2465359477124183
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.41,
+              "weight": 0.13398692810457516,
+              "contribution": 0.05493464052287581
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.86,
+              "weight": 0.1503267973856209,
+              "contribution": 0.129281045751634
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.85,
+              "weight": 0.0032679738562091504,
+              "contribution": 0.002777777777777778
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.5194771241830065,
+          "topsis": 0.47720711026220763,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.45,
+              "weight": 0.20915032679738563,
+              "contribution": 0.09411764705882353
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.72,
+              "weight": 0.15359477124183005,
+              "contribution": 0.11058823529411763
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.87,
+              "weight": 0.08169934640522875,
+              "contribution": 0.071078431372549
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.36,
+              "weight": 0.2679738562091503,
+              "contribution": 0.09647058823529411
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.66,
+              "weight": 0.13398692810457516,
+              "contribution": 0.08843137254901962
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.37,
+              "weight": 0.1503267973856209,
+              "contribution": 0.055620915032679734
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.97,
+              "weight": 0.0032679738562091504,
+              "contribution": 0.0031699346405228757
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.4362745098039215,
+          "topsis": 0.3952678062107994,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.34,
+              "weight": 0.20915032679738563,
+              "contribution": 0.07111111111111112
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.89,
+              "weight": 0.15359477124183005,
+              "contribution": 0.13669934640522874
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.72,
+              "weight": 0.08169934640522875,
+              "contribution": 0.05882352941176469
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.06,
+              "weight": 0.2679738562091503,
+              "contribution": 0.01607843137254902
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.78,
+              "weight": 0.13398692810457516,
+              "contribution": 0.10450980392156863
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.31,
+              "weight": 0.1503267973856209,
+              "contribution": 0.04660130718954248
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.75,
+              "weight": 0.0032679738562091504,
+              "contribution": 0.0024509803921568627
+            }
+          ]
+        }
+      ],
+      "concordance": false,
+      "topsis_top_ids": [
+        "a3"
+      ]
+    }
+  },
+  {
+    "id": "random_16",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 94,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 42,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 84,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 24,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 56,
+            "c1": 64,
+            "c2": -20,
+            "c3": 63
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -9,
+            "c1": 48,
+            "c2": 24,
+            "c3": 70
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "78259cb361509cbbd27c1545e985648a53a878e609251b1332428d2dd91216b7",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.45409836065573767,
+          "topsis": 0.47134493560456425,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.76,
+              "weight": 0.38524590163934425,
+              "contribution": 0.29278688524590163
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.84,
+              "weight": 0.1721311475409836,
+              "contribution": 0.14459016393442622
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.0,
+              "weight": 0.3442622950819672,
+              "contribution": 0.0
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.17,
+              "weight": 0.09836065573770492,
+              "contribution": 0.016721311475409836
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.32073770491803283,
+          "topsis": 0.3254238248493602,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.11,
+              "weight": 0.38524590163934425,
+              "contribution": 0.04237704918032787
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.68,
+              "weight": 0.1721311475409836,
+              "contribution": 0.11704918032786886
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.44,
+              "weight": 0.3442622950819672,
+              "contribution": 0.15147540983606558
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.1,
+              "weight": 0.09836065573770492,
+              "contribution": 0.009836065573770493
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a0"
+      ]
+    }
+  },
+  {
+    "id": "random_17",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 70,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 99,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 18,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 76,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 8,
+            "c1": 24,
+            "c2": 23,
+            "c3": 5
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 68,
+            "c1": 45,
+            "c2": -8,
+            "c3": -7
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "cdef21270cd60628cd8875f08caabf20e56931714374866163539b1ceff8aaf5",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.4637642585551331,
+          "topsis": 0.4409706384463231,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.88,
+              "weight": 0.2661596958174905,
+              "contribution": 0.23422053231939163
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.35,
+              "weight": 0.376425855513308,
+              "contribution": 0.1317490494296578
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.88,
+              "weight": 0.06844106463878327,
+              "contribution": 0.06022813688212928
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.13,
+              "weight": 0.2889733840304182,
+              "contribution": 0.03756653992395437
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.39657794676806085,
+          "topsis": 0.415793748281513,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.28,
+              "weight": 0.2661596958174905,
+              "contribution": 0.07452471482889735
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.56,
+              "weight": 0.376425855513308,
+              "contribution": 0.2107984790874525
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.57,
+              "weight": 0.06844106463878327,
+              "contribution": 0.039011406844106464
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.25,
+              "weight": 0.2889733840304182,
+              "contribution": 0.07224334600760456
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_18",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 5,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 27,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 72,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 49,
+            "c1": 62,
+            "c2": 15
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 71,
+            "c1": -14,
+            "c2": 43
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 10,
+            "c1": 34,
+            "c2": 34
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "94cfcdb26ca38d299b0378368af91329853e7c93e42b97811c68f503a25c3986",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.6960576923076923,
+          "topsis": 0.6686655618647949,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.69,
+              "weight": 0.04807692307692308,
+              "contribution": 0.03317307692307692
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.82,
+              "weight": 0.25961538461538464,
+              "contribution": 0.2128846153846154
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.65,
+              "weight": 0.6923076923076923,
+              "contribution": 0.45
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.47307692307692306,
+          "topsis": 0.469247855049058,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.3,
+              "weight": 0.04807692307692308,
+              "contribution": 0.014423076923076924
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.54,
+              "weight": 0.25961538461538464,
+              "contribution": 0.1401923076923077
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.46,
+              "weight": 0.6923076923076923,
+              "contribution": 0.31846153846153846
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.3154807692307692,
+          "topsis": 0.3424789012302744,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.91,
+              "weight": 0.04807692307692308,
+              "contribution": 0.043750000000000004
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.06,
+              "weight": 0.25961538461538464,
+              "contribution": 0.015576923076923078
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.37,
+              "weight": 0.6923076923076923,
+              "contribution": 0.2561538461538461
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a0"
+      ]
+    }
+  },
+  {
+    "id": "random_19",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 17,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 88,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 59,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 98,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 71,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 63,
+            "c1": -12,
+            "c2": 70,
+            "c3": 20,
+            "c4": 74
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -1,
+            "c1": -4,
+            "c2": -3,
+            "c3": -20,
+            "c4": 5
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": -5,
+            "c1": 47,
+            "c2": 68,
+            "c3": -5,
+            "c4": -1
+          }
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "values": {
+            "c0": 42,
+            "c1": -16,
+            "c2": 75,
+            "c3": 44,
+            "c4": 32
+          }
+        },
+        {
+          "id": "a4",
+          "name": "A4",
+          "values": {
+            "c0": 0,
+            "c1": 17,
+            "c2": 55,
+            "c3": 48,
+            "c4": -17
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "52152ec6c8873e1f4557c6f79edd9a2490497162db703b33aeb81e00b732b723",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a2",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.7992192192192192,
+          "topsis": 0.7816137686603581,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.85,
+              "weight": 0.05105105105105105,
+              "contribution": 0.0433933933933934
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.67,
+              "weight": 0.26426426426426425,
+              "contribution": 0.17705705705705704
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.88,
+              "weight": 0.17717717717717718,
+              "contribution": 0.15591591591591591
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.85,
+              "weight": 0.29429429429429427,
+              "contribution": 0.25015015015015013
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.81,
+              "weight": 0.2132132132132132,
+              "contribution": 0.17270270270270272
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "name": "A4",
+          "score": 0.5724924924924925,
+          "topsis": 0.5177338008917245,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.8,
+              "weight": 0.05105105105105105,
+              "contribution": 0.040840840840840845
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.37,
+              "weight": 0.26426426426426425,
+              "contribution": 0.09777777777777777
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.75,
+              "weight": 0.17717717717717718,
+              "contribution": 0.13288288288288289
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.32,
+              "weight": 0.29429429429429427,
+              "contribution": 0.09417417417417417
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.97,
+              "weight": 0.2132132132132132,
+              "contribution": 0.2068168168168168
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.5679579579579579,
+          "topsis": 0.5568483066465686,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.81,
+              "weight": 0.05105105105105105,
+              "contribution": 0.04135135135135135
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.16,
+              "weight": 0.26426426426426425,
+              "contribution": 0.04228228228228228
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.17,
+              "weight": 0.17717717717717718,
+              "contribution": 0.030120120120120122
+            },
+            {
+              "criterion": "c3",
+              "utility": 1.0,
+              "weight": 0.29429429429429427,
+              "contribution": 0.29429429429429427
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.75,
+              "weight": 0.2132132132132132,
+              "contribution": 0.15990990990990991
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "score": 0.40657657657657653,
+          "topsis": 0.4004829233796623,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.38,
+              "weight": 0.05105105105105105,
+              "contribution": 0.0193993993993994
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.04,
+              "weight": 0.26426426426426425,
+              "contribution": 0.01057057057057057
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.95,
+              "weight": 0.17717717717717718,
+              "contribution": 0.1683183183183183
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.36,
+              "weight": 0.29429429429429427,
+              "contribution": 0.10594594594594593
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.48,
+              "weight": 0.2132132132132132,
+              "contribution": 0.10234234234234234
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.3786486486486486,
+          "topsis": 0.4135180646688179,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.17,
+              "weight": 0.05105105105105105,
+              "contribution": 0.00867867867867868
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.08,
+              "weight": 0.26426426426426425,
+              "contribution": 0.02114114114114114
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.9,
+              "weight": 0.17717717717717718,
+              "contribution": 0.15945945945945947
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.6,
+              "weight": 0.29429429429429427,
+              "contribution": 0.17657657657657655
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.06,
+              "weight": 0.2132132132132132,
+              "contribution": 0.012792792792792792
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a2"
+      ]
+    }
+  },
+  {
+    "id": "random_20",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 73,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 85,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 45,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 100,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 79,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 38,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c6",
+            "label": "Criterio 6",
+            "weight": 9,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c7",
+            "label": "Criterio 7",
+            "weight": 50,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 41,
+            "c1": 67,
+            "c2": 49,
+            "c3": -8,
+            "c4": 60,
+            "c5": 16,
+            "c6": 7,
+            "c7": 37
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 79,
+            "c1": 46,
+            "c2": 62,
+            "c3": -12,
+            "c4": 5,
+            "c5": 76,
+            "c6": 73,
+            "c7": 25
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 16,
+            "c1": 44,
+            "c2": 54,
+            "c3": 16,
+            "c4": 49,
+            "c5": 9,
+            "c6": -8,
+            "c7": -20
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "2c479307c29bf84a4188b183a9a45882c168726de2ab3ca4b0b872e563c0d00a",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.5119832985386221,
+          "topsis": 0.5115973051095599,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.61,
+              "weight": 0.1524008350730689,
+              "contribution": 0.09296450939457203
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.87,
+              "weight": 0.17745302713987474,
+              "contribution": 0.154384133611691
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.31,
+              "weight": 0.09394572025052192,
+              "contribution": 0.029123173277661795
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.12,
+              "weight": 0.20876826722338204,
+              "contribution": 0.025052192066805843
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.8,
+              "weight": 0.16492693110647183,
+              "contribution": 0.13194154488517748
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.36,
+              "weight": 0.07933194154488518,
+              "contribution": 0.028559498956158665
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.27,
+              "weight": 0.018789144050104383,
+              "contribution": 0.005073068893528184
+            },
+            {
+              "criterion": "c7",
+              "utility": 0.43,
+              "weight": 0.10438413361169102,
+              "contribution": 0.044885177453027135
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.5114613778705637,
+          "topsis": 0.5118060019191628,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.36,
+              "weight": 0.1524008350730689,
+              "contribution": 0.0548643006263048
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.64,
+              "weight": 0.17745302713987474,
+              "contribution": 0.11356993736951983
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.26,
+              "weight": 0.09394572025052192,
+              "contribution": 0.0244258872651357
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.36,
+              "weight": 0.20876826722338204,
+              "contribution": 0.07515657620041753
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.69,
+              "weight": 0.16492693110647183,
+              "contribution": 0.11379958246346555
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.29,
+              "weight": 0.07933194154488518,
+              "contribution": 0.0230062630480167
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.12,
+              "weight": 0.018789144050104383,
+              "contribution": 0.0022546972860125257
+            },
+            {
+              "criterion": "c7",
+              "utility": 1.0,
+              "weight": 0.10438413361169102,
+              "contribution": 0.10438413361169102
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.49388308977035494,
+          "topsis": 0.4645106957434177,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.99,
+              "weight": 0.1524008350730689,
+              "contribution": 0.1508768267223382
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.66,
+              "weight": 0.17745302713987474,
+              "contribution": 0.11711899791231734
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.18,
+              "weight": 0.09394572025052192,
+              "contribution": 0.016910229645093946
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.08,
+              "weight": 0.20876826722338204,
+              "contribution": 0.016701461377870565
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.25,
+              "weight": 0.16492693110647183,
+              "contribution": 0.04123173277661796
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.96,
+              "weight": 0.07933194154488518,
+              "contribution": 0.07615866388308977
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.93,
+              "weight": 0.018789144050104383,
+              "contribution": 0.017473903966597076
+            },
+            {
+              "criterion": "c7",
+              "utility": 0.55,
+              "weight": 0.10438413361169102,
+              "contribution": 0.05741127348643007
+            }
+          ]
+        }
+      ],
+      "concordance": false,
+      "topsis_top_ids": [
+        "a2"
+      ]
+    }
+  },
+  {
+    "id": "random_21",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 85,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 79,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 80,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 20,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 27,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 19,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c6",
+            "label": "Criterio 6",
+            "weight": 40,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c7",
+            "label": "Criterio 7",
+            "weight": 62,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 45,
+            "c1": 20,
+            "c2": -11,
+            "c3": 67,
+            "c4": -1,
+            "c5": 44,
+            "c6": 76,
+            "c7": -17
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 55,
+            "c1": 39,
+            "c2": 2,
+            "c3": 44,
+            "c4": 58,
+            "c5": 34,
+            "c6": 76,
+            "c7": 60
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "bf3dead73459f42ae327e17f6a0953533b91a0e98d0f53630a1f6fa93070db33",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.646990291262136,
+          "topsis": 0.6566124825560223,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.75,
+              "weight": 0.2063106796116505,
+              "contribution": 0.15473300970873788
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.59,
+              "weight": 0.191747572815534,
+              "contribution": 0.11313106796116505
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.78,
+              "weight": 0.19417475728155342,
+              "contribution": 0.15145631067961168
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.64,
+              "weight": 0.048543689320388356,
+              "contribution": 0.03106796116504855
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.78,
+              "weight": 0.06553398058252427,
+              "contribution": 0.05111650485436893
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.46,
+              "weight": 0.04611650485436894,
+              "contribution": 0.021213592233009712
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.04,
+              "weight": 0.09708737864077671,
+              "contribution": 0.0038834951456310687
+            },
+            {
+              "criterion": "c7",
+              "utility": 0.8,
+              "weight": 0.1504854368932039,
+              "contribution": 0.12038834951456312
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.46718446601941754,
+          "topsis": 0.5110682455135983,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.65,
+              "weight": 0.2063106796116505,
+              "contribution": 0.13410194174757284
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.4,
+              "weight": 0.191747572815534,
+              "contribution": 0.07669902912621361
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.91,
+              "weight": 0.19417475728155342,
+              "contribution": 0.17669902912621363
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.87,
+              "weight": 0.048543689320388356,
+              "contribution": 0.04223300970873787
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.19,
+              "weight": 0.06553398058252427,
+              "contribution": 0.012451456310679612
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.36,
+              "weight": 0.04611650485436894,
+              "contribution": 0.016601941747572818
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.04,
+              "weight": 0.09708737864077671,
+              "contribution": 0.0038834951456310687
+            },
+            {
+              "criterion": "c7",
+              "utility": 0.03,
+              "weight": 0.1504854368932039,
+              "contribution": 0.004514563106796117
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_22",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 22,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 27,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 35,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 50,
+            "c1": 24,
+            "c2": 13
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 79,
+            "c1": -2,
+            "c2": -10
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": -12,
+            "c1": 71,
+            "c2": 4
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "c496a02e5c0221c1a1fbc1fe85c98c505088107aa3b6950e2da954a59a7b4628",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a2",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.633452380952381,
+          "topsis": 0.5515484111386346,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.92,
+              "weight": 0.2619047619047619,
+              "contribution": 0.24095238095238097
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.91,
+              "weight": 0.32142857142857145,
+              "contribution": 0.29250000000000004
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.24,
+              "weight": 0.4166666666666667,
+              "contribution": 0.1
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.35750000000000004,
+          "topsis": 0.3588227844141168,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.3,
+              "weight": 0.2619047619047619,
+              "contribution": 0.07857142857142857
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.44,
+              "weight": 0.32142857142857145,
+              "contribution": 0.14142857142857143
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.33,
+              "weight": 0.4166666666666667,
+              "contribution": 0.1375
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.10214285714285715,
+          "topsis": 0.1193170878275187,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.01,
+              "weight": 0.2619047619047619,
+              "contribution": 0.0026190476190476194
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.18,
+              "weight": 0.32142857142857145,
+              "contribution": 0.05785714285714286
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.1,
+              "weight": 0.4166666666666667,
+              "contribution": 0.04166666666666667
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a2"
+      ]
+    }
+  },
+  {
+    "id": "random_23",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 1,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 17,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 55,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 68,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 47,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 34,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c6",
+            "label": "Criterio 6",
+            "weight": 16,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 6,
+            "c1": 42,
+            "c2": 64,
+            "c3": 52,
+            "c4": 45,
+            "c5": 11,
+            "c6": -8
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 31,
+            "c1": 77,
+            "c2": 18,
+            "c3": 68,
+            "c4": 47,
+            "c5": 55,
+            "c6": 79
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "190b23b5a58e206ffa30b40d8a2ce9826d7085a5372344823f4c6a5789aa651c",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.6177731092436974,
+          "topsis": 0.6195371554020662,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.26,
+              "weight": 0.004201680672268907,
+              "contribution": 0.001092436974789916
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.62,
+              "weight": 0.07142857142857142,
+              "contribution": 0.04428571428571428
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.84,
+              "weight": 0.23109243697478993,
+              "contribution": 0.19411764705882353
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.72,
+              "weight": 0.2857142857142857,
+              "contribution": 0.20571428571428568
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.35,
+              "weight": 0.19747899159663865,
+              "contribution": 0.06911764705882352
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.31,
+              "weight": 0.14285714285714285,
+              "contribution": 0.04428571428571428
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.88,
+              "weight": 0.06722689075630252,
+              "contribution": 0.05915966386554622
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.5836554621848739,
+          "topsis": 0.5879421066744732,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.51,
+              "weight": 0.004201680672268907,
+              "contribution": 0.002142857142857143
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.97,
+              "weight": 0.07142857142857142,
+              "contribution": 0.06928571428571428
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.38,
+              "weight": 0.23109243697478993,
+              "contribution": 0.08781512605042018
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.88,
+              "weight": 0.2857142857142857,
+              "contribution": 0.2514285714285714
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.33,
+              "weight": 0.19747899159663865,
+              "contribution": 0.06516806722689075
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.75,
+              "weight": 0.14285714285714285,
+              "contribution": 0.10714285714285714
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.01,
+              "weight": 0.06722689075630252,
+              "contribution": 0.0006722689075630252
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a0"
+      ]
+    }
+  },
+  {
+    "id": "random_24",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 99,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 29,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 44,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 89,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 25,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 4,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c6",
+            "label": "Criterio 6",
+            "weight": 66,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c7",
+            "label": "Criterio 7",
+            "weight": 10,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": -19,
+            "c1": 11,
+            "c2": 42,
+            "c3": -5,
+            "c4": 74,
+            "c5": 30,
+            "c6": -13,
+            "c7": 19
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -10,
+            "c1": 18,
+            "c2": -18,
+            "c3": -2,
+            "c4": -2,
+            "c5": -20,
+            "c6": 64,
+            "c7": 75
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "d0c87bf226c2069320948a2bc15eeae8658f75bf4e12fa31f1251b6da481c8a6",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.5023224043715847,
+          "topsis": 0.5120440125410689,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.99,
+              "weight": 0.27049180327868855,
+              "contribution": 0.26778688524590166
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.31,
+              "weight": 0.07923497267759563,
+              "contribution": 0.024562841530054644
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.62,
+              "weight": 0.12021857923497267,
+              "contribution": 0.07453551912568306
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.15,
+              "weight": 0.24316939890710385,
+              "contribution": 0.03647540983606558
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.94,
+              "weight": 0.06830601092896176,
+              "contribution": 0.06420765027322405
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.5,
+              "weight": 0.010928961748633882,
+              "contribution": 0.005464480874316941
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.07,
+              "weight": 0.18032786885245902,
+              "contribution": 0.012622950819672133
+            },
+            {
+              "criterion": "c7",
+              "utility": 0.61,
+              "weight": 0.0273224043715847,
+              "contribution": 0.016666666666666666
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.4848633879781421,
+          "topsis": 0.5405447115074693,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.9,
+              "weight": 0.27049180327868855,
+              "contribution": 0.2434426229508197
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.38,
+              "weight": 0.07923497267759563,
+              "contribution": 0.03010928961748634
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.02,
+              "weight": 0.12021857923497267,
+              "contribution": 0.0024043715846994535
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.18,
+              "weight": 0.24316939890710385,
+              "contribution": 0.04377049180327869
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.18,
+              "weight": 0.06830601092896176,
+              "contribution": 0.012295081967213116
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.0,
+              "weight": 0.010928961748633882,
+              "contribution": 0.0
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.84,
+              "weight": 0.18032786885245902,
+              "contribution": 0.15147540983606558
+            },
+            {
+              "criterion": "c7",
+              "utility": 0.05,
+              "weight": 0.0273224043715847,
+              "contribution": 0.001366120218579235
+            }
+          ]
+        }
+      ],
+      "concordance": false,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_25",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 11,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 37,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 25,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 48,
+            "c1": 62,
+            "c2": 5
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 7,
+            "c1": 43,
+            "c2": 73
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": -20,
+            "c1": 25,
+            "c2": -4
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "b0ba7504daf0318e4d0e4c61cc4ea763ee2bfbffb30fc9103f42d1540d82c9a0",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a2",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.7171232876712329,
+          "topsis": 0.6459601168425111,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 1.0,
+              "weight": 0.1506849315068493,
+              "contribution": 0.1506849315068493
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.55,
+              "weight": 0.5068493150684932,
+              "contribution": 0.2787671232876713
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.84,
+              "weight": 0.3424657534246575,
+              "contribution": 0.2876712328767123
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.3963013698630137,
+          "topsis": 0.38803709795988234,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.32,
+              "weight": 0.1506849315068493,
+              "contribution": 0.04821917808219178
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.18,
+              "weight": 0.5068493150684932,
+              "contribution": 0.09123287671232877
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.75,
+              "weight": 0.3424657534246575,
+              "contribution": 0.2568493150684931
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.3215068493150685,
+          "topsis": 0.32570641193621075,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.73,
+              "weight": 0.1506849315068493,
+              "contribution": 0.10999999999999999
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.37,
+              "weight": 0.5068493150684932,
+              "contribution": 0.18753424657534248
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.07,
+              "weight": 0.3424657534246575,
+              "contribution": 0.02397260273972603
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a2"
+      ]
+    }
+  },
+  {
+    "id": "random_26",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 52,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 46
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 8
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": -4
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "2ee351099723f6f209395c52f43168e3df11a3d676b312b9eeffe7a332ab9a7f",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a0",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.66,
+          "topsis": 0.66,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.66,
+              "weight": 1.0,
+              "contribution": 0.66
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.28,
+          "topsis": 0.28,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.28,
+              "weight": 1.0,
+              "contribution": 0.28
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.16,
+          "topsis": 0.16,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.16,
+              "weight": 1.0,
+              "contribution": 0.16
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a0"
+      ]
+    }
+  },
+  {
+    "id": "random_27",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 84,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": -18
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": -6
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 51
+          }
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "values": {
+            "c0": 35
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "09879585bf1c6b5f70427de409dbc08876632c5f150e11ad4b971374042ecb57",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a2",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.71,
+          "topsis": 0.71,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.71,
+              "weight": 1.0,
+              "contribution": 0.71
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "score": 0.55,
+          "topsis": 0.55,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.55,
+              "weight": 1.0,
+              "contribution": 0.55
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.14,
+          "topsis": 0.14,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.14,
+              "weight": 1.0,
+              "contribution": 0.14
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.02,
+          "topsis": 0.02,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.02,
+              "weight": 1.0,
+              "contribution": 0.02
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a2"
+      ]
+    }
+  },
+  {
+    "id": "random_28",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 88,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 30,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 64,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 86,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 69,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 17,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c6",
+            "label": "Criterio 6",
+            "weight": 68,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 50,
+            "c1": -4,
+            "c2": 54,
+            "c3": 23,
+            "c4": 44,
+            "c5": 37,
+            "c6": 72
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 6,
+            "c1": 22,
+            "c2": 46,
+            "c3": -9,
+            "c4": -20,
+            "c5": 42,
+            "c6": -9
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "a1c76d38e35b277eb72c02cdcd67c3c36f490d1fedca5da74dc3813097dc4568",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.5032227488151659,
+          "topsis": 0.5022648574729248,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.74,
+              "weight": 0.2085308056872038,
+              "contribution": 0.1543127962085308
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.42,
+              "weight": 0.07109004739336493,
+              "contribution": 0.02985781990521327
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.66,
+              "weight": 0.15165876777251186,
+              "contribution": 0.10009478672985783
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.11,
+              "weight": 0.20379146919431282,
+              "contribution": 0.02241706161137441
+            },
+            {
+              "criterion": "c4",
+              "utility": 1.0,
+              "weight": 0.16350710900473936,
+              "contribution": 0.16350710900473936
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.38,
+              "weight": 0.04028436018957346,
+              "contribution": 0.015308056872037915
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.11,
+              "weight": 0.16113744075829384,
+              "contribution": 0.017725118483412322
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.49822274881516593,
+          "topsis": 0.49629298198398186,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.3,
+              "weight": 0.2085308056872038,
+              "contribution": 0.06255924170616114
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.16,
+              "weight": 0.07109004739336493,
+              "contribution": 0.011374407582938388
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.74,
+              "weight": 0.15165876777251186,
+              "contribution": 0.11222748815165877
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.43,
+              "weight": 0.20379146919431282,
+              "contribution": 0.08763033175355452
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.36,
+              "weight": 0.16350710900473936,
+              "contribution": 0.058862559241706164
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.43,
+              "weight": 0.04028436018957346,
+              "contribution": 0.017322274881516588
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.92,
+              "weight": 0.16113744075829384,
+              "contribution": 0.14824644549763033
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_29",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 13,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 74
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 13
+          }
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "values": {
+            "c0": 62
+          }
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "values": {
+            "c0": 80
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "2fa28d78ded12e4c474fb609b74ff7f104f9cf43428fa3068b57912b11a3e30c",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a3",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a3",
+          "name": "A3",
+          "score": 1.0,
+          "topsis": 1.0,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 1.0,
+              "weight": 1.0,
+              "contribution": 1.0
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.94,
+          "topsis": 0.94,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.94,
+              "weight": 1.0,
+              "contribution": 0.94
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "score": 0.82,
+          "topsis": 0.82,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.82,
+              "weight": 1.0,
+              "contribution": 0.82
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.33,
+          "topsis": 0.33,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.33,
+              "weight": 1.0,
+              "contribution": 0.33
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a3"
+      ]
+    }
+  },
+  {
+    "id": "random_30",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 85,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 33,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 27,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 24,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": 39,
+            "c1": -8,
+            "c2": 18,
+            "c3": -4
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 14,
+            "c1": 34,
+            "c2": -14,
+            "c3": 22
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "c16a837617727cab309c26e44f006efa7bd7bc46b032e215ff66949ee5265e15",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.6315976331360946,
+          "topsis": 0.63612846215436,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.66,
+              "weight": 0.5029585798816568,
+              "contribution": 0.3319526627218935
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.46,
+              "weight": 0.1952662721893491,
+              "contribution": 0.0898224852071006
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.94,
+              "weight": 0.15976331360946744,
+              "contribution": 0.1501775147928994
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.42,
+              "weight": 0.14201183431952663,
+              "contribution": 0.059644970414201186
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.4998224852071006,
+          "topsis": 0.4679151073121684,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.41,
+              "weight": 0.5029585798816568,
+              "contribution": 0.2062130177514793
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.88,
+              "weight": 0.1952662721893491,
+              "contribution": 0.17183431952662723
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.62,
+              "weight": 0.15976331360946744,
+              "contribution": 0.09905325443786982
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.16,
+              "weight": 0.14201183431952663,
+              "contribution": 0.022721893491124263
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "id": "random_31",
+    "request": {
+      "version": "pensai-mcda-0.2",
+      "policy": {
+        "version": "0.2.0",
+        "minimum_score": 0.2,
+        "criteria": [
+          {
+            "key": "c0",
+            "label": "Criterio 0",
+            "weight": 25,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c1",
+            "label": "Criterio 1",
+            "weight": 39,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c2",
+            "label": "Criterio 2",
+            "weight": 70,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c3",
+            "label": "Criterio 3",
+            "weight": 97,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c4",
+            "label": "Criterio 4",
+            "weight": 62,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c5",
+            "label": "Criterio 5",
+            "weight": 22,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c6",
+            "label": "Criterio 6",
+            "weight": 42,
+            "direction": "benefit",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          },
+          {
+            "key": "c7",
+            "label": "Criterio 7",
+            "weight": 80,
+            "direction": "cost",
+            "scale": {
+              "type": "measured",
+              "min": -20,
+              "max": 80,
+              "unit": "u"
+            }
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "id": "a0",
+          "name": "A0",
+          "values": {
+            "c0": -20,
+            "c1": 56,
+            "c2": -12,
+            "c3": -4,
+            "c4": 67,
+            "c5": 63,
+            "c6": 17,
+            "c7": 69
+          }
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "values": {
+            "c0": 21,
+            "c1": 16,
+            "c2": 23,
+            "c3": -1,
+            "c4": 35,
+            "c5": 13,
+            "c6": -2,
+            "c7": 71
+          }
+        }
+      ]
+    },
+    "expected": {
+      "version": "pensai-mcda-0.2",
+      "policy_version": "0.2.0",
+      "policy_sha256": "ca5a15fe2d5c0ced02b70f7bcca937e924e1ec133ec830c52d9c0ec13e600ce2",
+      "minimum_score": 0.2,
+      "governance": "not_evaluated",
+      "status": "candidate",
+      "reason": "saw_candidate",
+      "winner": "a1",
+      "tied_ids": [],
+      "ranking": [
+        {
+          "id": "a1",
+          "name": "A1",
+          "score": 0.4576659038901602,
+          "topsis": 0.49081749217771664,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.41,
+              "weight": 0.05720823798627002,
+              "contribution": 0.023455377574370707
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.64,
+              "weight": 0.08924485125858124,
+              "contribution": 0.057116704805492
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.43,
+              "weight": 0.16018306636155608,
+              "contribution": 0.0688787185354691
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.81,
+              "weight": 0.2219679633867277,
+              "contribution": 0.17979405034324944
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.55,
+              "weight": 0.14187643020594964,
+              "contribution": 0.07803203661327231
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.33,
+              "weight": 0.05034324942791762,
+              "contribution": 0.016613272311212814
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.18,
+              "weight": 0.09610983981693365,
+              "contribution": 0.017299771167048054
+            },
+            {
+              "criterion": "c7",
+              "utility": 0.09,
+              "weight": 0.18306636155606407,
+              "contribution": 0.016475972540045767
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "name": "A0",
+          "score": 0.4416018306636156,
+          "topsis": 0.48388591056074887,
+          "details": [
+            {
+              "criterion": "c0",
+              "utility": 0.0,
+              "weight": 0.05720823798627002,
+              "contribution": 0.0
+            },
+            {
+              "criterion": "c1",
+              "utility": 0.24,
+              "weight": 0.08924485125858124,
+              "contribution": 0.021418764302059495
+            },
+            {
+              "criterion": "c2",
+              "utility": 0.08,
+              "weight": 0.16018306636155608,
+              "contribution": 0.012814645308924486
+            },
+            {
+              "criterion": "c3",
+              "utility": 0.84,
+              "weight": 0.2219679633867277,
+              "contribution": 0.18645308924485127
+            },
+            {
+              "criterion": "c4",
+              "utility": 0.87,
+              "weight": 0.14187643020594964,
+              "contribution": 0.12343249427917619
+            },
+            {
+              "criterion": "c5",
+              "utility": 0.83,
+              "weight": 0.05034324942791762,
+              "contribution": 0.04178489702517162
+            },
+            {
+              "criterion": "c6",
+              "utility": 0.37,
+              "weight": 0.09610983981693365,
+              "contribution": 0.03556064073226545
+            },
+            {
+              "criterion": "c7",
+              "utility": 0.11,
+              "weight": 0.18306636155606407,
+              "contribution": 0.020137299771167048
+            }
+          ]
+        }
+      ],
+      "concordance": true,
+      "topsis_top_ids": [
+        "a1"
+      ]
+    }
+  }
+]

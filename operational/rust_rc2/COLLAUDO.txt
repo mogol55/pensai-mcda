@@ -1,0 +1,33 @@
+PENSAI MCDA 0.2 RUST RC2 — STATO DEL COLLAUDO, 21/12/2026
+
+ESEGUITO NELL'AMBIENTE DI PREPARAZIONE
+- Identità ZIP Python: SHA-256 98c939c789f477db0cac01fda6555680ef59eda12437ede7866cd63e46f99c6b.
+- Cargo.toml letto con parser TOML: sintassi TOML valida.
+- Quattro schemi JSON copiati byte per byte e validati con jsonschema Draft 2020-12.
+- 18 vettori originali copiati byte per byte.
+- 34 riferimenti prodotti con scoring.py originale e validati contro gli schemi request e scoring-response.
+- Script Python di supporto analizzati sintatticamente.
+- JavaScript UI controllato con node --check; guardie di revisione presenti nel sorgente.
+- Script bash controllati con bash -n.
+- Simulazione Python della formula proposta per SAW, con somma compensata Neumaier:
+  endpoint ideale con pesi 1 e 9 -> 1.0;
+  differenza assoluta massima sui 34 scenari rispetto a RC1 Python: 1.1102230246251565e-16.
+  Questa è una prova matematica ausiliaria della formula, NON un'esecuzione di Rust.
+
+NON ESEGUITO
+- rustc e cargo non presenti nell'ambiente; cargo test -> command not found (exit 127).
+- Recupero toolchain e dipendenze via rete non disponibile durante la preparazione.
+- Nessun eseguibile Rust prodotto. Nessun Cargo.lock generato.
+- Le 15 funzioni di test Rust (incluse iterazioni sui 18 vettori e sui 34 riferimenti)
+  sono predisposte ma non eseguite. Nessuna dichiarazione di 15/15, 18/18 o 34/34.
+- Conformità dei digest, comportamento HTTP, prestazioni Rust, browser grafico,
+  sicurezza delle dipendenze e governance originale non verificati.
+
+PASSO SUCCESSIVO SU LINUX MINT
+  rustc --version
+  cargo --version
+  bash collauda.sh
+
+DECISIONE DI RILASCIO
+  NO-GO operativo. Proposta sorgente RC2 da collaudare, non release certificata.
+  La governance deve rimanere fail-closed anche dopo il collaudo diagnostico.

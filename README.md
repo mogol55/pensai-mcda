@@ -1,5 +1,22 @@
 # PENSAI MCDA
 
+## PENSAI 0.2.2 — ecosistema consolidato su RC4
+
+Il ramo di consolidamento integra **Studio, Connect, Hub e Hardening** sopra il motore **0.2.0rc4**, congelato al commit `b0a36cf064c6aa9053db14c8f15e8e5838156aaa`. RC4 rimane l'unico motore di supporto decisionale. Non autorizza azioni.
+
+- [Hub 0.2.2 e componenti supportati](hub/README.md)
+- [Connect](connect/README.md)
+- [Registro di audit, regressione e installazione](hardening/AUDIT-REGISTER.md)
+- [Workflow di verifica e pacchetto](.github/workflows/hub-ci.yml)
+
+Tre audit indipendenti hanno dato parere favorevole sui commit precedenti; il terzo richiede il consolidamento congiunto di Hub e Hardening. Le tre osservazioni minori residue sono affrontate nel candidato 0.2.2 e coperte da regressioni. Nessuna certificazione assoluta di sicurezza o equivalenza dei componenti storici. RC4 locale, dati sintetici e revisione umana; servizi storici non pubblicati e nessuna migrazione automatica dei database.
+
+Per l'installazione utilizzare il pacchetto prodotto dalla CI verde del commit consolidato, verificando SHA256SUMS e provenienza. Il comando `python3 hardening/install.py --target hub --check` effettua il preflight in sola lettura (richiede RC4 attivo); l'installazione richiede conferma esplicita di manutenzione e viene eseguita dall'utente normale. Nessun aggiornamento automatico del PC o della demo pubblica.
+
+---
+
+## Baseline storica e provenienza
+
 PENSAI MCDA è un sistema di supporto decisionale multicriterio con governance, criteri misurabili, controllo umano e registro verificabile.
 
 ## Contenuto
@@ -37,3 +54,10 @@ Il pacchetto è distribuito con manifest SHA-256. Verificare sempre l’integrit
 ## Licenza
 
 Il progetto usa la **PENSAI Attribution License 1.0**. Consultare `LICENSE` per le condizioni di utilizzo e attribuzione.
+
+
+## Candidato RC3 operativo (branch separata)
+
+Il percorso [operational/](operational/) contiene la baseline Python recuperata, i sorgenti
+Rust RC2, la proposta di gate sicurezza e il servizio locale con verifica Python/Rust.
+Vedi [gate di rilascio](operational/RELEASE_GATE.md). Il candidato non è una release certificata.
