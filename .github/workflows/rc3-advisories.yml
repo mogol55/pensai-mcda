@@ -1,0 +1,34 @@
+name: PENSAI RC3 dependency advisory checks
+on:
+  push:
+    branches: ['audit/rc3-runtime-dependencies']
+permissions:
+  contents: read
+jobs:
+  rust-advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install audit tool
+        run: cargo install cargo-audit --locked
+      - name: Check frozen runtime lockfile against RustSec advisories
+        run: cargo audit --file operational/rust_rc2/Cargo.lock
+  demo-advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve demo dependencies in isolated environment
+        run: |
+          python -m venv "$RUNNER_TEMP/demo-env"
+          "$RUNNER_TEMP/demo-env/bin/pip" install 'gradio==5.49.1'
+          "$RUNNER_TEMP/demo-env/bin/pip" freeze > "$RUNNER_TEMP/demo-resolved.txt"
+          cat "$RUNNER_TEMP/demo-resolved.txt"
+      - name: Scan resolved demo dependencies
+        run: |
+          python -m pip install pip-audit
+          pip-audit --strict --no-deps -r "$RUNNER_TEMP/demo-resolved.txt"
