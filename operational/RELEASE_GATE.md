@@ -46,10 +46,11 @@ Il controllo umano, le evidenze autentiche e la revisione indipendente sono cond
 - [x] RC3 Python: suite locale 98 test rilevati, 97 superati, 1 saltato (binario Rust assente);
   test espliciti del veto sicurezza e mock del confine Rust, zero errori.
 - [x] JavaScript UI: controllo di sintassi.
-- [ ] Generare, ispezionare e registrare Cargo.lock (dipendenze transitive); quindi build/test con --locked.
-- [ ] Esecuzione della suite Rust sul runner e prova Python/Rust con binario reale.
+- [x] Cargo.lock generato sul runner e recuperato tramite artifact verificato (31 pacchetti, SHA-256 `25927d0793627171c1e4453000b9f1629f709da9e5e685e8d46482e5c46fdeaf`); registrato per ripetere build/test con --locked.
+- [x] Primo runner: build release riuscita, 15/15 test Rust e 8/8 test del bridge, incluso il binario reale su 8 scenari. [Run 52747076862](https://github.com/mogol55/pensai-mcda/actions/runs/52747076862).
+- [ ] Ripetizione della suite sulla revisione con lockfile committato.
 - [ ] Browser E2E: proposta, veto, astensione e audit. Il Chromium locale non è funzionante;
-  test predisposto per CI, non dichiarato superato.
+  il primo CI ha fallito solo nell’installazione Chromium per incompatibilità Ubuntu 26.04 / Playwright; runner ora fissato a Ubuntu 24.04.
 - [ ] Revisione umana della policy 0.2.1 e approvazione esplicita per il rilascio.
 - [ ] Verifica installazione locale e pilotaggio a basso rischio, con rollback e monitoraggio.
 - [ ] Solo dopo i gate, valutare aggiornamento di Hugging Face come demo sintetica CPU;

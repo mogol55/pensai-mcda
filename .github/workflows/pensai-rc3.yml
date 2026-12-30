@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
@@ -31,11 +31,9 @@ jobs:
           cargo --version
       - name: Verify recovered Rust manifest
         run: cd rust_rc2 && sha256sum -c MANIFEST.sha256
-      - name: Cargo lockfile (first build)
+      - name: Verify committed Cargo lockfile
         run: |
-          if [ ! -f rust_rc2/Cargo.lock ]; then
-            cargo generate-lockfile --manifest-path rust_rc2/Cargo.toml
-          fi
+          test -f rust_rc2/Cargo.lock
           sha256sum rust_rc2/Cargo.lock
       - uses: actions/upload-artifact@v4
         with:
