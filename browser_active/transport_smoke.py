@@ -8,6 +8,8 @@ from http.client import HTTPSConnection
 from unittest.mock import patch
 from sessions import Session,single
 from streaming import stream,stream_hls
+from confinement import abi
+import hls
 
 def silent_wav():
     f=io.BytesIO()
@@ -61,6 +63,13 @@ def smoke():
                 assert received==[b"user=demo&password=fixture"]
                 s.close();assert not s.auth and not s.jar.cookies
                 print("SESSION_TLS_FIXTURE_OK")
+            with patch("hls.PinnedHTTPS",connect),patch("hls.resolve",return_value=None):
+                out=io.BytesIO()
+                assert hls.pump("https://example.org/demo.m3u8",out)==len(segment)
+                assert out.getvalue()==segment
+                print("HLS_TLS_TRANSPORT_OK",len(segment))
+            if abi()<3:
+                print("NATIVE_MEDIA_SKIPPED_LANDLOCK_UNAVAILABLE");return
             os.environ["SDL_AUDIODRIVER"]="dummy";os.environ["SDL_VIDEODRIVER"]="dummy"
             with patch("streaming.PinnedHTTPS",connect),patch("streaming.resolve",return_value=None):
                 result=stream("https://example.org/media")
