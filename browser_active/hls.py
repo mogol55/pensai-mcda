@@ -68,7 +68,12 @@ def ts(data):
 
 def pump(url,output,fetch=get,clock=time.monotonic):
     start=clock();total=0
-    urls=playlist(fetch(url,PLAYLIST_TYPES,MAX_PLAYLIST),url)
+    raw=fetch(url,PLAYLIST_TYPES,MAX_PLAYLIST)
+    if b"#EXT-X-STREAM-INF:" in raw:
+        selected=master(raw,url)
+        if clock()-start>=MAX_SECONDS:raise NavError("HLS_TEMPO_LIMITE")
+        urls=playlist(fetch(selected,PLAYLIST_TYPES,MAX_PLAYLIST),selected)
+    else:urls=playlist(raw,url)
     for u in urls:
         if clock()-start>=MAX_SECONDS:raise NavError("HLS_TEMPO_LIMITE")
         data=ts(fetch(u,{"video/mp2t"},min(MAX_SEGMENT,MAX_TOTAL-total)))
@@ -76,3 +81,38 @@ def pump(url,output,fetch=get,clock=time.monotonic):
         if total>MAX_TOTAL or clock()-start>=MAX_SECONDS:raise NavError("HLS_LIMITE")
         output.write(data);output.flush()
     return total
+
+def master(raw,url):
+    """Restricted master playlist, select a single bounded rendition.
+    No alternative audio, subtitles, nested master, or adaptive switching.
+    """
+    if len(raw)>MAX_PLAYLIST:raise NavError("HLS_PLAYLIST_LIMITE")
+    try:lines=raw.decode("utf-8-sig","strict").splitlines()
+    except UnicodeError as e:raise NavError("HLS_MASTER_NON_VALIDO") from e
+    if not lines or lines[0]!="#EXTM3U":raise NavError("HLS_MASTER_NON_VALIDO")
+    origin=urlsplit(address(url)).hostname;variants=[];pending=None
+    for line in (x.strip() for x in lines[1:]):
+        if not line:continue
+        if line.startswith("#EXT-X-STREAM-INF:"):
+            if pending is not None:raise NavError("HLS_MASTER_NON_VALIDO")
+            # Deliberately only accept simple attributes without quoted comma
+            # lists or media rendition groups.
+            fields=line.split(":",1)[1].split(",");values={}
+            for f in fields:
+                k,sep,v=f.partition("=")
+                if not sep or k in values or k not in ("BANDWIDTH","AVERAGE-BANDWIDTH","RESOLUTION","FRAME-RATE"):raise NavError("HLS_MASTER_ATTRIBUTO_NON_SUPPORTATO")
+                if not re.fullmatch(r"[0-9x.]{1,16}",v):raise NavError("HLS_MASTER_ATTRIBUTO_NON_VALIDO")
+                values[k]=v
+            b=values.get("BANDWIDTH","")
+            if not re.fullmatch(r"[1-9][0-9]{0,8}",b):raise NavError("HLS_MASTER_BANDWIDTH_NON_VALIDO")
+            pending=int(b)
+        elif re.fullmatch(r"#EXT-X-VERSION:\d{1,8}",line) or line=="#EXT-X-INDEPENDENT-SEGMENTS":
+            if pending is not None:raise NavError("HLS_MASTER_NON_VALIDO")
+        elif line.startswith("#"):raise NavError("HLS_MASTER_TAG_NON_SUPPORTATO")
+        else:
+            if pending is None or len(variants)>=8 or any(ord(c)<32 or ord(c)==127 or c=="\\" for c in line):raise NavError("HLS_MASTER_NON_VALIDO")
+            target=address(urljoin(url,line))
+            if urlsplit(target).hostname!=origin or target==address(url) or any(t==target for _,t in variants):raise NavError("HLS_MASTER_ORIGINE_O_CICLO")
+            variants.append((pending,target));pending=None
+    if pending is not None or not variants:raise NavError("HLS_MASTER_NON_VALIDO")
+    return min(variants)[1]
