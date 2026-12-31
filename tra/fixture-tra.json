@@ -1,0 +1,13 @@
+{
+  "format":"PENSAI_TRA_PROFILE_1.0",
+  "case":{"title":"Caso sintetico TRA","objective":"Confrontare strumenti fittizi disponibili per organizzare un progetto","deadline":"2027-01-31"},
+  "budget_cents":10000,
+  "same_cost_horizon":true,
+  "resources_reviewed":true,
+  "zero_cost_search_completed":true,
+  "no_usable_free_reason":"Se non ammissibile, la soluzione gratuita richiede verifiche ulteriori.",
+  "alternatives":[
+    {"id":"FREE","name":"Risorsa disponibile","cost_cents":0,"values":{"effectiveness":0.8,"safety":0.95,"accessibility":1,"autonomy":0.9,"speed":0.8}},
+    {"id":"PAY","name":"Risorsa a pagamento fittizia","cost_cents":100,"values":{"effectiveness":0.95,"safety":0.95,"accessibility":1,"autonomy":0.9,"speed":0.8}}
+  ]
+}
