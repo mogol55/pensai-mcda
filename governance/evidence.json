@@ -1,0 +1,108 @@
+{
+  "format": "PENSAI_GOVERNANCE_EVIDENCE_1.0",
+  "baseline": "7c75028f3573a9c05a45339bdabc0e31aed3abba",
+  "evidence": [
+    {
+      "id": "E01",
+      "path": "README.md",
+      "blob": "30851bc87c9b44fc4d2e68a99dd128c976dd6306",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E02",
+      "path": "operational/README.md",
+      "blob": "c4ad8c215fb0c5563162efd342e376994fe7d412",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E03",
+      "path": "operational/RUNBOOK_PILOT.md",
+      "blob": "29cac167c3db770e121066163e04ede905eaae5c",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E04",
+      "path": "operational/pensai/core.py",
+      "blob": "fa052c4c9613030a2874e9dfc10077c543207785",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E05",
+      "path": "operational/pensai/service.py",
+      "blob": "2db35626340f7520e6b0fd57ad3151d0ea3f6ca8",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E06",
+      "path": "operational/pensai/http.py",
+      "blob": "7b9fab8aadf5816c9f3bb1108a4ca0b0e2d4eaf9",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E07",
+      "path": "operational/pensai/audit.py",
+      "blob": "ec9c60a33d6e8a65c272e9d6353508df4a916398",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E08",
+      "path": "operational/pensai/rust_check.py",
+      "blob": "b3b734e762e241b1f6c789e7e076e62023607aa9",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E09",
+      "path": "operational/pensai_app/scoring.py",
+      "blob": "e755b1cbad80795551c677d1d8ac191e0849ce1e",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E10",
+      "path": "operational/contract/request.schema.json",
+      "blob": "4e887d8f549907f10e65058353b570ccfd358b14",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E11",
+      "path": "hardening/AUDIT-REGISTER.md",
+      "blob": "6e4e127d4c446f52f42c3dc445ac5740cfcc0644",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E12",
+      "path": "hub/README.md",
+      "blob": "819b34fd5ac2699d60be5391bdf1433e7d5df479",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E13",
+      "path": "sapiens/validation/README.md",
+      "blob": "f6d6557650108ce99f4d7239d1b3d81ac221b7f4",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E14",
+      "path": "logos/README.md",
+      "blob": "87763c29c78a0f6726733cc48abdd12fa9ac65dd",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E15",
+      "path": "logos_sts/README.md",
+      "blob": "7c87acde088ebf3f266e824c001c009cf43fd95c",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E16",
+      "path": "logos_sts/manifest.json",
+      "blob": "b566a3047342d1f79566af5dd689d71b2315670b",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    },
+    {
+      "id": "E17",
+      "path": ".github/workflows/logos-sts-lab.yml",
+      "blob": "5fc109d72fb218f707e3cc32cb65b2d1b2eb93b1",
+      "ref": "7c75028f3573a9c05a45339bdabc0e31aed3abba"
+    }
+  ]
+}

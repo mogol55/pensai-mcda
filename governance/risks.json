@@ -1,0 +1,18 @@
+{
+  "format":"PENSAI_GOVERNANCE_RISK_REGISTER_1.0",
+  "status":"PROPOSED_NOT_ASSESSED",
+  "risks":[
+    {"id":"R01","title":"Uso fuori perimetro o ad alto impatto","controls":["G01","G02","G10","G18","G19"],"role":"OWNER"},
+    {"id":"R02","title":"Attestazione falsa o conflitto di interessi","controls":["G04","G08","G10","G34"],"role":"ASSURANCE"},
+    {"id":"R03","title":"Dati o criteri discriminatori","controls":["G06","G21","G23","G36"],"role":"RISK"},
+    {"id":"R04","title":"Affidamento eccessivo al punteggio","controls":["G03","G09","G10","G22","G24"],"role":"OWNER"},
+    {"id":"R05","title":"Dati personali in input, corpus o output","controls":["G27","G28","G29","G30","G31","G32"],"role":"PRIVACY"},
+    {"id":"R06","title":"Fonte non autentica o licenza sconosciuta","controls":["G06","G17","G25"],"role":"DATA"},
+    {"id":"R07","title":"Alterazione audit o host compromesso","controls":["G08","G13","G15","G26"],"role":"SECURITY"},
+    {"id":"R08","title":"Regressione, divergenza o dipendenza vulnerabile","controls":["G11","G12","G13","G26","G33"],"role":"ENGINEERING"},
+    {"id":"R09","title":"Errore di significato o traduzione","controls":["G06","G24","G25","G36"],"role":"DATA"},
+    {"id":"R10","title":"Incidente, danno o reclamo non gestito","controls":["G16","G20","G22","G32"],"role":"OWNER"},
+    {"id":"R11","title":"Classificazione o obblighi normativi non aggiornati","controls":["G01","G14","G19","G35"],"role":"LEGAL"},
+    {"id":"R12","title":"Ciclo di vita e ritiro inadeguati","controls":["G05","G20","G33","G34","G36"],"role":"RISK"}
+  ]
+}
