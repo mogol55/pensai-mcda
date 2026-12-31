@@ -7,6 +7,7 @@ from engine import NavError,address,decode as decode_text,clean
 from resources import fetch,bounded_get,RASTER,MEDIA
 from decoders import decode as decode_document
 from styles import declarations,cascade,parse_css,discover
+from policy import document_policy
 
 MAX_CHARS=160000
 MAX_SPANS=4000
@@ -50,6 +51,9 @@ class Page:
     session_mode:bool=False
     js_ids:list=field(default_factory=list)
     js_failures:int=0
+    js_scripts:list=field(default_factory=list)
+    js_hashes:list=field(default_factory=list)
+    js_omitted:int=0
     @property
     def text(self):return "".join(s.text for s in self.spans)
 
@@ -65,9 +69,9 @@ def safe_link(base,href):
 def flags(style):return declarations(style)
 
 class Renderer(HTMLParser):
-    def __init__(self,base,rules=(),forms=()):
+    def __init__(self,base,rules=(),forms=(),blocked=False):
         super().__init__(convert_charrefs=True)
-        self.base=base;self.stack=[];self.frames=[];self.rules=rules;self.forms=forms;self.form_index=0;self.nodes=0;self.spans=[];self.title=[];self.length=0;self.restrictions=[];self.pending_space=False;self.images=0
+        self.base=base;self.blocked=blocked;self.stack=[];self.frames=[];self.rules=rules;self.forms=forms;self.form_index=0;self.nodes=0;self.spans=[];self.title=[];self.length=0;self.restrictions=[];self.pending_space=False;self.images=0
     def hidden(self):return any(f.get("hidden") for _,f in self.stack)
     def state(self):
         info={}
@@ -97,7 +101,7 @@ class Renderer(HTMLParser):
                     del self.stack[i:];del self.frames[i:];break
         if tag=="meta" and (a.get("name") or "").lower() in {"robots","pensai-navigator"}:
             if len(self.restrictions)<30:self.restrictions.append(clean(a.get("content") or ""))
-        f=cascade(self.rules,self.frames+[(tag,a)],a.get("style",""))
+        f=cascade(self.rules,self.frames+[(tag,a)],"" if self.blocked else a.get("style",""))
         if tag=="form":
             idx=self.form_index;self.form_index+=1
             if not self.hidden() and not f.get("hidden") and "hidden" not in a and (a.get("aria-hidden") or "").lower()!="true" and idx<len(self.forms):
@@ -122,7 +126,7 @@ class Renderer(HTMLParser):
             if tag=="img":
                 alt=clean(a.get("alt") or "Immagine",150) or "Immagine"
                 src=safe_link(self.base,a.get("src"));same=src and urlsplit(src).hostname==urlsplit(self.base).hostname and not re.search(r"\.(?:svg|ico|avif)$",urlsplit(src).path,re.I)
-                if same and self.images<30:
+                if same and not self.blocked and self.images<30:
                     self.images+=1;self.emit("  [Carica immagine: "+alt+"]  ",image=src,link="",role="image")
                 else:self.emit("  ["+alt+" · immagine non caricata]  ",link="",role="muted")
         if tag not in VOID:
@@ -155,11 +159,13 @@ class Renderer(HTMLParser):
         if left and self.spans and not self.spans[-1].text.endswith(("\n"," ")):val=" "+val
         self.pending_space=data[-1:].isspace();self.emit(val)
 
-def prepare_html(raw,base,extra_css=""):
+def prepare_html(raw,base,extra_css="",header=""):
     # Cap in-memory HTML; oversized content is refused, not silently discarded.
     if len(raw)>1_500_000:raise NavError("HTML_TROPPO_GRANDE_PER_RENDERER")
     css,sheets,forms=discover(raw,base)
-    parser=Renderer(base,parse_css(extra_css+"\n"+css),forms)
+    blocked=document_policy(raw,header)
+    if blocked:css="";sheets=[];forms=[];extra_css=""
+    parser=Renderer(base,parse_css(extra_css+"\n"+css),forms,blocked=bool(blocked))
     parser.feed(raw);parser.close()
     return clean(" ".join(parser.title)) or urlsplit(base).hostname,parser.spans,parser.restrictions,sheets,forms
 
@@ -176,7 +182,9 @@ def page_from_resource(res,session_mode=False):
     title=urlsplit(res.url).hostname;spans=[];raw="";sheets=[];forms=[];kind="web"
     if media in {"text/html","application/xhtml+xml"}:
         raw=decode_text(res.body,res.content_type)
-        title,spans,more,sheets,forms=prepare_html(raw,res.url);restrict+=more
+        title,spans,more,sheets,forms=prepare_html(raw,res.url,header=res.csp);restrict+=more
+        policy=document_policy(raw,res.csp)
+        if policy:restrict.append(policy)
     elif media=="text/plain":
         raw=decode_text(res.body,res.content_type)
         spans=[Span("".join(c if c in "\n\t" or not unicodedata.category(c).startswith("C") else " " for c in raw[:MAX_CHARS]))]
@@ -185,7 +193,7 @@ def page_from_resource(res,session_mode=False):
         kind="pdf";title="PDF · "+urlsplit(res.url).path.rsplit("/",1)[-1]
         text=decode_document(res.body,"pdftext")
         spans=[Span("Documento PDF\n","h1",True),Span("[Visualizza una pagina del PDF]\n\n",role="image",image=res.url),
-               Span("Testo estratto dalle prime 30 pagine; nessuna azione PDF eseguita.\n\n","muted"),Span(text[:MAX_CHARS] or "Nessun testo estraibile; usa la visualizzazione di pagina.")]
+               Span("Testo estratto dalle prime 30 pagine; nessuna azione PDF eseguita.\n\n","muted"),Span("".join(c if c in "\n\t" or not unicodedata.category(c).startswith("C") else " " for c in text[:MAX_CHARS]) or "Nessun testo estraibile; usa la visualizzazione di pagina.")]
     elif media in RASTER:
         kind="image";title="Immagine · "+urlsplit(res.url).path.rsplit("/",1)[-1]
         spans=[Span(title+"\n","h1",True),Span("[Visualizza immagine]",role="image",image=res.url)]
@@ -193,9 +201,10 @@ def page_from_resource(res,session_mode=False):
         kind="media";title="Media · "+urlsplit(res.url).path.rsplit("/",1)[-1]
         spans=[Span(title+"\n","h1",True),Span("Usa Riproduci per aprire il contenuto in un player locale separato. Nessuno streaming automatico.\n\n"),Span(media,"muted")]
     else:raise NavError("FORMATO_NON_LEGGIBILE")
-    return Page(title,res.url,spans,res.digest,len(res.body),dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),restrict,res.redirects,kind,media,raw,sheets,forms,csp=res.csp,session_mode=session_mode)
+    return Page(title,res.url,spans,res.digest,len(res.body),dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),restrict,res.redirects,kind,media,raw,sheets,forms,csp=res.csp or (document_policy(raw) if raw else ""),session_mode=session_mode)
 
 def with_external_styles(page,get=bounded_get):
+    if page.csp or document_policy(page.raw_html):raise NavError("POLICY_RISORSE_BLOCCATE")
     if not page.raw_html or not page.style_urls:raise NavError("NESSUN_FOGLIO_STILE")
     sheets=[];hashes=[];total=0
     for url in page.style_urls[:4]:
