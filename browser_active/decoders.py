@@ -4,6 +4,7 @@ from pathlib import Path
 from io import BytesIO
 from engine import NavError
 from resources import RASTER,MEDIA
+from confinement import abi,lock_native,clean_env
 MAX_INPUT=16*1024*1024
 MAX_PPM=900*900*3+100
 MAX_PDF_TEXT=220000
@@ -39,35 +40,36 @@ def raster(raw,media):
     except NavError:raise
     except Exception as e:raise NavError("DECODIFICA_IMMAGINE_FALLITA") from e
 
-def pdf(raw,mode,page=1):
+def pdf(raw,mode,page=1,work=None):
     if len(raw)>8*1024*1024 or not raw.startswith(b"%PDF-") or type(page) is not int or not 1<=page<=300:
         raise NavError("PDF_NON_VALIDO_O_TROPPO_GRANDE")
     tool=shutil.which("pdftotext" if mode=="pdftext" else "pdftoppm")
     if not tool:raise NavError("POPPLER_NON_DISPONIBILE")
     # Private temporary directory; no shell, no JavaScript interpreter.
-    with tempfile.TemporaryDirectory(prefix="pensai-pdf-") as td:
-        src=Path(td)/"input.pdf";src.write_bytes(raw);src.chmod(0o600)
-        dest=Path(td)/("text.txt" if mode=="pdftext" else "page")
+    if work is None:raise NavError("DIRECTORY_CODEC_RICHIESTA")
+    src=Path(work)/"input.pdf";src.write_bytes(raw);src.chmod(0o600)
+    dest=Path(work)/("text.txt" if mode=="pdftext" else "page")
+    if mode=="pdftext":
+        args=[tool,"-f","1","-l","30","-layout","-enc","UTF-8",str(src),str(dest)]
+    else:
+        args=[tool,"-f",str(page),"-l",str(page),"-scale-to","900","-singlefile",str(src),str(dest)]
+    try:
+        job=subprocess.run(args,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=12,check=False)
+        if job.returncode:raise NavError("PDF_NON_LEGGIBILE")
         if mode=="pdftext":
-            args=[tool,"-f","1","-l","30","-layout","-enc","UTF-8",str(src),str(dest)]
-        else:
-            args=[tool,"-f",str(page),"-l",str(page),"-scale-to","900","-singlefile",str(src),str(dest)]
-        try:
-            job=subprocess.run(args,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=12,check=False)
-            if job.returncode:raise NavError("PDF_NON_LEGGIBILE")
-            if mode=="pdftext":
-                with dest.open("rb") as f:return f.read(MAX_PDF_TEXT).decode("utf-8","replace").encode()
-            with (Path(str(dest)+".ppm")).open("rb") as f:return check_ppm(f.read(MAX_PPM+1))
-        except (OSError,subprocess.TimeoutExpired) as e:raise NavError("PDF_DECODIFICA_FALLITA") from e
+            with dest.open("rb") as f:return f.read(MAX_PDF_TEXT).decode("utf-8","replace").encode()
+        with (Path(str(dest)+".ppm")).open("rb") as f:return check_ppm(f.read(MAX_PPM+1))
+    except (OSError,subprocess.TimeoutExpired) as e:raise NavError("PDF_DECODIFICA_FALLITA") from e
 
 def decode(raw,mode,media="",page=1):
     if len(raw)>MAX_INPUT:raise NavError("RISORSA_TROPPO_GRANDE")
     if mode=="image":
         if media not in RASTER:raise NavError("IMMAGINE_NON_SUPPORTATA")
     elif mode not in {"pdftext","pdfpage"}:raise NavError("DECODER_NON_VALIDO")
-    cmd=[sys.executable,str(Path(__file__).resolve()),"--worker",mode,media,str(page)]
     try:
-        p=subprocess.run(cmd,input=raw,capture_output=True,timeout=18,check=False)
+        with tempfile.TemporaryDirectory(prefix="pensai-native-") as work:
+            cmd=[sys.executable,str(Path(__file__).resolve()),"--worker",mode,media,str(page),work]
+            p=subprocess.run(cmd,input=raw,capture_output=True,timeout=18,check=False,env=clean_env())
         if p.returncode!=0:raise NavError("DECODER_NON_DISPONIBILE_O_RISORSA_NON_VALIDA")
         if mode=="pdftext":
             if len(p.stdout)>MAX_PDF_TEXT*3:raise NavError("PDF_TROPPO_GRANDE")
@@ -97,7 +99,7 @@ def start_player(body,media):
     # This is not a full OS sandbox; player inherits display/audio access.
     try:
         args=player_args(body,media)
-        return subprocess.Popen([sys.executable,str(Path(__file__).resolve()),"--play",media,args[args.index("-f")+1]],stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+        return subprocess.Popen([sys.executable,str(Path(__file__).resolve()),"--play",media,args[args.index("-f")+1]],stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True,env=clean_env(True))
     except OSError as e:raise NavError("PLAYER_NON_DISPONIBILE") from e
 
 if __name__=="__main__":
@@ -105,21 +107,27 @@ if __name__=="__main__":
         try:
             media,fmt=sys.argv[2:]
             allowed={"video/mp4":"mov","audio/mp4":"mov","video/webm":"matroska","video/ogg":"ogg","audio/ogg":"ogg","audio/wav":"wav","audio/x-wav":"wav","audio/mpeg":"mp3"}
+            allowed["video/mp2t"]="mpegts"
             if allowed.get(media)!=fmt:raise NavError("MEDIA_NON_VALIDO")
             exe=shutil.which("ffplay")
             if not exe:raise NavError("FFPLAY_NON_DISPONIBILE")
             resource.setrlimit(resource.RLIMIT_AS,(2*1024**3,2*1024**3))
             resource.setrlimit(resource.RLIMIT_CPU,(90,90))
             resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+            lock_native(None,player=True)
             args=[exe,"-hide_banner","-loglevel","error","-autoexit","-protocol_whitelist","pipe","-f",fmt]
             if media.startswith("audio/"):args+=["-nodisp"]
             os.execv(exe,args+["-i","pipe:0"])
         except Exception:sys.exit(2)
     try:
-        if len(sys.argv)!=5 or sys.argv[1]!="--worker":raise NavError("WORKER_NON_VALIDO")
+        if len(sys.argv)!=6 or sys.argv[1]!="--worker":raise NavError("WORKER_NON_VALIDO")
         limits();raw=sys.stdin.buffer.read(MAX_INPUT+1)
         if len(raw)>MAX_INPUT:raise NavError("RISORSA_TROPPO_GRANDE")
-        mode,media,page=sys.argv[2:]
-        out=raster(raw,media) if mode=="image" else pdf(raw,mode,int(page)) if mode in {"pdftext","pdfpage"} else b""
+        mode,media,page,work=sys.argv[2:]
+        if mode=="image":
+            from PIL import Image,ImageOps
+            Image.init()
+        lock_native(work)
+        out=raster(raw,media) if mode=="image" else pdf(raw,mode,int(page),work) if mode in {"pdftext","pdfpage"} else b""
         sys.stdout.buffer.write(out)
     except Exception:sys.exit(2)
