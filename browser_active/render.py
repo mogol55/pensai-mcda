@@ -179,11 +179,11 @@ def open_page(url,get=bounded_get):
 def page_from_resource(res,session_mode=False):
     media=res.media
     restrict=[clean(res.robots)] if res.robots else []
-    title=urlsplit(res.url).hostname;spans=[];raw="";sheets=[];forms=[];kind="web"
+    title=urlsplit(res.url).hostname;spans=[];raw="";sheets=[];forms=[];kind="web";policy=""
     if media in {"text/html","application/xhtml+xml"}:
         raw=decode_text(res.body,res.content_type)
-        title,spans,more,sheets,forms=prepare_html(raw,res.url,header=res.csp);restrict+=more
-        policy=document_policy(raw,res.csp)
+        from parserbox import parse as isolated_parse
+        title,spans,more,sheets,forms,policy=isolated_parse(raw,res.url,header=res.csp);restrict+=more
         if policy:restrict.append(policy)
     elif media=="text/plain":
         raw=decode_text(res.body,res.content_type)
@@ -201,17 +201,20 @@ def page_from_resource(res,session_mode=False):
         kind="media";title="Media · "+urlsplit(res.url).path.rsplit("/",1)[-1]
         spans=[Span(title+"\n","h1",True),Span("Usa Riproduci per aprire il contenuto in un player locale separato. Nessuno streaming automatico.\n\n"),Span(media,"muted")]
     else:raise NavError("FORMATO_NON_LEGGIBILE")
-    return Page(title,res.url,spans,res.digest,len(res.body),dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),restrict,res.redirects,kind,media,raw,sheets,forms,csp=res.csp or (document_policy(raw) if raw else ""),session_mode=session_mode)
+    return Page(title,res.url,spans,res.digest,len(res.body),dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),restrict,res.redirects,kind,media,raw,sheets,forms,csp=res.csp or policy,session_mode=session_mode)
 
 def with_external_styles(page,get=bounded_get):
-    if page.csp or document_policy(page.raw_html):raise NavError("POLICY_RISORSE_BLOCCATE")
+    if page.csp:raise NavError("POLICY_RISORSE_BLOCCATE")
+    from parserbox import parse as isolated_parse
+    _,_,_,verified_sheets,_,policy=isolated_parse(page.raw_html,page.url)
+    if policy or list(page.style_urls)!=verified_sheets:raise NavError("POLICY_RISORSE_BLOCCATE")
     if not page.raw_html or not page.style_urls:raise NavError("NESSUN_FOGLIO_STILE")
     sheets=[];hashes=[];total=0
     for url in page.style_urls[:4]:
         res=fetch(url,"css",page.url,get);total+=len(res.body)
         if total>512*1024:raise NavError("FOGLI_STILE_TROPPO_GRANDI")
         sheets.append(decode_text(res.body,res.content_type));hashes.append({"url":res.url,"sha256":res.digest,"bytes":len(res.body)})
-    title,spans,_,_,forms=prepare_html(page.raw_html,page.url,"\n".join(sheets))
+    title,spans,_,_,forms,_=isolated_parse(page.raw_html,page.url,"\n".join(sheets))
     return replace(page,title=title,spans=spans,forms=forms,resource_hashes=hashes)
 
 def results_page(query,provider,results):
