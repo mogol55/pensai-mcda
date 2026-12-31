@@ -23,3 +23,9 @@ Data: 2026-12-31. Perimetro: browser_active derivato dal commit Beta 1 9e3051362
 
 ## Gate
 Test automatici, reale preflight Landlock, rendering GUI da installazione privata, TLS locale sintetico, riproduzione WAV/WebM/HLS/DASH; nessun test di utenti/servizi reali. Verifica del diff dal freeze e confronto byte-per-byte del trasporto. I risultati si consultano nella pipeline GitHub; non si dichiarano superati prima del risultato.
+
+## Addendum Beta 3 (revisione interna)
+- Reso separato il parsing HTML/CSS dei documenti acquisiti; worker seccomp fail-closed con limiti di memoria, CPU, output, timeout e schema di convalida nel controller.
+- Serializzate le transizioni della sessione con lock (rete fuori lock), impedendo al risultato tardivo di ricostituire cookie dopo close.
+- Profilo HLS master ristretto e scelta di singola variante, non ABR.
+- Rimangono le limitazioni documentate; richiesta di revisore distinto in INDEPENDENT_REVIEW.md.
