@@ -1,0 +1,97 @@
+name: PENSAI GOVERNANCE laboratory RC4
+on:
+  push:
+    branches: ['governance/**']
+  pull_request:
+    branches: ['logos-sts/1.1-experimental-rc4']
+    paths: ['governance/**', '.github/workflows/governance-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  laboratory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Frozen RC4 and consolidated ecosystem
+        run: |
+          git diff --exit-code b0a36cf064c6aa9053db14c8f15e8e5838156aaa HEAD -- operational
+          git diff --exit-code 7a7e50f29f4200343aff0fde56935d429333f426 HEAD -- operational studio connect hub hardening
+          git diff --exit-code f09f2b9326c80219ff16f419238b6f9230486d1e HEAD -- operational studio connect hub hardening sapiens
+          git diff --exit-code 315a3cc9cb1a8b343684e9149a1348cd92c91daa HEAD -- operational studio connect hub hardening sapiens logos
+          git diff --exit-code 7c75028f3573a9c05a45339bdabc0e31aed3abba HEAD -- operational studio connect hub hardening sapiens logos logos_sts
+          (cd operational/rust_rc2 && sha256sum -c MANIFEST.sha256)
+          python3 connect/build_ui.py studio/ui.html /tmp/connect-ui.html
+          cmp connect/ui.html /tmp/connect-ui.html
+          python3 hub/build_ui.py /tmp/connect-ui.html /tmp/hub-ui.html
+          cmp hub/ui.html /tmp/hub-ui.html
+          python3 sapiens/build_ui.py /tmp/hub-ui.html /tmp/sapiens-ui.html
+          cmp sapiens/ui.html /tmp/sapiens-ui.html
+          python3 logos/build_ui.py /tmp/sapiens-ui.html /tmp/logos-ui.html
+          cmp logos/ui.html /tmp/logos-ui.html
+          python3 logos_sts/build_ui.py /tmp/logos-ui.html /tmp/logos-sts-ui.html
+          cmp logos_sts/ui.html /tmp/logos-sts-ui.html
+          python3 governance/build_ui.py /tmp/logos-sts-ui.html /tmp/governance-ui.html
+          cmp governance/ui.html /tmp/governance-ui.html
+          python3 governance/governance.py verify --repo "$PWD"
+          python3 hardening/pin.py --check
+      - name: Original ecosystem plus SAPIENS structural and privacy probes
+        run: |
+          PYTHONPATH="$PWD/operational" node --test connect/test_connect.cjs hub/test_hub.cjs hardening/test_adapters.cjs sapiens/test_sapiens.cjs sapiens/validation/test_review.cjs logos/test_logos.cjs logos_sts/test_model.cjs
+          python -m unittest discover -s connect -p test_archive.py -v
+          python -m unittest discover -s hub -p test_history.py -v
+          python -m unittest discover -s hardening -p 'test_*.py' -v
+          python -m unittest discover -s sapiens -p 'test_inventory.py' -v
+          python -m unittest discover -s sapiens/validation -p 'test_validation.py' -v
+          python -m unittest discover -s logos -p 'test_recover.py' -v
+          python -m unittest discover -s logos_sts -p test_local_index.py -v
+          python -m unittest discover -s governance -p test_governance.py -v
+          python governance/governance.py template --out "$RUNNER_TEMP/governance-dossier.json"
+          python governance/governance.py assess --repo "$PWD" --input "$RUNNER_TEMP/governance-dossier.json" --out "$RUNNER_TEMP/governance-report.json"
+      - name: Exact RC4 Rust
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal
+          cargo +1.85.0 test --locked --all-targets --manifest-path operational/rust_rc2/Cargo.toml
+          cargo +1.85.0 build --locked --release --manifest-path operational/rust_rc2/Cargo.toml
+      - name: RC4 Python regression
+        run: |
+          python -m pip install 'jsonschema==4.23.0' 'playwright==1.51.0'
+          cd operational
+          export PENSAI_REQUIRE_RUST=1 PENSAI_RUST_BIN="$PWD/rust_rc2/target/release/pensai-mcda"
+          python -m unittest discover -s tests -v
+      - name: Real browser regressions and SAPIENS laboratory
+        run: |
+          python -m playwright install --with-deps chromium
+          for variant in governance; do
+            python studio/test_studio.py --operational operational --studio "$variant/ui.html" --binary operational/rust_rc2/target/release/pensai-mcda
+            python connect/test_connect_e2e.py --operational operational --studio "$variant/ui.html" --binary operational/rust_rc2/target/release/pensai-mcda
+          done
+          python hub/test_hub_e2e.py --operational operational --studio governance/ui.html --binary operational/rust_rc2/target/release/pensai-mcda
+          python sapiens/test_e2e.py --operational operational --studio governance/ui.html --binary operational/rust_rc2/target/release/pensai-mcda
+          python logos/test_e2e.py --operational operational --studio governance/ui.html --binary operational/rust_rc2/target/release/pensai-mcda
+          python logos_sts/test_e2e.py --operational operational --studio governance/ui.html --binary operational/rust_rc2/target/release/pensai-mcda
+          python governance/test_e2e.py --operational operational --studio governance/ui.html --binary operational/rust_rc2/target/release/pensai-mcda --screenshots "$RUNNER_TEMP/governance-shots"
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: governance-lab-screenshots
+          path: ${{ runner.temp }}/governance-shots/
+      - name: Lab-only artifact (no installer or deploy)
+        run: |
+          mkdir -p "$RUNNER_TEMP/governance-lab"
+          cp governance/{ui.html,catalog.json,evidence.json,risks.json,governance.py,README.md,PROCEDURES.md} "$RUNNER_TEMP/governance-lab/"
+          (cd "$RUNNER_TEMP/governance-lab" && sha256sum ui.html catalog.json evidence.json risks.json governance.py README.md PROCEDURES.md > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pensai-governance-lab
+          path: ${{ runner.temp }}/governance-lab/
