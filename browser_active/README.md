@@ -1,9 +1,12 @@
-# PENSAI Browser 1.0 Beta 3 — candidato sperimentale
+# PENSAI Browser 1.0 Beta 4 — candidato sperimentale
 
 Ramo separato, non versione definitiva per siti sensibili. RC4 e il trasporto HTTPS autonomo restano byte-identici. Il browser è documentale, non Chromium, Gecko o WebKit; Duktape è principalmente ES5.1. JavaScript inline su consenso in worker seccomp senza file/rete, DOM limitato e non persistente, CSS parziale, Basic e POST/cookie esclusivamente su servizi dimostrativi autorizzati. Niente OAuth/MFA/SSO, JS moderno completo, script esterni non verificati, HTML/CSS standard completo o pieno isolamento del browser.
 
-## Beta 3
-- Renderer HTML/CSS dei documenti di rete in processo seccomp separato, protocollo JSON limitato, validazione strutturale e URL nel controller. Non equivale a sandbox integrale (parser DOM di laboratorio, rete, UI e IPC nativo hanno perimetri distinti).
+## Beta 4
+- Raccolta DOM e parsing moduli POST in worker seccomp separato, con schema, origine e campi convalidati. Form nascosti, template e attributi duplicati rifiutati.
+- Controllo Ubuntu OVAL ufficiale per Jammy/Noble: audit_dependencies.py, richiede curl e oscap, nessun aggiornamento automatico. Risultato distinto dalla CI funzionale e dall’audit umano.
+- Revisore umano scelto; contatto e relazione indipendente ancora da acquisire.
+- Renderer HTML/CSS dei documenti di rete in processo seccomp separato, protocollo JSON limitato, validazione strutturale e URL nel controller. Non equivale a sandbox integrale (rete, UI e IPC nativo hanno perimetri distinti).
 - HLS master limitata e selezione deterministica della variante con banda dichiarata minore; nessuno switching adattivo.
 - Revisione esterna richiesta: vedere INDEPENDENT_REVIEW.md. Stato definitivo NON autorizzato in assenza di report indipendente e chiusura dei rischi.
 - DASH statico con un solo periodo, adattamento, rappresentazione, SegmentList esplicita, init e frammenti fMP4 same-host, chiaro, durata max 120 s. No SegmentTemplate, audio/video separati, DRM o profili live.
@@ -24,6 +27,6 @@ Richiede Python 3.11+, Tk, Pillow, Poppler, FFplay, FFmpeg per test, OpenSSL, li
     python3 browser_active/media_smoke.py
     python3 browser_active/transport_smoke.py
     python3 browser_active/install.py
-    python3 "$HOME/.local/share/pensai-browser-1.0-beta3/1.0.0b3/browser.py"
+    python3 "$HOME/.local/share/pensai-browser-1.0-beta4/1.0.0b4/browser.py"
 
 In caso di errore o test nativi saltati non installare; il runner deve supportare Landlock. Prima di dichiarare una release definitiva sono necessari collaudi reali del desktop, audit indipendente, conformità Web Platform Tests e strategia di manutenzione delle dipendenze. Non usare dati sensibili o credenziali reali.
