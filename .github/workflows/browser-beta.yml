@@ -37,3 +37,8 @@ jobs:
         run: |
           xvfb-run -a /usr/bin/python3 browser_active/media_smoke.py
           xvfb-run -a /usr/bin/python3 browser_active/transport_smoke.py
+      - name: Verify installed version and desktop launcher
+        run: |
+          export TEST_HOME="$(mktemp -d)"
+          PYTHONPATH=browser_active /usr/bin/python3 -c 'from install import install; from pathlib import Path; import os,sys; p,l=install(Path(os.environ["TEST_HOME"]),Path("browser_active"),Path(sys.executable)); assert p.exists() and l.exists()'
+          xvfb-run -a /usr/bin/python3 "$TEST_HOME/.local/share/pensai-browser-1.0-beta1/1.0.0b1/browser.py" --ui-smoke
