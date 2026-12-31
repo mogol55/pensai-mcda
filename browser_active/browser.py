@@ -1,4 +1,4 @@
-"""PENSAI Browser 1.0 Beta 3 — isolated activity and session laboratory."""
+"""PENSAI Browser 1.0 Beta 4 — isolated activity and session laboratory."""
 import json,os,queue,stat,sys,tempfile,threading,subprocess,unicodedata,tkinter as tk
 from dataclasses import replace as dataclass_replace
 from tkinter import ttk,messagebox,simpledialog,filedialog
@@ -9,11 +9,12 @@ from render import open_page,home_page,results_page,with_external_styles,page_fr
 from resources import fetch
 from decoders import decode as decode_document,start_player
 from styles import form_url
-from domlab import collect as collect_dom,evaluate as evaluate_dom,hydrate as hydrate_dom
-from sessions import Session,scope,login_forms
+from domlab import evaluate as evaluate_dom,hydrate as hydrate_dom
+from parserbox import collect_dom,login_forms
+from sessions import Session,scope
 import streaming
 
-VERSION="1.0.0b3"
+VERSION="1.0.0b4"
 BG="#edf1f0";NAV="#183e43";ACCENT="#147b76";INK="#18313a";MUTED="#52686d";PAPER="#ffffff"
 MAX_TABS=8
 MAX_HISTORY=10
@@ -114,9 +115,9 @@ def dom_page(page,click="",external=False):
 
 class Browser:
     def __init__(self,root,store=None):
-        self.root=root;self.store=store or BookmarkStore(Path.home()/".local/share/pensai-browser-1.0-beta3")
+        self.root=root;self.store=store or BookmarkStore(Path.home()/".local/share/pensai-browser-1.0-beta4")
         self.tabs={};self.jobs=queue.Queue();self.busy=False;self.searx="";self.players=set();self.stream_players=set();self.player_results=queue.Queue()
-        root.title("PENSAI Browser · 1.0 Beta 3");root.geometry("1280x820");root.minsize(870,580);root.configure(bg=BG)
+        root.title("PENSAI Browser · 1.0 Beta 4");root.geometry("1280x820");root.minsize(870,580);root.configure(bg=BG)
         self.bookmarks_ok=True
         try:self.bookmarks=self.store.load()
         except (OSError,ValueError,TypeError):
@@ -133,7 +134,7 @@ class Browser:
         header=tk.Frame(root,bg=NAV,padx=15,pady=8);header.pack(fill="x")
         tk.Label(header,text="PENSAI",font=("DejaVu Sans",14,"bold"),bg=NAV,fg="#ffffff").pack(side="left")
         tk.Label(header,text="  BROWSER",font=("DejaVu Sans",12),bg=NAV,fg="#b5e3dd").pack(side="left")
-        tk.Label(header,text="1.0 BETA 3   ·   motore autonomo",font=("DejaVu Sans",9),bg=NAV,fg="#d7e8e5").pack(side="right")
+        tk.Label(header,text="1.0 BETA 4   ·   motore autonomo",font=("DejaVu Sans",9),bg=NAV,fg="#d7e8e5").pack(side="right")
         tabbar=ttk.Frame(root,padding=(8,4));tabbar.pack(fill="x")
         ttk.Label(tabbar,text="Schede",foreground=MUTED).pack(side="left",padx=4)
         ttk.Button(tabbar,text="+ Nuova",command=self.new_tab).pack(side="left",padx=4)
@@ -448,7 +449,10 @@ class Browser:
         t=self.active()
         if t and t.state.page.csp:self.status.set("Policy del documento: form disabilitati");return
         if not t or self.busy or not t.session or not t.state.page.session_mode:return
-        p=t.state.page;forms=login_forms(p.raw_html,p.url)
+        p=t.state.page
+        self.task(t,lambda:login_forms(p.raw_html,p.url,p.csp),lambda forms:self.session_login_forms(t,p,forms),False)
+    def session_login_forms(self,t,p,forms):
+        if self.busy or not t.session or t.state.page is not p:return
         if not forms:self.status.set("Nessun modulo POST password same-host supportato");return
         index=0
         if len(forms)>1:
