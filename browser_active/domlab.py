@@ -1,5 +1,9 @@
 """Small DOM compatibility layer for explicitly approved inline scripts."""
-import json,re
+import json,re,hashlib,base64,hmac
+from urllib.parse import urljoin,urlsplit
+from resources import fetch,bounded_get
+from engine import address
+from policy import document_policy
 from html.parser import HTMLParser
 from dataclasses import dataclass
 from engine import NavError,clean
@@ -22,8 +26,9 @@ class Material:
     csp:bool
 
 class Collect(HTMLParser):
-    def __init__(self):
+    def __init__(self,base="",external=False):
         super().__init__(convert_charrefs=True)
+        self.base=base;self.external=external
         self.nodes=[{"tag":"body","attrs":{},"parent":-1,"text":""}]
         self.stack=[];self.scripts=[];self.script=None;self.omitted=0;self.csp=False;self.text=0
     def hidden(self):return any(f[2] for f in self.stack)
@@ -45,7 +50,18 @@ class Collect(HTMLParser):
             typ=(a.get("type") or "").lower().strip()
             eligible=not hidden and "src" not in a and typ in ("","text/javascript","application/javascript") and len(self.scripts)<MAX_SCRIPTS
             self.script=[] if eligible else None
-            if not eligible:self.omitted+=1
+            if not eligible:
+                if self.external and self.base and not hidden and len(self.scripts)<MAX_SCRIPTS and typ in ("","text/javascript","application/javascript") and "src" in a and not any(k in a for k in ("async","defer","nomodule")):
+                    try:
+                        url=address(urljoin(self.base,a.get("src") or ""))
+                        integrity=a.get("integrity") or ""
+                        m=re.fullmatch(r"(sha256|sha384|sha512)-([A-Za-z0-9+/]+={0,2})",integrity)
+                        if not a.get("src") or not m or urlsplit(url).hostname!=urlsplit(self.base).hostname or a.get("crossorigin","anonymous") not in ("","anonymous"):raise ValueError()
+                        digest=base64.b64decode(m[2],validate=True)
+                        if len(digest)!=hashlib.new(m[1]).digest_size:raise ValueError()
+                        self.scripts.append({"url":url,"algorithm":m[1],"digest":m[2]})
+                    except (ValueError,TypeError):self.omitted+=1
+                else:self.omitted+=1
         skip=tag in SKIP or tag=="script" or "hidden" in a
         # The source parser resolves the common omitted head end tag.
         if tag=="body":
@@ -85,10 +101,25 @@ class Collect(HTMLParser):
         self.text+=len(data)
         if data.strip():self.add("#text",{},data)
 
-def collect(raw):
+def collect(raw,base="",external=False):
     if not isinstance(raw,str) or len(raw)>1_500_000:raise NavError("DOM_HTML_TROPPO_GRANDE")
-    p=Collect();p.feed(raw);p.close()
-    return Material(p.nodes,p.scripts,p.omitted,p.csp)
+    p=Collect(base,external);p.feed(raw);p.close()
+    return Material(p.nodes,p.scripts,p.omitted,p.csp or bool(document_policy(raw)))
+
+def hydrate(material,base,get=bounded_get):
+    """External code requires explicit opt-in, exact same host and byte SRI."""
+    if material.csp:raise NavError("CSP_BLOCCA_LAB_JS")
+    codes=[];hashes=[];total=0
+    for item in material.scripts:
+        if isinstance(item,str):codes.append(item);continue
+        r=fetch(item["url"],"script",base,get)
+        expected=base64.b64decode(item["digest"],validate=True)
+        if not hmac.compare_digest(hashlib.new(item["algorithm"],r.body).digest(),expected):raise NavError("SCRIPT_INTEGRITA_NON_VALIDA")
+        try:code=r.body.decode("utf-8-sig","strict")
+        except UnicodeError as e:raise NavError("SCRIPT_UTF8_RICHIESTO") from e
+        codes.append(code);hashes.append({"url":r.url,"sha256":r.digest})
+    if sum(len(s.encode("utf-8")) for s in codes)>MAX_SCRIPTS*24*1024:raise NavError("SCRIPT_LIMITE")
+    return Material(material.nodes,codes,material.omitted,False),hashes
 
 # No host functions are exposed. JS can only modify a bounded in-memory DOM.
 # Serialization occurs in the same untrusted interpreter; Python validates
@@ -177,6 +208,7 @@ BOOTSTRAP=r"""
 def evaluate(material,click="",runner=run):
     if material.csp:raise NavError("CSP_BLOCCA_LAB_JS")
     if not material.scripts:raise NavError("NESSUNO_SCRIPT_INLINE_SUPPORTATO")
+    if any(not isinstance(s,str) for s in material.scripts):raise NavError("SCRIPT_ESTERNO_NON_VERIFICATO")
     if click and not NAME.fullmatch(click):raise NavError("EVENTO_NON_VALIDO")
     source=BOOTSTRAP+"("+",".join(json.dumps(x,ensure_ascii=True,separators=(",",":")) for x in (material.nodes,material.scripts,click))+")"
     try:data=json.loads(runner(source))
