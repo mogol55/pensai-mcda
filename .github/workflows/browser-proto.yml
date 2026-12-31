@@ -1,0 +1,33 @@
+name: PENSAI Browser 0.1 prototype
+on:
+  push:
+    branches: ['browser-proto/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Frozen RC4 and Navigator Daily
+        run: |
+          git diff --exit-code 0bb4d067f006d2a15c963abced284a278c7ae259 HEAD -- . ':!browser_proto' ':!.github/workflows/browser-proto.yml'
+          git diff --exit-code b0a36cf064c6aa9053db14c8f15e8e5838156aaa HEAD -- operational
+          cmp navigator_daily/engine.py browser_proto/engine.py
+      - name: Tk desktop dependencies
+        run: sudo apt-get update -q && sudo apt-get install -y python3-tk xvfb xauth
+      - name: Unit tests and desktop integration
+        run: |
+          /usr/bin/python3 -m unittest discover -s browser_proto -p 'test_*.py' -v
+          xvfb-run -a /usr/bin/python3 browser_proto/browser.py --ui-smoke
+  public-https:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live HTTPS rendering and live research
+        run: python3 browser_proto/smoke.py
