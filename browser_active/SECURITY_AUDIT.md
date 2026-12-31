@@ -29,3 +29,9 @@ Test automatici, reale preflight Landlock, rendering GUI da installazione privat
 - Serializzate le transizioni della sessione con lock (rete fuori lock), impedendo al risultato tardivo di ricostituire cookie dopo close.
 - Profilo HLS master ristretto e scelta di singola variante, non ABR.
 - Rimangono le limitazioni documentate; richiesta di revisore distinto in INDEPENDENT_REVIEW.md.
+
+## Addendum Beta 4 — preparazione della revisione umana
+- Parser DOM e login in worker seccomp con validazione del protocollo, dell'origine e dei campi; non si esegue HTML non fidato nel controller per queste operazioni.
+- Form nascosti/inerti, template, duplicati e profondità eccessiva rifiutati.
+- Script indipendente dal trasporto browser per valutare l'OVAL Ubuntu USN via OpenSCAP. Registra hash del feed, versioni runtime e definizioni applicabili; nessuna correzione automatica. Risultati dell'host runner non sono trasferibili al PC dell'utente; un errore o un risultato indeterminato non attestano sicurezza.
+- Revisore umano esterno scelto, contatto da fornire. Nessun verdetto indipendente disponibile. Restano moderni standard web, auth avanzata, streaming live/adattivo e isolamento complessivo. Non release universale.
