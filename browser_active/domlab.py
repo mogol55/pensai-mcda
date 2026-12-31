@@ -115,15 +115,34 @@ BOOTSTRAP=r"""
   Node.prototype.removeAttribute=function(name){delete this._attrs[String(name)];};
   Object.defineProperty(Node.prototype,'id',{get:function(){return this.getAttribute('id')||'';},set:function(v){this.setAttribute('id',v);}});
   Object.defineProperty(Node.prototype,'className',{get:function(){return this.getAttribute('class')||'';},set:function(v){this.setAttribute('class',v);}});
+  Object.defineProperty(Node.prototype,'classList',{get:function(){
+    var n=this;
+    function values(){return n.className.split(/\s+/).filter(function(x){return x.length;});}
+    function valid(t){t=String(t);if(!/^[A-Za-z0-9_-]{1,80}$/.test(t))throw new Error('CLASS');return t;}
+    return {contains:function(t){return values().indexOf(valid(t))>=0;},
+      add:function(t){t=valid(t);var v=values();if(v.indexOf(t)<0)v.push(t);n.className=v.join(' ');},
+      remove:function(t){t=valid(t);n.className=values().filter(function(x){return x!==t;}).join(' ');},
+      toggle:function(t,force){t=valid(t);var has=this.contains(t);var want=arguments.length>1?!!force:!has;if(want)this.add(t);else this.remove(t);return want;}};
+  }});
+  Node.prototype.hasAttribute=function(k){return this.getAttribute(k)!==null;};
+  Node.prototype.remove=function(){if(this.parentNode)this.parentNode.removeChild(this);};
+  Object.defineProperty(Node.prototype,'firstChild',{get:function(){return this.childNodes[0]||null;}});
+  Object.defineProperty(Node.prototype,'lastChild',{get:function(){return this.childNodes[this.childNodes.length-1]||null;}});
+  Node.prototype.contains=function(node){for(var p=node;p;p=p.parentNode)if(p===this)return true;return false;};
   Object.defineProperty(Node.prototype,'children',{get:function(){return this.childNodes.filter(function(n){return n._tag!=='#text';});}});
   Object.defineProperty(Node.prototype,'textContent',{get:function(){if(this._tag==='#text')return this._text;return this.childNodes.map(function(n){return n.textContent;}).join('');},
     set:function(v){v=String(v).slice(0,25000);if(this._tag==='#text'){this._text=v;return;}while(this.childNodes.length)this.removeChild(this.childNodes[0]);this.appendChild(new Node('#text',{},v));}});
   Object.defineProperty(Node.prototype,'innerText',{get:function(){return this.textContent;},set:function(v){this.textContent=v;}});
   Node.prototype.addEventListener=function(type,fn){if(typeof fn!=='function'||!['click','DOMContentLoaded'].some(function(x){return x===type;}))return;var a=this._events[type]||(this._events[type]=[]);if(a.length<8)a.push(fn);};
   Node.prototype.dispatchEvent=function(ev){if(!ev||ev.type!=='click')return false;var a=this._events.click||[];for(var i=0;i<a.length;i++){a[i].call(this,{type:'click',target:this,preventDefault:function(){}});events++;}return true;};
-  function matches(n,s){if(n._tag==='#text')return false;if(s.charAt(0)==='#')return n.id===s.slice(1);if(s.charAt(0)==='.')return n.className.split(/\s+/).indexOf(s.slice(1))>=0;return n._tag===s.toLowerCase();}
+  function matches(n,s){if(n._tag==='#text')return false;
+    var parts=s.match(/^[A-Za-z_][A-Za-z0-9_-]*|^\*|[.#][A-Za-z_][A-Za-z0-9_-]*/g)||[];
+    for(var i=0;i<parts.length;i++){var p=parts[i];if(p.charAt(0)==='#'){if(n.id!==p.slice(1))return false;}
+      else if(p.charAt(0)==='.'){if(n.className.split(/\s+/).indexOf(p.slice(1))<0)return false;}
+      else if(p!=='*'&&n._tag!==p.toLowerCase())return false;}return parts.length>0;
+  }
   function walk(n,fn){for(var i=0;i<n.childNodes.length;i++){var c=n.childNodes[i];fn(c);walk(c,fn);}}
-  function select(root,s){s=String(s);if(!/^(?:[.#]?[A-Za-z_][A-Za-z0-9_-]{0,80})$/.test(s))throw new Error('SELECTOR');var out=[];walk(root,function(n){if(matches(n,s))out.push(n);});return out;}
+  function select(root,s){s=String(s);if(s.length>200||!(/^(?:[A-Za-z_][A-Za-z0-9_-]{0,80}|\*)?(?:[.#][A-Za-z_][A-Za-z0-9_-]{0,80})*$/.test(s))||!s)throw new Error('SELECTOR');var out=[];walk(root,function(n){if(matches(n,s))out.push(n);});return out;}
   Node.prototype.querySelectorAll=function(s){return select(this,s);};
   Node.prototype.querySelector=function(s){return select(this,s)[0]||null;};
   var map=[];
