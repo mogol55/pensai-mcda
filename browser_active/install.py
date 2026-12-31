@@ -7,7 +7,7 @@ import stat
 import sys
 import tempfile
 
-VERSION="1.0.0b2"
+VERSION="1.0.0b3"
 def private_dir(p):
     p.mkdir(mode=0o700,parents=True,exist_ok=True)
     s=p.lstat()
@@ -22,13 +22,13 @@ def quoted(path):
 
 def install(home,source,python):
     home=home.resolve();source=source.resolve()
-    data=private_dir(home/".local/share/pensai-browser-1.0-beta2")
+    data=private_dir(home/".local/share/pensai-browser-1.0-beta3")
     target=data/VERSION;apps=home/".local/share/applications"
     apps.mkdir(parents=True,exist_ok=True)
     if apps.is_symlink() or not apps.is_dir() or apps.stat().st_uid!=os.getuid():raise OSError("Cartella applicazioni non sicura")
-    launcher=apps/"pensai-browser-1.0-beta2.desktop"
+    launcher=apps/"pensai-browser-1.0-beta3.desktop"
     if target.exists() or target.is_symlink() or launcher.exists() or launcher.is_symlink():raise FileExistsError("Versione o launcher già presenti; nessuna sovrascrittura")
-    files=("browser.py","render.py","resources.py","decoders.py","styles.py","engine.py","jsbox.py","domlab.py","sessions.py","streaming.py","hls.py","dash.py","policy.py","confinement.py","pngsafe.py","README.md","SECURITY_AUDIT.md")
+    files=("browser.py","render.py","resources.py","decoders.py","styles.py","engine.py","jsbox.py","domlab.py","sessions.py","streaming.py","hls.py","dash.py","policy.py","parserbox.py","confinement.py","pngsafe.py","README.md","SECURITY_AUDIT.md","INDEPENDENT_REVIEW.md")
     for name in files:
         p=source/name
         if p.is_symlink() or not p.is_file():raise OSError("File sorgente mancante: "+name)
@@ -39,7 +39,7 @@ def install(home,source,python):
             shutil.copyfile(source/name,work/name);(work/name).chmod(0o600)
         target.mkdir(mode=0o700);created=True
         for name in files:os.rename(work/name,target/name)
-        line="[Desktop Entry]\nType=Application\nName=PENSAI Browser 1.0 Beta 2\nComment=Browser documentale autonomo\nExec="+quoted(python)+" "+quoted(target/"browser.py")+"\nIcon=web-browser\nTerminal=false\nCategories=Network;\nStartupNotify=true\n"
+        line="[Desktop Entry]\nType=Application\nName=PENSAI Browser 1.0 Beta 3\nComment=Browser documentale autonomo\nExec="+quoted(python)+" "+quoted(target/"browser.py")+"\nIcon=web-browser\nTerminal=false\nCategories=Network;\nStartupNotify=true\n"
         fd=os.open(launcher,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
         launcher_created=True
         with os.fdopen(fd,"w") as f:f.write(line);f.flush();os.fsync(f.fileno())
@@ -62,6 +62,8 @@ def main():
     if run("1+1")!="2":raise SystemExit("Sandbox JavaScript non verificata")
     from confinement import selftest
     selftest()
+    from parserbox import parse
+    if not parse("<p>fixture</p>","https://example.org/")[1]:raise SystemExit("Sandbox renderer non verificata")
     target,launcher=install(Path.home(),Path(__file__).parent,Path(sys.executable))
     print("PENSAI_BROWSER_INSTALLATO",target);print("MENU",launcher)
     print("Avvio:",sys.executable,target/"browser.py")
