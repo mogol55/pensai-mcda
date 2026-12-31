@@ -1,5 +1,5 @@
 """Bounded subprocess codecs; never evaluate PDF actions or execute page code."""
-import os,sys,subprocess,tempfile,resource,re,shutil,warnings
+import os,sys,subprocess,tempfile,resource,re,shutil,warnings,signal
 from pathlib import Path
 from io import BytesIO
 from engine import NavError
@@ -69,12 +69,24 @@ def decode(raw,mode,media="",page=1):
     try:
         with tempfile.TemporaryDirectory(prefix="pensai-native-") as work:
             cmd=[sys.executable,str(Path(__file__).resolve()),"--worker",mode,media,str(page),work]
-            p=subprocess.run(cmd,input=raw,capture_output=True,timeout=18,check=False,env=clean_env())
+            # Private bounded file instead of unbounded capture on a pipe.
+            with tempfile.TemporaryFile(dir=work) as out:
+                p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=out,stderr=subprocess.DEVNULL,env=clean_env(),start_new_session=True)
+                try:p.communicate(raw,timeout=18)
+                except subprocess.TimeoutExpired:
+                    os.killpg(p.pid,signal.SIGKILL);p.communicate();raise
+                finally:
+                    # No native child may leave this process group.
+                    if p.returncode is not None and p.returncode!=0:
+                        try:os.killpg(p.pid,signal.SIGKILL)
+                        except ProcessLookupError:pass
+                out.seek(0)
+                data=out.read(max(MAX_PDF_TEXT*3,MAX_PPM)+1)
         if p.returncode!=0:raise NavError("DECODER_NON_DISPONIBILE_O_RISORSA_NON_VALIDA")
         if mode=="pdftext":
-            if len(p.stdout)>MAX_PDF_TEXT*3:raise NavError("PDF_TROPPO_GRANDE")
-            return p.stdout.decode("utf-8","strict")
-        return check_ppm(p.stdout)
+            if len(data)>MAX_PDF_TEXT*3:raise NavError("PDF_TROPPO_GRANDE")
+            return data.decode("utf-8","strict")
+        return check_ppm(data)
     except (OSError,subprocess.TimeoutExpired,UnicodeError) as e:raise NavError("DECODIFICA_FALLITA") from e
 
 def media_format(body,media):
