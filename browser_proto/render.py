@@ -85,6 +85,12 @@ class Renderer(HTMLParser):
             if not end.endswith("\n"*n):self.emit("\n"*n,link="",image="",role="normal")
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        # HTML permits an omitted </head> before body content. Never cross a
+        # nested skipped element when correcting such markup.
+        if tag=="body" or tag in BLOCK:
+            for i,(name,_) in enumerate(self.stack):
+                if name=="head" and not any(f.get("hidden") for _,f in self.stack[i+1:]):
+                    del self.stack[i:];break
         if tag=="meta" and (a.get("name") or "").lower() in {"robots","pensai-navigator"}:
             if len(self.restrictions)<30:self.restrictions.append(clean(a.get("content") or ""))
         f=flags(a.get("style",""))
@@ -103,7 +109,7 @@ class Renderer(HTMLParser):
             if tag=="hr":self.emit("──────────────────────────",role="rule");self.newline(2)
             if tag=="img":
                 alt=clean(a.get("alt") or "Immagine",150) or "Immagine"
-                src=safe_link(self.base,a.get("src"));same=src and urlsplit(src).hostname==urlsplit(self.base).hostname
+                src=safe_link(self.base,a.get("src"));same=src and urlsplit(src).hostname==urlsplit(self.base).hostname and not re.search(r"\.(?:svg|jpe?g|gif|webp|ico|avif|bmp)$",urlsplit(src).path,re.I)
                 if same and self.images<30:
                     self.images+=1;self.emit("  [Carica immagine: "+alt+"]  ",image=src,link="",role="image")
                 else:self.emit("  ["+alt+" · immagine non caricata]  ",link="",role="muted")
