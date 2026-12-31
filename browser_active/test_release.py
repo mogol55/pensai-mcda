@@ -58,3 +58,27 @@ class DOMAdditions(unittest.TestCase):
         r=evaluate(m);self.assertEqual(r["failures"],0)
         self.assertIn("OK",[x["text"] for x in r["rows"]])
         self.assertNotIn("remove",[x["text"] for x in r["rows"]])
+
+class BasicScope(unittest.TestCase):
+    def test_exact_challenge_url_and_no_replay(self):
+        from sessions import Session
+        seen=[]
+        def get(u,m,b,a,c,o):
+            seen.append((u,a))
+            if u.endswith("/private") and not a:return 401,{"challenge":['Basic realm="demo"']},b""
+            return 200,{"content-type":"text/plain"},b"ok"
+        s=Session("https://example.org/",get)
+        with self.assertRaises(NavError):s.request("https://example.org/private")
+        with self.assertRaises(NavError):s.authenticate("https://example.org/other","demo","test")
+        s.authenticate("https://example.org/private","demo","test")
+        s.request("https://example.org/other")
+        self.assertTrue(seen[-2][1]);self.assertEqual(seen[-1][1],"")
+
+class CSSAdditions(unittest.TestCase):
+    def test_important_and_quoted_attr(self):
+        from styles import parse_css,cascade
+        rules=parse_css("p {color: #123 !important} p[data-kind='x'] {font-weight:bold} #id{color:red}")
+        got=cascade(rules,[("p",{"id":"id","data-kind":"x"})],"color:blue")
+        self.assertEqual(got["color"],"#112233");self.assertTrue(got["bold"])
+        got=cascade(rules,[("p",{"id":"id"})],"color: #234 !important")
+        self.assertEqual(got["color"],"#223344")
