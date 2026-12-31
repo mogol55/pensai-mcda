@@ -1,5 +1,5 @@
 """Extended resource transfer, built on the frozen autonomous TLS/IP transport."""
-import base64,hashlib,json,subprocess,sys,zlib
+import base64,hashlib,json,subprocess,sys,zlib,os
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit,urljoin
@@ -12,6 +12,7 @@ ACCEPT={
  "page": (DOC|RASTER|MEDIA,8*1024*1024,"text/html,application/xhtml+xml,application/pdf,text/plain,image/png,image/jpeg,image/gif,image/webp,video/mp4;q=0.6,audio/mpeg;q=0.6"),
  "image": (RASTER,4*1024*1024,"image/png,image/jpeg,image/gif,image/webp,image/bmp"),
  "css": ({"text/css"},256*1024,"text/css"),
+ "script": ({"text/javascript","application/javascript"},24*1024,"text/javascript,application/javascript"),
  "download": (DOC|RASTER|MEDIA|{"text/csv","application/zip","application/octet-stream","application/json"},16*1024*1024,"*/*"),
  "media": (MEDIA,16*1024*1024,"video/mp4,video/webm,video/ogg,audio/mpeg,audio/ogg,audio/wav,audio/mp4"),
 }
@@ -32,7 +33,7 @@ class Resource:
 def validate_request(url,kind,origin=None):
     if kind not in ACCEPT:raise NavError("TIPO_RISORSA_NON_VALIDO")
     url=address(url)
-    if kind in {"image","css"} and not origin:raise NavError("ORIGINE_RICHIESTA")
+    if kind in {"image","css","script"} and not origin:raise NavError("ORIGINE_RICHIESTA")
     if origin and urlsplit(address(origin)).hostname!=urlsplit(url).hostname:raise NavError("RISORSA_ALTRO_DOMINIO")
     return url
 
@@ -68,7 +69,7 @@ def single(url,kind,origin=None):
         raw=r.read(cap+1)
         if len(raw)>cap or (length is not None and len(raw)!=int(length)):raise NavError("RISORSA_INCOMPLETA_O_TROPPO_GRANDE")
         body=unpack_gzip(raw,cap) if enc=="gzip" else raw
-        return 200,{"content-type":ct,"x-robots-tag":",".join(r.headers.get_all("X-Robots-Tag",[])),"csp":"; ".join(r.headers.get_all("Content-Security-Policy",[]))[:8192]},body
+        return 200,{"content-type":ct,"x-robots-tag":",".join(r.headers.get_all("X-Robots-Tag",[])),"csp":("; ".join(r.headers.get_all("Content-Security-Policy",[]))[:8192] or "CSP_PRESENTE") if r.headers.get_all("Content-Security-Policy",[]) else ""},body
     finally:c.close()
 
 def bounded_get(url,kind,origin=None):
@@ -96,7 +97,7 @@ def fetch(url,kind="page",origin=None,get=bounded_get):
             if not isinstance(raw,str) or not raw or any(ord(c)<32 or ord(c)==127 or c=="\\" for c in raw):raise NavError("REDIRECT_NON_VALIDO")
             target=address(urljoin(current,raw))
             if urlsplit(target).hostname!=urlsplit(initial).hostname:
-                if kind in {"image","css"}:raise NavError("RISORSA_ALTRO_DOMINIO")
+                if kind in {"image","css","script"}:raise NavError("RISORSA_ALTRO_DOMINIO")
                 raise NavError("REDIRECT_ALTRO_DOMINIO",target)
             chain.append(current);current=target;continue
         if code!=200:raise NavError("HTTP_"+str(code))
