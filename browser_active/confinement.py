@@ -78,7 +78,7 @@ def restrict_sockets(unix=False):
     ctx=init(ALLOW)
     if not ctx:raise NavError("CODEC_SECCOMP_FALLITO")
     try:
-        for name in ("socket","socketpair","socketcall","ptrace","process_vm_readv","process_vm_writev","pidfd_getfd","bpf","io_uring_setup","mount","umount2","setns","unshare","keyctl","add_key","request_key","open_by_handle_at"):
+        for name in ("socket","socketpair","socketcall","ptrace","process_vm_readv","process_vm_writev","pidfd_getfd","bpf","io_uring_setup","mount","umount2","setns","unshare","keyctl","add_key","request_key","open_by_handle_at","kill","tkill","pidfd_send_signal","rt_sigqueueinfo","rt_tgsigqueueinfo","setpgid","setsid","process_madvise","process_mrelease","perf_event_open","userfaultfd","fanotify_init","execveat"):
             n=resolve(name.encode())
             if n<0:continue
             if unix and name in ("socket","socketpair"):
@@ -87,6 +87,10 @@ def restrict_sockets(unix=False):
                 rc=array(ctx,DENY,n,1,C.byref(cmp))
             else:rc=rule(ctx,DENY,n,0)
             if rc:raise NavError("CODEC_SECCOMP_REGOLA_FALLITA")
+        n=resolve(b"tgkill")
+        if n>=0:
+            cmp=ArgCmp(0,1,os.getpid(),0)
+            if array(ctx,DENY,n,1,C.byref(cmp)):raise NavError("CODEC_SECCOMP_REGOLA_FALLITA")
         if load(ctx):raise NavError("CODEC_SECCOMP_FILTRO_FALLITO")
     finally:release(ctx)
     try:sock=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
@@ -95,9 +99,17 @@ def restrict_sockets(unix=False):
     else:
         sock.close();raise NavError("CODEC_PROBE_RETE_FALLITA")
 
+def probe_process_filter():
+    for call in (lambda:os.kill(os.getpid(),0),lambda:os.setsid()):
+        try:call()
+        except OSError as e:
+            if e.errno!=errno.EPERM:raise NavError("CODEC_PROBE_PROCESSO_FALLITA") from e
+        else:raise NavError("CODEC_PROBE_PROCESSO_FALLITA")
+
 def lock_native(work,player=False):
     # Preload libseccomp before Landlock and eagerly set up filter.
     restrict_sockets(unix=player)
+    probe_process_filter()
     restrict_files(work,player)
 
 def clean_env(player=False):
