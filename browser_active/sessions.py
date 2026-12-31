@@ -168,15 +168,20 @@ class LoginForm:
 
 class FormParser(HTMLParser):
     def __init__(self,url):
-        super().__init__(convert_charrefs=True);self.url=url;self.forms=[];self.current=None
+        super().__init__(convert_charrefs=True);self.url=url;self.forms=[];self.current=None;self.stack=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        hidden=any(v for _,v in self.stack) or tag in {"template","noscript","iframe","frame","object","embed","svg","math","script","style"} or "hidden" in a or "inert" in a or (a.get("aria-hidden") or "").lower()=="true"
+        if tag not in {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr","frame"}:
+            if len(self.stack)>=128:raise NavError("LOGIN_HTML_TROPPO_COMPLESSO")
+            self.stack.append((tag,hidden))
+        if self.current and (hidden or len(a)!=len(attrs)):self.current.valid=False
         if self.current and (any(k in a for k in ("form","formaction","formmethod","formenctype","formtarget")) or tag in ("iframe","template","fieldset") or "hidden" in a or "inert" in a):self.current.valid=False
         if tag=="form":
             if self.current:self.current.valid=False
             try:
                 action=address(urljoin(self.url,a.get("action") or self.url))
-                valid=not any(k in a for k in ("hidden","inert","target")) and scope(action)==scope(self.url) and (a.get("method") or "get").lower()=="post" and (a.get("enctype") or "application/x-www-form-urlencoded").lower()=="application/x-www-form-urlencoded"
+                valid=not hidden and len(a)==len(attrs) and not any(k in a for k in ("hidden","inert","target")) and scope(action)==scope(self.url) and (a.get("method") or "get").lower()=="post" and (a.get("enctype") or "application/x-www-form-urlencoded").lower()=="application/x-www-form-urlencoded"
             except NavError:action="";valid=False
             self.current=LoginForm(action,[],valid)
             if len(self.forms)<12:self.forms.append(self.current)
@@ -191,6 +196,10 @@ class FormParser(HTMLParser):
             self.current.fields.append((name,typ,value if typ=="hidden" else ""))
     def handle_endtag(self,tag):
         if tag=="form":self.current=None
+        for i in range(len(self.stack)-1,-1,-1):
+            if self.stack[i][0]==tag:
+                if not any(h and not self.stack[i][1] for _,h in self.stack[i+1:]):del self.stack[i:]
+                break
 
 def login_forms(raw,url):
     if document_policy(raw):return []
