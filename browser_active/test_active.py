@@ -57,13 +57,13 @@ class Sessions(unittest.TestCase):
         seen=[]
         def get(u,m,b,a,k,o):
             seen.append((u,m,b,a,k,o))
-            if not a:return 401,{"challenge":['Basic realm="test"'],"cookies":[]},b""
+            if not a and u.endswith("/"):return 401,{"challenge":['Basic realm="test"'],"cookies":[]},b""
             return 200,{"content-type":"text/plain","cookies":["sid=1; Secure; HttpOnly; Path=/"]},b"ok"
         s=Session("example.org",get)
         with self.assertRaisesRegex(NavError,"BASIC_RICHIESTA"):s.request("example.org")
         self.assertEqual(s.authenticate("example.org","test","demo").body,b"ok")
         self.assertEqual(seen[-1][3],"Basic dGVzdDpkZW1v")
-        s.request("https://example.org/path");self.assertEqual(seen[-1][4],"sid=1")
+        s.request("https://example.org/path");self.assertEqual(seen[-1][4],"sid=1");self.assertEqual(seen[-1][3],"")
         with self.assertRaises(NavError):s.request("other.org")
         s.close();self.assertEqual(s.auth,"");self.assertEqual(s.jar.cookies,{})
     def test_challenge_required(self):
