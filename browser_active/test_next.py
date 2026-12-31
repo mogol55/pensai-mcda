@@ -8,6 +8,7 @@ from styles import parse_css,cascade,discover,form_url
 from render import open_page,prepare_html,with_external_styles
 from decoders import decode,check_ppm,media_format,player_args
 from browser import save_download
+from confinement import abi
 
 def pdf_fixture():
     stream=b"BT /F1 14 Tf 50 700 Td (PENSAI PDF TEST) Tj ET"
@@ -77,6 +78,7 @@ class CSSForms(unittest.TestCase):
         self.assertEqual(len(parse_css("@import url(https://evil.org); @media screen{p{color:red}}")),0)
 
 class Codecs(unittest.TestCase):
+    @unittest.skipUnless(abi()>=3,"Landlock ABI 3 non disponibile sul runner")
     def test_raster_real_subprocess(self):
         for fmt,ct in [("PNG","image/png"),("JPEG","image/jpeg"),("GIF","image/gif"),("WEBP","image/webp"),("BMP","image/bmp")]:
             with self.subTest(fmt=fmt):
@@ -85,6 +87,7 @@ class Codecs(unittest.TestCase):
     def test_wrong_mime(self):
         f=io.BytesIO();Image.new("RGB",(2,2)).save(f,format="PNG")
         with self.assertRaises(NavError):decode(f.getvalue(),"image","image/jpeg")
+    @unittest.skipUnless(abi()>=3,"Landlock ABI 3 non disponibile sul runner")
     def test_pdf_real(self):
         data=pdf_fixture()
         self.assertIn("PENSAI PDF TEST",decode(data,"pdftext"))
