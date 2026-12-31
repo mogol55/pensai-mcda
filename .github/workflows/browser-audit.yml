@@ -1,0 +1,46 @@
+name: PENSAI Browser 1.0 Beta 2
+on:
+  push:
+    branches: ['browser-audit/**']
+    paths: ['.github/workflows/browser-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-https:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Frozen baseline and live HTTPS research
+        run: |
+          git diff --exit-code 9e3051362627dcfa26b03d7e7146f1c776155acf HEAD -- . ':!browser_active' ':!.github/workflows/browser-audit.yml'
+          git diff --exit-code b0a36cf064c6aa9053db14c8f15e8e5838156aaa HEAD -- operational
+          cmp navigator_daily/engine.py browser_active/engine.py
+          python3 browser_active/smoke.py
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install only needed packages
+        run: sudo apt-get -o Acquire::Retries=2 update -q && sudo apt-get -o Acquire::Retries=2 install --no-install-recommends -y python3-tk python3-pil poppler-utils ffmpeg xvfb xauth libduktape207 libseccomp2 openssl fonts-dejavu-core
+      - name: Actual Landlock preflight (fail closed)
+        run: cd browser_active && /usr/bin/python3 -c 'from confinement import abi,selftest; assert abi()>=3; assert selftest()'
+      - name: Runtime dependency inventory
+        run: dpkg-query -W python3 python3-tk python3-pil poppler-utils ffmpeg libduktape207 libseccomp2 openssl
+      - name: Unit tests and actual desktop integration
+        run: |
+          /usr/bin/python3 -m unittest discover -s browser_active -p 'test_*.py' -v
+          xvfb-run -a /usr/bin/python3 browser_active/browser.py --ui-smoke
+      - name: Real synthetic media, TLS sessions and HLS and DASH
+        run: |
+          xvfb-run -a /usr/bin/python3 browser_active/media_smoke.py
+          xvfb-run -a /usr/bin/python3 browser_active/transport_smoke.py
+      - name: Verify installed version and desktop launcher
+        run: |
+          export TEST_HOME="$(mktemp -d)"
+          PYTHONPATH=browser_active /usr/bin/python3 -c 'from install import install; from pathlib import Path; import os,sys; p,l=install(Path(os.environ["TEST_HOME"]),Path("browser_active"),Path(sys.executable)); assert p.exists() and l.exists()'
+          xvfb-run -a /usr/bin/python3 "$TEST_HOME/.local/share/pensai-browser-1.0-beta2/1.0.0b2/browser.py" --ui-smoke
