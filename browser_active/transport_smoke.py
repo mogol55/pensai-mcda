@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from http.client import HTTPSConnection
 from unittest.mock import patch
 from sessions import Session,single
-from streaming import stream
+from streaming import stream,stream_hls
 
 def silent_wav():
     f=io.BytesIO()
@@ -16,6 +16,8 @@ def silent_wav():
 
 def smoke():
     data=silent_wav();received=[]
+    segment=subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-f","lavfi","-i","color=c=teal:s=64x64:r=10:d=0.4","-an","-c:v","mpeg2video","-f","mpegts","pipe:1"],capture_output=True,check=True,timeout=15).stdout
+    listing=b"#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:1\n#EXTINF:0.4,\nclip.ts\n#EXT-X-ENDLIST\n"
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*a):pass
         def send(self,status,body=b"",media="text/plain",headers=()):
@@ -30,6 +32,8 @@ def smoke():
                 self.send(200,b"basic ok",headers=[("Set-Cookie","sid=fixture; Path=/; Secure; HttpOnly; SameSite=Strict")]);return
             if self.path=="/welcome":
                 self.send(200,b"post ok" if "sid=fixture" in (self.headers.get("Cookie") or "") else b"missing");return
+            if self.path=="/demo.m3u8":self.send(200,listing,"application/vnd.apple.mpegurl");return
+            if self.path=="/clip.ts":self.send(200,segment,"video/mp2t");return
             if self.path=="/media":self.send(200,data,"audio/wav");return
             self.send(404)
         def do_POST(self):
@@ -62,6 +66,10 @@ def smoke():
                 result=stream("https://example.org/media")
                 assert result=={"bytes":len(data),"media":"audio/wav"}
                 print("STREAM_TLS_FIXTURE_OK",result)
+            with patch("hls.PinnedHTTPS",connect),patch("hls.resolve",return_value=None):
+                result=stream_hls("https://example.org/demo.m3u8")
+                assert result=={"bytes":len(segment),"media":"video/mp2t"}
+                print("HLS_TLS_FIXTURE_OK",result)
         finally:
             server.shutdown();server.server_close();worker.join(timeout=3)
 if __name__=="__main__":smoke()
