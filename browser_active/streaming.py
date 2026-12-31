@@ -5,6 +5,8 @@ from urllib.parse import urlsplit
 from engine import address,PinnedHTTPS,resolve,AGENT,NavError
 from resources import MEDIA
 from decoders import media_format,player_args
+from confinement import clean_env
+import hls
 
 CAP=128*1024*1024
 DURATION=120
@@ -36,7 +38,7 @@ def child_player(first,media):
     # so the parent can terminate network and player together.
     codec=Path(__file__).with_name("decoders.py").resolve()
     return subprocess.Popen([sys.executable,str(codec),"--play",media,fmt],stdin=subprocess.PIPE,
-                            stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                            stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,env=clean_env(True))
 
 def stream(url):
     u=address(url);p=urlsplit(u);conn=PinnedHTTPS(p.hostname,resolve(p.hostname));player=None
@@ -55,6 +57,20 @@ def stream(url):
         conn.close()
         if player and player.poll() is None:player.kill();player.wait()
 
+def stream_hls(url):
+    url=address(url)
+    codec=Path(__file__).with_name("decoders.py").resolve()
+    player=subprocess.Popen([sys.executable,str(codec),"--play","video/mp2t","mpegts"],stdin=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,env=clean_env(True))
+    try:
+        count=hls.pump(url,player.stdin)
+        player.stdin.close();player.stdin=None
+        if player.wait(timeout=15)!=0:raise NavError("HLS_PLAYER_FALLITO")
+        return {"bytes":count,"media":"video/mp2t"}
+    except (OSError,subprocess.TimeoutExpired) as e:raise NavError("HLS_INTERROTTO") from e
+    finally:
+        if player.poll() is None:player.kill();player.wait()
+
 def start(url):
     url=address(url)
     try:return subprocess.Popen([sys.executable,str(Path(__file__).resolve()),"--worker"],
@@ -69,7 +85,7 @@ if __name__=="__main__":
     try:
         if sys.argv[1:]!=["--worker"]:raise NavError("WORKER_NON_VALIDO")
         url=json.loads(sys.stdin.buffer.read(20000))
-        result=stream(url)
+        result=stream_hls(url) if urlsplit(url).path.lower().endswith(".m3u8") else stream(url)
         print(json.dumps(result))
     except NavError as e:
         print(json.dumps({"error":e.code}));sys.exit(2)
