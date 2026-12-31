@@ -1,5 +1,5 @@
 """Experimental, explicit same-origin HTTP session; no disk persistence or JS bridge."""
-import base64,datetime as dt,email.utils,hashlib,json,re,subprocess,sys,time
+import base64,datetime as dt,email.utils,hashlib,json,re,subprocess,sys,time,threading
 from dataclasses import dataclass
 from http.cookies import SimpleCookie,CookieError
 from pathlib import Path
@@ -108,9 +108,10 @@ def bounded(url,method,body,auth,cookie,origin):
 
 class Session:
     def __init__(self,url,get=bounded):
-        self.origin=scope(url);self.jar=Jar(url);self.get=get;self.auth="";self.challenged=False;self.auth_url="";self.challenge_url="";self.closed=False
+        self.origin=scope(url);self.jar=Jar(url);self.get=get;self.auth="";self.challenged=False;self.auth_url="";self.challenge_url="";self.closed=False;self.lock=threading.RLock()
     def close(self):
-        self.closed=True;self.auth="";self.jar.cookies.clear();self.challenged=False;self.auth_url="";self.challenge_url=""
+        with self.lock:
+            self.closed=True;self.auth="";self.jar.cookies.clear();self.challenged=False;self.auth_url="";self.challenge_url=""
     def request(self,url,method="GET",fields=None):
         if self.closed:raise NavError("SESSIONE_CHIUSA")
         u=address(url)
@@ -125,31 +126,39 @@ class Session:
         for _ in range(4):
             if u in seen:raise NavError("REDIRECT_CICLICO")
             seen.add(u)
-            status,h,body=self.get(u,method,data,self.auth if u==self.auth_url and method=="GET" else "",self.jar.header(u),self.origin)
-            if self.closed:raise NavError("SESSIONE_CHIUSA")
-            self.jar.receive(u,h.get("cookies",[]))
-            if status==401:
-                self.challenged=any(re.match(r"^Basic(?:\s|$)",x,re.I) for x in h.get("challenge",[]) if isinstance(x,str))
-                # Never keep a rejected credential.
-                self.auth="";self.auth_url="";self.challenge_url=u if self.challenged else ""
-                raise NavError("SESSIONE_BASIC_RICHIESTA" if self.challenged else "SESSIONE_HTTP_401")
-            if status in REDIRECTS:
-                dst=address(urljoin(u,h.get("location","")))
-                if scope(dst)!=self.origin:raise NavError("SESSIONE_REDIRECT_ALTRO_DOMINIO")
-                if method=="POST":
-                    if status in (307,308):raise NavError("SESSIONE_POST_REDIRECT_RIFIUTATO")
-                    method="GET";data=b""
-                chain.append(u);u=dst;continue
-            if status!=200:raise NavError("SESSIONE_HTTP_"+str(status))
-            self.challenged=False;self.challenge_url=""
-            if h.get("content-type","").split(";",1)[0].strip() not in {"text/html","application/xhtml+xml","text/plain"} or len(body)>MAX:raise NavError("SESSIONE_RISORSA_NON_VALIDA")
-            return Resource(u,initial,chain,h["content-type"],body,"",h.get("csp",""))
+            with self.lock:
+                if self.closed:raise NavError("SESSIONE_CHIUSA")
+                auth=self.auth if u==self.auth_url and method=="GET" else ""
+                cookie=self.jar.header(u)
+            status,h,body=self.get(u,method,data,auth,cookie,self.origin)
+            with self.lock:
+                if self.closed:raise NavError("SESSIONE_CHIUSA")
+                self.jar.receive(u,h.get("cookies",[]))
+                if status==401:
+                    self.challenged=any(re.match(r"^Basic(?:\s|$)",x,re.I) for x in h.get("challenge",[]) if isinstance(x,str))
+                    # Never keep a rejected credential.
+                    self.auth="";self.auth_url="";self.challenge_url=u if self.challenged else ""
+                    raise NavError("SESSIONE_BASIC_RICHIESTA" if self.challenged else "SESSIONE_HTTP_401")
+                if status in REDIRECTS:
+                    dst=address(urljoin(u,h.get("location","")))
+                    if scope(dst)!=self.origin:raise NavError("SESSIONE_REDIRECT_ALTRO_DOMINIO")
+                    if method=="POST":
+                        if status in (307,308):raise NavError("SESSIONE_POST_REDIRECT_RIFIUTATO")
+                        method="GET";data=b""
+                    chain.append(u);u=dst;continue
+                if status!=200:raise NavError("SESSIONE_HTTP_"+str(status))
+                self.challenged=False;self.challenge_url=""
+                if h.get("content-type","").split(";",1)[0].strip() not in {"text/html","application/xhtml+xml","text/plain"} or len(body)>MAX:raise NavError("SESSIONE_RISORSA_NON_VALIDA")
+                return Resource(u,initial,chain,h["content-type"],body,"",h.get("csp",""))
         raise NavError("TROPPI_REDIRECT")
     def authenticate(self,url,user,password):
-        if self.closed or not self.challenged or address(url)!=self.challenge_url or scope(url)!=self.origin:raise NavError("SESSIONE_BASIC_NON_RICHIESTA")
-        self.auth=basic(user,password);self.auth_url=address(url)
+        with self.lock:
+            if self.closed or not self.challenged or address(url)!=self.challenge_url or scope(url)!=self.origin:raise NavError("SESSIONE_BASIC_NON_RICHIESTA")
+            self.auth=basic(user,password);self.auth_url=address(url)
         try:return self.request(url)
-        except BaseException:self.auth="";self.auth_url="";raise
+        except BaseException:
+            with self.lock:self.auth="";self.auth_url=""
+            raise
 
 @dataclass
 class LoginForm:
