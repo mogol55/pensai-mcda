@@ -7,6 +7,7 @@ from urllib.parse import urlsplit,urljoin,urlencode
 from html.parser import HTMLParser
 from engine import address,PinnedHTTPS,resolve,AGENT,NavError,REDIRECTS,clean
 from resources import Resource,unpack_gzip
+from policy import document_policy
 
 MAX=2*1024*1024
 TOKEN=re.compile(r"^[A-Za-z0-9!#$%&'*+.^_`|~-]{1,80}$")
@@ -89,7 +90,7 @@ def single(url,method,body,authorization,cookie,origin):
         if length is not None and (not length.isascii() or not length.isdecimal() or len(length)>10 or int(length)>MAX):raise NavError("SESSIONE_RISORSA_TROPPO_GRANDE")
         raw=r.read(MAX+1)
         if len(raw)>MAX or (length is not None and len(raw)!=int(length)):raise NavError("SESSIONE_RISORSA_INCOMPLETA")
-        h["content-type"]=ct;h["csp"]="; ".join(r.headers.get_all("Content-Security-Policy",[]))[:8192]
+        h["content-type"]=ct;h["csp"]=("; ".join(r.headers.get_all("Content-Security-Policy",[]))[:8192] or "CSP_PRESENTE") if r.headers.get_all("Content-Security-Policy",[]) else ""
         return 200,h,unpack_gzip(raw,MAX) if enc=="gzip" else raw
     finally:c.close()
 
@@ -107,10 +108,11 @@ def bounded(url,method,body,auth,cookie,origin):
 
 class Session:
     def __init__(self,url,get=bounded):
-        self.origin=scope(url);self.jar=Jar(url);self.get=get;self.auth="";self.challenged=False;self.auth_url="";self.challenge_url=""
+        self.origin=scope(url);self.jar=Jar(url);self.get=get;self.auth="";self.challenged=False;self.auth_url="";self.challenge_url="";self.closed=False
     def close(self):
-        self.auth="";self.jar.cookies.clear();self.challenged=False;self.auth_url="";self.challenge_url=""
+        self.closed=True;self.auth="";self.jar.cookies.clear();self.challenged=False;self.auth_url="";self.challenge_url=""
     def request(self,url,method="GET",fields=None):
+        if self.closed:raise NavError("SESSIONE_CHIUSA")
         u=address(url)
         if scope(u)!=self.origin:raise NavError("SESSIONE_ORIGINE_DIVERSA")
         if method=="POST":
@@ -124,6 +126,7 @@ class Session:
             if u in seen:raise NavError("REDIRECT_CICLICO")
             seen.add(u)
             status,h,body=self.get(u,method,data,self.auth if u==self.auth_url and method=="GET" else "",self.jar.header(u),self.origin)
+            if self.closed:raise NavError("SESSIONE_CHIUSA")
             self.jar.receive(u,h.get("cookies",[]))
             if status==401:
                 self.challenged=any(re.match(r"^Basic(?:\s|$)",x,re.I) for x in h.get("challenge",[]) if isinstance(x,str))
@@ -143,7 +146,7 @@ class Session:
             return Resource(u,initial,chain,h["content-type"],body,"",h.get("csp",""))
         raise NavError("TROPPI_REDIRECT")
     def authenticate(self,url,user,password):
-        if not self.challenged or address(url)!=self.challenge_url or scope(url)!=self.origin:raise NavError("SESSIONE_BASIC_NON_RICHIESTA")
+        if self.closed or not self.challenged or address(url)!=self.challenge_url or scope(url)!=self.origin:raise NavError("SESSIONE_BASIC_NON_RICHIESTA")
         self.auth=basic(user,password);self.auth_url=address(url)
         try:return self.request(url)
         except BaseException:self.auth="";self.auth_url="";raise
@@ -159,11 +162,12 @@ class FormParser(HTMLParser):
         super().__init__(convert_charrefs=True);self.url=url;self.forms=[];self.current=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if self.current and (any(k in a for k in ("form","formaction","formmethod","formenctype","formtarget")) or tag in ("iframe","template","fieldset") or "hidden" in a or "inert" in a):self.current.valid=False
         if tag=="form":
             if self.current:self.current.valid=False
             try:
                 action=address(urljoin(self.url,a.get("action") or self.url))
-                valid=scope(action)==scope(self.url) and (a.get("method") or "get").lower()=="post" and (a.get("enctype") or "application/x-www-form-urlencoded").lower()=="application/x-www-form-urlencoded"
+                valid=not any(k in a for k in ("hidden","inert","target")) and scope(action)==scope(self.url) and (a.get("method") or "get").lower()=="post" and (a.get("enctype") or "application/x-www-form-urlencoded").lower()=="application/x-www-form-urlencoded"
             except NavError:action="";valid=False
             self.current=LoginForm(action,[],valid)
             if len(self.forms)<12:self.forms.append(self.current)
@@ -180,6 +184,7 @@ class FormParser(HTMLParser):
         if tag=="form":self.current=None
 
 def login_forms(raw,url):
+    if document_policy(raw):return []
     p=FormParser(url);p.feed(raw);p.close()
     return [f for f in p.forms if f.valid and any(typ=="password" for _,typ,_ in f.fields)]
 
