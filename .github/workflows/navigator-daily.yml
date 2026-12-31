@@ -1,0 +1,41 @@
+name: PENSAI Navigator Daily 1.1
+on:
+  push:
+    branches: ['daily/**']
+  pull_request:
+    branches: ['freeze/1.0-2026-12-31']
+    paths: ['navigator_daily/**','.github/workflows/navigator-daily.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check frozen ecosystem
+        run: |
+          git diff --exit-code 1138da465fb372f96c5ccef2e29704394762f4e0 HEAD -- . ':!navigator_daily' ':!.github/workflows/navigator-daily.yml'
+          git diff --exit-code b0a36cf064c6aa9053db14c8f15e8e5838156aaa HEAD -- operational
+      - name: Tk desktop dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y python3-tk xvfb xauth
+      - name: Unit and actual desktop smoke
+        run: |
+          /usr/bin/python3 -m unittest discover -s navigator_daily -p 'test_*.py' -v
+          xvfb-run -a /usr/bin/python3 navigator_daily/app.py --ui-smoke
+  public-https:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live HTTPS (not simulated)
+        run: python3 navigator_daily/smoke.py
+      - name: Live search Wikipedia
+        run: python3 navigator_daily/smoke.py --provider 'Wikipedia IT'
+      - name: Live search Crossref
+        run: python3 navigator_daily/smoke.py --provider Crossref
