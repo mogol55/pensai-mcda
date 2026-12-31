@@ -18,7 +18,7 @@ Il renderer HTML nativo converte titoli, paragrafi, link, liste, citazioni, codi
 
 ## Sicurezza e privacy
 
-TLS con verifica hostname e socket vincolato a IP pubblico risolto; DNS misto, IP privati e URL non HTTPS bloccati. Cambi di dominio via redirect richiedono conferma. Richieste con timeout, dimensioni limitate e nessun caricamento automatico di risorse. Il renderer non è una sandbox di sistema; non è un prodotto certificato. I preferiti sono salvati solo su richiesta in ~/.local/share/pensai-browser/bookmarks.json, con directory 0700 e file 0600; la cronologia per scheda resta in RAM (max 10 schede, 14 voci per scheda). Nessuna telemetria, nessuna porta aperta, nessun invio al motore RC4. I fingerprint delle fonti non attestano verità, reputazione o indipendenza. Nessun crawler automatico; lettura e ricerca umane esplicite.
+TLS con verifica hostname e socket vincolato a IP pubblico risolto; DNS misto, IP privati e URL non HTTPS bloccati. Cambi di dominio via redirect richiedono conferma. Richieste con timeout, dimensioni limitate e nessun caricamento automatico di risorse. Il renderer non è una sandbox di sistema; non è un prodotto certificato. I preferiti sono salvati solo su richiesta in ~/.local/share/pensai-browser-prototype/bookmarks.json, con directory 0700 e file 0600; la cronologia per scheda resta in RAM (max 10 schede, 14 voci per scheda). Nessuna telemetria, nessuna porta aperta, nessun invio al motore RC4. I fingerprint delle fonti non attestano verità, reputazione o indipendenza. Nessun crawler automatico; lettura e ricerca umane esplicite.
 
 La versione frozen PENSAI Unificato 1.0 e Navigator Daily restano invariati. Il prototipo usa un percorso e un collegamento desktop separati, non sostituisce il browser predefinito.
 
