@@ -22,7 +22,7 @@ def quoted(path):
 
 def install(home,source,python):
     home=home.resolve();source=source.resolve()
-    data=private_dir(home/".local/share/pensai-browser")
+    data=private_dir(home/".local/share/pensai-browser-prototype")
     target=data/VERSION;apps=home/".local/share/applications"
     apps.mkdir(parents=True,exist_ok=True)
     if apps.is_symlink() or not apps.is_dir() or apps.stat().st_uid!=os.getuid():raise OSError("Cartella applicazioni non sicura")
