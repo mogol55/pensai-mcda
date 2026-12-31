@@ -1,10 +1,10 @@
 # Richiesta di audit indipendente — PENSAI Browser 1.0
 
-**Stato: IN ATTESA DI REVISORE.** Il team che implementa il codice non può attestare indipendenza. Nessun audit esterno, certificazione o approvazione finale viene dichiarato.
+**Stato: IN ATTESA DEL CONTATTO DEL REVISORE UMANO ESTERNO.** Il responsabile ha scelto questa modalità. Il team che implementa il codice non può attestare indipendenza. Nessun audit esterno, certificazione o approvazione finale viene dichiarato.
 
 ## Perimetro e invarianti
-- Repository mogol55/pensai-mcda, ramo browser-review/1.0-beta3-rc4, commit esatto indicato nella richiesta GitHub.
-- Motore autonomo engine.py SHA256 7344fa154534c4d6bcdd15544bfa8a1f6e3d0a713aba3d221230e9ccd94fc753; baseline Beta 2 b5e2d152fcdf029f02d9414d3f116625542839d3; RC4 invariato.
+- Repository mogol55/pensai-mcda, ramo browser-external/1.0-beta4-rc4, commit esatto indicato nella richiesta GitHub.
+- Motore autonomo engine.py SHA256 7344fa154534c4d6bcdd15544bfa8a1f6e3d0a713aba3d221230e9ccd94fc753; baseline Beta 3 8685ae4eba524029ff192fad59bf7c48fb7909c6; RC4 invariato.
 - Ambiente Linux isolato, dati sintetici, account di prova autorizzati. Non eseguire test contro terzi o PC produttivo.
 - Eseguire i test del progetto indipendentemente, riprodurre le prove TLS/JS/HTML/CSS/codec/HLS/DASH; verificare anche fallimenti e limiti.
 
