@@ -1,4 +1,4 @@
-"""PENSAI Browser 1.0 Beta 1 — isolated activity and session laboratory."""
+"""PENSAI Browser 1.0 Beta 2 — isolated activity and session laboratory."""
 import json,os,queue,stat,sys,tempfile,threading,subprocess,unicodedata,tkinter as tk
 from dataclasses import replace as dataclass_replace
 from tkinter import ttk,messagebox,simpledialog,filedialog
@@ -9,11 +9,11 @@ from render import open_page,home_page,results_page,with_external_styles,page_fr
 from resources import fetch
 from decoders import decode as decode_document,start_player
 from styles import form_url
-from domlab import collect as collect_dom,evaluate as evaluate_dom
+from domlab import collect as collect_dom,evaluate as evaluate_dom,hydrate as hydrate_dom
 from sessions import Session,scope,login_forms
 import streaming
 
-VERSION="1.0.0b1"
+VERSION="1.0.0b2"
 BG="#edf1f0";NAV="#183e43";ACCENT="#147b76";INK="#18313a";MUTED="#52686d";PAPER="#ffffff"
 MAX_TABS=8
 MAX_HISTORY=10
@@ -88,9 +88,14 @@ class Tab:
         self.text.tag_configure("find_current",background="#f7ad56",foreground=INK)
         self.rendered_page=None;self.rev=0;self.zoom=100;self.session=None;self.pending_auth_url=""
 
-def dom_page(page,click=""):
+def dom_page(page,click="",external=False):
     if page.session_mode or page.csp:raise NavError("JS_SESSIONE_O_CSP_BLOCCATA")
-    mat=collect_dom(page.raw_html);result=evaluate_dom(mat,click)
+    mat=collect_dom(page.raw_html,page.url,external=external)
+    hashes=[]
+    if click and page.js_scripts:
+        mat.scripts=page.js_scripts;mat.omitted=page.js_omitted;hashes=page.js_hashes
+    elif external:mat,hashes=hydrate_dom(mat,page.url)
+    result=evaluate_dom(mat,click)
     spans=[Span("Vista DOM isolata\n","h1",True),Span("ECMAScript Duktape · seccomp · script omessi: "+str(mat.omitted)+" · errori JS: "+str(result["failures"])+" · eventi: "+str(result["events"])+"\n\n","muted")]
     roles={}
     for item in result["rows"]:
@@ -105,13 +110,13 @@ def dom_page(page,click=""):
             text="".join(c if c in "\n\t" or not unicodedata.category(c).startswith("C") else " " for c in item["text"])
             spans.append(Span(text,role,role.startswith("h")))
     if result["click_ids"]:spans.append(Span("\n\nEventi disponibili: "+", ".join(result["click_ids"][:30]),"muted"))
-    return dataclass_replace(page,title="DOM · "+page.title.removeprefix("DOM · "),spans=spans,kind="dom",style_urls=[],forms=[],resource_hashes=[],js_ids=result["click_ids"],js_failures=result["failures"])
+    return dataclass_replace(page,title="DOM · "+page.title.removeprefix("DOM · "),spans=spans,kind="dom",style_urls=[],forms=[],resource_hashes=[],js_ids=result["click_ids"],js_failures=result["failures"],js_scripts=mat.scripts,js_hashes=hashes,js_omitted=mat.omitted)
 
 class Browser:
     def __init__(self,root,store=None):
-        self.root=root;self.store=store or BookmarkStore(Path.home()/".local/share/pensai-browser-1.0-beta1")
+        self.root=root;self.store=store or BookmarkStore(Path.home()/".local/share/pensai-browser-1.0-beta2")
         self.tabs={};self.jobs=queue.Queue();self.busy=False;self.searx="";self.players=set();self.stream_players=set();self.player_results=queue.Queue()
-        root.title("PENSAI Browser · 1.0 Beta 1");root.geometry("1280x820");root.minsize(870,580);root.configure(bg=BG)
+        root.title("PENSAI Browser · 1.0 Beta 2");root.geometry("1280x820");root.minsize(870,580);root.configure(bg=BG)
         self.bookmarks_ok=True
         try:self.bookmarks=self.store.load()
         except (OSError,ValueError,TypeError):
@@ -128,7 +133,7 @@ class Browser:
         header=tk.Frame(root,bg=NAV,padx=15,pady=8);header.pack(fill="x")
         tk.Label(header,text="PENSAI",font=("DejaVu Sans",14,"bold"),bg=NAV,fg="#ffffff").pack(side="left")
         tk.Label(header,text="  BROWSER",font=("DejaVu Sans",12),bg=NAV,fg="#b5e3dd").pack(side="left")
-        tk.Label(header,text="1.0 BETA 1   ·   motore autonomo",font=("DejaVu Sans",9),bg=NAV,fg="#d7e8e5").pack(side="right")
+        tk.Label(header,text="1.0 BETA 2   ·   motore autonomo",font=("DejaVu Sans",9),bg=NAV,fg="#d7e8e5").pack(side="right")
         tabbar=ttk.Frame(root,padding=(8,4));tabbar.pack(fill="x")
         ttk.Label(tabbar,text="Schede",foreground=MUTED).pack(side="left",padx=4)
         ttk.Button(tabbar,text="+ Nuova",command=self.new_tab).pack(side="left",padx=4)
@@ -159,7 +164,7 @@ class Browser:
         ttk.Button(toolbar,text="Trova",command=self.toggle_find).pack(side="left",padx=2)
         labbar=ttk.Frame(root,padding=(8,3));labbar.pack(fill="x")
         ttk.Label(labbar,text="Laboratorio",foreground=MUTED).pack(side="left",padx=(4,8))
-        for label,fn in [("Demo DOM",self.demo_dom),("JavaScript",self.run_js),("Evento DOM",self.run_event),("Sessione test",self.start_session),("Login POST test",self.session_login),("Chiudi sessione",self.end_session),("Streaming",self.start_stream),("Stop media",self.stop_media)]:
+        for label,fn in [("Demo DOM",self.demo_dom),("JavaScript",self.run_js),("JS + SRI",lambda:self.run_js(True)),("Evento DOM",self.run_event),("Sessione test",self.start_session),("Login POST test",self.session_login),("Chiudi sessione",self.end_session),("Streaming",self.start_stream),("Stop media",self.stop_media)]:
             ttk.Button(labbar,text=label,command=fn).pack(side="left",padx=2)
         self.findbar=ttk.Frame(root,padding=(12,3))
         self.find=tk.StringVar();self.find_count=tk.StringVar(value="")
@@ -308,7 +313,7 @@ class Browser:
         w.tag_raise("find");w.tag_raise("find_current");w.configure(state="disabled")
         self.notebook.tab(t.frame,text=clean(p.title,30) or "Pagina")
     def load_image(self,t,page,url,tag):
-        if self.busy or t.state.page is not page or len(t.images)>=8 or page.session_mode or page.kind=="dom":return
+        if self.busy or t.state.page is not page or len(t.images)>=8 or page.session_mode or page.kind=="dom" or (page.csp and page.kind=="web"):return
         number=1
         if page.kind=="pdf":
             number=simpledialog.askinteger("Pagina PDF","Numero della pagina (1–300):",minvalue=1,maxvalue=300,initialvalue=1,parent=self.root)
@@ -341,7 +346,7 @@ class Browser:
         if messagebox.askyesno("Stili CSS","Caricare "+str(len(p.style_urls))+" fogli CSS dello stesso dominio? Nessun @import o risorsa CSS viene eseguito.",parent=self.root):
             self.task(t,lambda:with_external_styles(p),lambda new:self.commit(t,new,True),False)
     def open_form(self,t,p,i):
-        if self.busy or t.state.page is not p or not 0<=i<len(p.forms):return
+        if self.busy or t.session or t.state.page is not p or p.csp or not 0<=i<len(p.forms):return
         form=p.forms[i]
         if not form.valid:return
         values={}
@@ -385,7 +390,7 @@ class Browser:
                     proc.communicate(r.body,timeout=120)
                     if proc.returncode:err="Riproduzione conclusa o formato non compatibile"
                 except subprocess.TimeoutExpired:
-                    proc.kill();proc.communicate();err="Riproduzione fermata al limite temporale"
+                    streaming.stop(proc);proc.communicate();err="Riproduzione fermata al limite temporale"
                 except OSError:err="Player non disponibile"
                 self.player_results.put((proc,err))
             threading.Thread(target=feed,daemon=True).start()
@@ -402,14 +407,15 @@ class Browser:
         raw="""<h1>Demo DOM PENSAI</h1><p id="msg">Stato iniziale</p><button id="azione">Evento di prova</button><script>document.getElementById("msg").textContent="JavaScript funzionante";document.getElementById("azione").addEventListener("click",function(){document.getElementById("msg").textContent="Evento clic eseguito";});</script>"""
         page=Page("Demo DOM locale",spans=[Span("Demo DOM sintetica senza rete\n","h1",True),Span("Premi JavaScript, poi Evento DOM (ID azione).")],raw_html=raw,kind="demo")
         self.commit(t,page)
-    def run_js(self):
+    def run_js(self,external=False):
         t=self.active()
         if not t or self.busy or t.session or not t.state.page.raw_html:return
         p=t.state.page
         if p.csp:
             self.status.set("CSP presente: esecuzione JavaScript rifiutata");return
-        if messagebox.askyesno("JavaScript isolato","Eseguire soltanto gli script inline compatibili in un nuovo processo con seccomp? Il risultato sarà una vista DOM sperimentale, senza rete, file, cookie o login.",parent=self.root):
-            self.task(t,lambda:dom_page(p),lambda q:self.commit(t,q),False)
+        prompt="Scaricare ed eseguire script classici same-host con hash SRI verificato, oltre agli inline? Nessun accesso di JS a rete, file o cookie." if external else "Eseguire soltanto gli script inline compatibili in un nuovo processo con seccomp? Il risultato sarà una vista DOM sperimentale, senza rete, file, cookie o login."
+        if messagebox.askyesno("JavaScript isolato",prompt,parent=self.root):
+            self.task(t,lambda:dom_page(p,external=external),lambda q:self.commit(t,q),False)
     def run_event(self):
         t=self.active()
         if not t or self.busy or t.state.page.kind!="dom" or not t.state.page.js_ids:return
@@ -440,6 +446,7 @@ class Browser:
         self.task(t,lambda:page_from_resource(session.authenticate(u,user,pwd),True),lambda p:self.commit(t,p),False)
     def session_login(self):
         t=self.active()
+        if t and t.state.page.csp:self.status.set("Policy del documento: form disabilitati");return
         if not t or self.busy or not t.session or not t.state.page.session_mode:return
         p=t.state.page;forms=login_forms(p.raw_html,p.url)
         if not forms:self.status.set("Nessun modulo POST password same-host supportato");return
@@ -472,7 +479,7 @@ class Browser:
         if not t or t.session or self.busy or self.players:return
         try:u=address(self.url.get() or t.state.page.url)
         except NavError as e:self.status.set(str(e));return
-        if not messagebox.askyesno("Streaming progressivo","Aprire un media HTTPS diretto, limite 128 MiB / 120 s? HLS .m3u8 VOD MPEG-TS in chiaro; niente live, DASH o DRM. Nessun URL sarà passato al player.",parent=self.root):return
+        if not messagebox.askyesno("Streaming progressivo","Aprire un media HTTPS diretto, limite 128 MiB / 120 s? HLS VOD MPEG-TS e DASH statico SegmentList/fMP4 in chiaro; niente live, adattivo o DRM. Nessun URL sarà passato al player.",parent=self.root):return
         try:p=streaming.start(u)
         except NavError as e:self.status.set(str(e));return
         self.players.add(p);self.stream_players.add(p);self.status.set("Richiesta streaming in corso · flusso non attestato")
@@ -490,7 +497,7 @@ class Browser:
         for proc in list(self.players):
             try:
                 if proc in self.stream_players:streaming.stop(proc)
-                else:proc.terminate()
+                else:streaming.stop(proc)
             except OSError:pass
     def shutdown(self):
         for t in self.tabs.values():
@@ -507,7 +514,8 @@ class Browser:
         if t:self.commit(t,home_page())
     def toggle_bookmark(self):
         t=self.active()
-        if not t or not t.state.page.url or t.state.page.session_mode or t.state.page.kind=="dom":return
+        if not t or t.session or not t.state.page.url or t.state.page.session_mode or t.state.page.kind=="dom":return
+        if urlsplit(t.state.page.url).query:self.status.set("Preferiti: URL con query non memorizzato");return
         if not self.bookmarks_ok:self.status.set("Archivio preferiti non valido; nessuna sovrascrittura");return
         p=t.state.page;new=dict(self.bookmarks)
         if p.url in new:del new[p.url]
