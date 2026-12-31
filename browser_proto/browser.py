@@ -77,7 +77,7 @@ class Tab:
 
 class Browser:
     def __init__(self,root,store=None):
-        self.root=root;self.store=store or BookmarkStore(Path.home()/".local/share/pensai-browser")
+        self.root=root;self.store=store or BookmarkStore(Path.home()/".local/share/pensai-browser-prototype")
         self.tabs={};self.jobs=queue.Queue();self.busy=False;self.searx=""
         root.title("PENSAI Browser · Prototipo "+VERSION);root.geometry("1280x820");root.minsize(870,580);root.configure(bg=BG)
         self.bookmarks_ok=True
@@ -208,6 +208,7 @@ class Browser:
                         if messagebox.askyesno("Cambio dominio","Aprire esplicitamente questo indirizzo?\n\n"+error.detail,parent=self.root):self.navigate(t,error.detail)
                     else:messagebox.showwarning("PENSAI Browser",str(error),parent=self.root)
                 else:done(result)
+            else:self.sync();self.status.set("Richiesta terminata · pagina non più attiva")
             if not self.busy:
                 self.go_btn.configure(state="normal")
                 active=self.active()
