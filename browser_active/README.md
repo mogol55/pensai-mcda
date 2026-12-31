@@ -3,8 +3,10 @@
 Ramo separato, non versione definitiva per siti sensibili. RC4 e il trasporto HTTPS autonomo restano byte-identici. Il browser è documentale, non Chromium, Gecko o WebKit; Duktape è principalmente ES5.1. JavaScript inline su consenso in worker seccomp senza file/rete, DOM limitato e non persistente, CSS parziale, Basic e POST/cookie esclusivamente su servizi dimostrativi autorizzati. Niente OAuth/MFA/SSO, JS moderno completo, script esterni, HTML/CSS standard completo o pieno isolamento del browser.
 
 ## Beta 1
+- Credenziali Basic legate all’URL esatto della challenge, non reinviate ad altri URL o POST; cookie di sessione separati.
 - Landlock ABI >= 3, no_new_privs e seccomp per i processi nativi PDF, immagini e player. Accesso in lettura al runtime di sistema, scrittura solo nell'area temporanea privata del decoder; niente home, rete IP o accesso generico ai file personali. Il player mantiene accesso intenzionale a credenziali Xauthority e IPC Unix per audio/display: X11 e servizi desktop restano una superficie di fiducia; non equivale a una sandbox completa del browser. Il worker fallisce se l'isolamento non si attiva. Le credenziali non vengono passate ai decoder.
 - HLS VOD in chiaro, playlist media .m3u8 finita, segmenti MPEG-TS stesso host via HTTPS con DNS pinning e TLS verificato; max 60 segmenti, 128 MiB / 120 s, max 8 MiB per segmento. Niente playlist master, live, DRM, chiavi, range, redirect, DASH o streaming adattivo. Il player riceve byte su pipe e mai un URL.
+- CSS: priorità !important, colori esadecimali brevi e selettori attributo con valori semplici tra virgolette; resta un sottoinsieme del layout CSS.
 - DOM: classList, selettori composti, firstChild/lastChild, remove, contains, hasAttribute. Nessuna API di rete o storage JS.
 - Installazione privata separata, no sudo, preflight JavaScript e probe Landlock/seccomp; mai sostituire versioni precedenti.
 
