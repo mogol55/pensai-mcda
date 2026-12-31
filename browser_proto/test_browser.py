@@ -16,6 +16,9 @@ class Render(unittest.TestCase):
         self.assertEqual(title,"Site");self.assertTrue(any(x.role=="h1" and x.text=="Title" for x in spans))
         self.assertTrue(any(x.bold and "world" in x.text for x in spans));self.assertTrue(any(x.italic for x in spans))
         self.assertIn("Hello world italics","".join(x.text for x in spans))
+    def test_implicit_head_closure(self):
+        title,spans,_=parse_html("<html><head><title>Implicit</title><body><h1>Visible</h1></body>","https://example.org/")
+        self.assertEqual(title,"Implicit");self.assertTrue(any(x.role=="h1" and "Visible" in x.text for x in spans))
     def test_no_active_content(self):
         _,s,_=parse_html("<script>bad</script><iframe>bad2</iframe><form>bad3</form><div style='display:none'>bad4</div><p>visible</p>","https://example.org/")
         self.assertEqual("".join(x.text for x in s).strip(),"visible")
