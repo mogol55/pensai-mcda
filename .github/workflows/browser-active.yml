@@ -1,0 +1,38 @@
+name: PENSAI Browser 1.0 Alpha 2
+on:
+  push:
+    branches: ['browser-active/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Frozen RC4 and browser baseline
+        run: |
+          git diff --exit-code 999117fb498d374eaecf50ba67e90b1c031d1311 HEAD -- . ':!browser_active' ':!.github/workflows/browser-active.yml'
+          git diff --exit-code b0a36cf064c6aa9053db14c8f15e8e5838156aaa HEAD -- operational
+          cmp navigator_daily/engine.py browser_active/engine.py
+          cmp browser_next/engine.py browser_active/engine.py
+      - name: Native codecs, interpreter and desktop dependencies
+        run: sudo apt-get update -q && sudo apt-get install -y python3-tk python3-pil poppler-utils ffmpeg xvfb xauth libduktape207 libseccomp2 openssl
+      - name: Unit tests and actual desktop integration
+        run: |
+          /usr/bin/python3 -m unittest discover -s browser_active -p 'test_*.py' -v
+          xvfb-run -a /usr/bin/python3 browser_active/browser.py --ui-smoke
+      - name: Actual synthetic audio, video, TLS session and progressive streaming
+        run: |
+          xvfb-run -a /usr/bin/python3 browser_active/media_smoke.py
+          xvfb-run -a /usr/bin/python3 browser_active/transport_smoke.py
+  public-https:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live HTTPS rendering and real research
+        run: python3 browser_active/smoke.py
