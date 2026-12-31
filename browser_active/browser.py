@@ -429,7 +429,7 @@ class Browser:
         t.session=Session(u);t.state=TabState();self.render(t);self.navigate(t,u)
     def basic_dialog(self,t):
         if not t.session:return
-        u=t.pending_auth_url
+        u=t.session.challenge_url if t.session else t.pending_auth_url
         if not messagebox.askyesno("HTTP Basic di test","Il server ha risposto con una richiesta HTTP Basic. Inserire esclusivamente credenziali di prova?",parent=self.root):
             self.end_session(t);return
         user=simpledialog.askstring("HTTP Basic test","Utente di prova:",parent=self.root)
