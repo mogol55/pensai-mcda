@@ -6,7 +6,7 @@ from engine import address,PinnedHTTPS,resolve,AGENT,NavError
 from resources import MEDIA
 from decoders import media_format,player_args
 from confinement import clean_env
-import hls
+import hls,dash
 
 CAP=128*1024*1024
 DURATION=120
@@ -57,19 +57,23 @@ def stream(url):
         conn.close()
         if player and player.poll() is None:player.kill();player.wait()
 
-def stream_hls(url):
+def stream_segments(url,format="hls"):
     url=address(url)
+    module,media,demux=(hls,"video/mp2t","mpegts") if format=="hls" else (dash,"video/mp4","mov")
     codec=Path(__file__).with_name("decoders.py").resolve()
-    player=subprocess.Popen([sys.executable,str(codec),"--play","video/mp2t","mpegts"],stdin=subprocess.PIPE,
+    player=subprocess.Popen([sys.executable,str(codec),"--play",media,demux],stdin=subprocess.PIPE,
         stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,env=clean_env(True))
     try:
-        count=hls.pump(url,player.stdin)
+        count=module.pump(url,player.stdin)
         player.stdin.close();player.stdin=None
         if player.wait(timeout=15)!=0:raise NavError("HLS_PLAYER_FALLITO")
-        return {"bytes":count,"media":"video/mp2t"}
+        return {"bytes":count,"media":media}
     except (OSError,subprocess.TimeoutExpired) as e:raise NavError("HLS_INTERROTTO") from e
     finally:
         if player.poll() is None:player.kill();player.wait()
+
+def stream_hls(url):return stream_segments(url,"hls")
+def stream_dash(url):return stream_segments(url,"dash")
 
 def start(url):
     url=address(url)
@@ -85,7 +89,8 @@ if __name__=="__main__":
     try:
         if sys.argv[1:]!=["--worker"]:raise NavError("WORKER_NON_VALIDO")
         url=json.loads(sys.stdin.buffer.read(20000))
-        result=stream_hls(url) if urlsplit(url).path.lower().endswith(".m3u8") else stream(url)
+        path=urlsplit(url).path.lower()
+        result=stream_hls(url) if path.endswith(".m3u8") else stream_dash(url) if path.endswith(".mpd") else stream(url)
         print(json.dumps(result))
     except NavError as e:
         print(json.dumps({"error":e.code}));sys.exit(2)
