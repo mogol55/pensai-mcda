@@ -1,0 +1,319 @@
+{
+  "format": "PENSAI_LOGOS_STS_MANIFEST_1.1",
+  "status": "STRUCTURAL_CHECK_ONLY",
+  "lexicon": {
+    "records": 935807,
+    "invalid": 0,
+    "normalized_unique": 935807,
+    "duplicate_forms": 0,
+    "filtered": 508,
+    "candidate_lemma_rows": 16028,
+    "key_counts": {
+      "f": 935807,
+      "c": 1160,
+      "k": 935807,
+      "l": 16028
+    },
+    "max_form_length": 45,
+    "file": "122_pensai-lessico-prototipo.zip",
+    "sha256": "3a4f9ba78689d25e5a115ef040a287c5836abd711152009867a7c9ee7cd03d6f",
+    "bytes": 4967231
+  },
+  "semantic": [
+    {
+      "language": "ar",
+      "file": "ar_omw20_senses_v0.1.jsonl",
+      "sha256": "ba306812ce4cbb1944a497c79542b99b0054ade7c42f8f43a918d88bee398d8e",
+      "bytes": 12897455,
+      "records": 37335,
+      "invalid": 0,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 17785,
+      "missing_anchor": 0,
+      "non_ili_anchor": 0,
+      "distinct_ili": 9916,
+      "missing_definition": 37335,
+      "relations": 0,
+      "relation_shapes": {},
+      "sources": {
+        "omw-arb-2.0": 37335
+      },
+      "index_filtered": 0,
+      "quarantine": [],
+      "source_id": "omw-arb-2.0"
+    },
+    {
+      "language": "de",
+      "file": "de_odenet_senses_v0.1.jsonl",
+      "sha256": "cd7deb391a49628ed338fb73c053062427c2371dda0007483153bad6c2442f0c",
+      "bytes": 57065971,
+      "records": 143980,
+      "invalid": 1,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 117928,
+      "missing_anchor": 52903,
+      "non_ili_anchor": 0,
+      "distinct_ili": 19446,
+      "missing_definition": 52228,
+      "relations": 121293,
+      "relation_shapes": {
+        "dict": 121293
+      },
+      "sources": {
+        "odenet-2024": 143979
+      },
+      "index_filtered": 1,
+      "quarantine": [
+        {
+          "line": 1768,
+          "sha256": "28fd0bcb681724118ae6afbef2d0b24ab68845353a2a13329c115efc501d8ddd",
+          "missing_or_empty": [
+            "lemma"
+          ]
+        }
+      ],
+      "source_id": "odenet-2024"
+    },
+    {
+      "language": "en",
+      "file": "en_wordnet30_senses_v0.1.jsonl",
+      "sha256": "68c4a076255b8363c3708e99d3dcddf3ea13fb21d32832899f8981968479c0a6",
+      "bytes": 95957511,
+      "records": 206941,
+      "invalid": 0,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 147306,
+      "missing_anchor": 206938,
+      "non_ili_anchor": 0,
+      "distinct_ili": 2,
+      "missing_definition": 0,
+      "relations": 0,
+      "relation_shapes": {},
+      "sources": {
+        "princeton-wordnet-3.0": 206941
+      },
+      "index_filtered": 0,
+      "quarantine": [],
+      "source_id": "princeton-wordnet-3.0"
+    },
+    {
+      "language": "es",
+      "file": "es_omw20_senses_v0.1.jsonl",
+      "sha256": "03d1306395cf6e82c9e7c78dbfd070f4ac8719ef581ce092b4b9589b46c42e18",
+      "bytes": 50041296,
+      "records": 145641,
+      "invalid": 0,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 90899,
+      "missing_anchor": 0,
+      "non_ili_anchor": 0,
+      "distinct_ili": 78417,
+      "missing_definition": 103364,
+      "relations": 0,
+      "relation_shapes": {},
+      "sources": {
+        "omw-es-2.0": 145641
+      },
+      "index_filtered": 0,
+      "quarantine": [],
+      "source_id": "omw-es-2.0"
+    },
+    {
+      "language": "fr",
+      "file": "fr_omw20_senses_v0.1.jsonl",
+      "sha256": "bb38070dc1aa6df99748d922fc64d4558cb7a4afe78c9711ca8280e545589eb3",
+      "bytes": 34058767,
+      "records": 102647,
+      "invalid": 0,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 55347,
+      "missing_anchor": 0,
+      "non_ili_anchor": 0,
+      "distinct_ili": 59091,
+      "missing_definition": 102647,
+      "relations": 0,
+      "relation_shapes": {},
+      "sources": {
+        "omw-fr-2.0": 102647
+      },
+      "index_filtered": 16,
+      "quarantine": [],
+      "source_id": "omw-fr-2.0"
+    },
+    {
+      "language": "id",
+      "file": "id_omw20_senses_v0.1.jsonl",
+      "sha256": "c14353341f9286c80bf3c1e4e81d4cd2a57c852146dac98d7b140b35ae3c477f",
+      "bytes": 35433390,
+      "records": 106688,
+      "invalid": 0,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 36954,
+      "missing_anchor": 0,
+      "non_ili_anchor": 0,
+      "distinct_ili": 38085,
+      "missing_definition": 97490,
+      "relations": 0,
+      "relation_shapes": {},
+      "sources": {
+        "omw-id-2.0": 106688
+      },
+      "index_filtered": 0,
+      "quarantine": [],
+      "source_id": "omw-id-2.0"
+    },
+    {
+      "language": "it",
+      "file": "it_iwn_omw_senses_v0.1.jsonl",
+      "sha256": "61b2d5b007ddf54f64b2f28017628b52cd2ff42291e2b2a80ab6c691f3502f88",
+      "bytes": 37969208,
+      "records": 68558,
+      "invalid": 0,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 47105,
+      "missing_anchor": 44020,
+      "non_ili_anchor": 0,
+      "distinct_ili": 14468,
+      "missing_definition": 14914,
+      "relations": 257914,
+      "relation_shapes": {
+        "dict": 257914
+      },
+      "sources": {
+        "iwn-omw-v1.0": 68558
+      },
+      "index_filtered": 0,
+      "quarantine": [],
+      "source_id": "iwn-omw-v1.0"
+    },
+    {
+      "language": "ja",
+      "file": "ja_omw20_senses_v0.1.jsonl",
+      "sha256": "592793deb8099fccb68909a341065d30889436a7ec009ed374cbf7cd80e52ce5",
+      "bytes": 62000285,
+      "records": 158069,
+      "invalid": 0,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 91964,
+      "missing_anchor": 0,
+      "non_ili_anchor": 0,
+      "distinct_ili": 57184,
+      "missing_definition": 0,
+      "relations": 0,
+      "relation_shapes": {},
+      "sources": {
+        "omw-ja-2.0": 158069
+      },
+      "index_filtered": 0,
+      "quarantine": [],
+      "source_id": "omw-ja-2.0"
+    },
+    {
+      "language": "pt",
+      "file": "pt_omw20_senses_v0.1.jsonl",
+      "sha256": "d4b56645803d552652854ed11d906266837ccf36f9039950ba646e47b5d0b7c3",
+      "bytes": 24683936,
+      "records": 74012,
+      "invalid": 0,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 54071,
+      "missing_anchor": 0,
+      "non_ili_anchor": 0,
+      "distinct_ili": 43895,
+      "missing_definition": 74012,
+      "relations": 0,
+      "relation_shapes": {},
+      "sources": {
+        "omw-pt-2.0": 74012
+      },
+      "index_filtered": 2,
+      "quarantine": [],
+      "source_id": "omw-pt-2.0"
+    },
+    {
+      "language": "zh",
+      "file": "zh_omw20_senses_v0.1.jsonl",
+      "sha256": "2ec96a6e28db0be6f977d861718548828c9b1dcbbc68ef8a72445ad6942620e0",
+      "bytes": 26989908,
+      "records": 79797,
+      "invalid": 0,
+      "duplicate_ids": 0,
+      "cross_language_id_collisions": 0,
+      "distinct_lemmas": 61525,
+      "missing_anchor": 0,
+      "non_ili_anchor": 0,
+      "distinct_ili": 42300,
+      "missing_definition": 79797,
+      "relations": 0,
+      "relation_shapes": {},
+      "sources": {
+        "omw-cmn-2.0": 79797
+      },
+      "index_filtered": 5,
+      "quarantine": [],
+      "source_id": "omw-cmn-2.0"
+    }
+  ],
+  "baselines": [
+    {
+      "file": "baseline/wordnet-3.0/WNdb-3.0.tar.gz",
+      "sha256": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8"
+    },
+    {
+      "file": "baseline/italiano-iwn-omw/IWN-OMW-main.zip",
+      "sha256": "9c91f4ccc7e6e66eb6d5614892a0626adaee22bb9148c100e7587d93ef3291eb"
+    },
+    {
+      "file": "baseline/arabo-ar/omw-arb-2.0.tar.xz",
+      "sha256": "42003c0ce139219bfd0fff49bbad5a65fed74aeae01f67006c35cddecac791b0"
+    },
+    {
+      "file": "baseline/mandarino-zh/omw-cmn-2.0.tar.xz",
+      "sha256": "7d07af60a6ced0cedc4ca114d0b60a796d3f138df0f3be21f6322e53d004e91c"
+    },
+    {
+      "file": "baseline/spagnolo-es/omw-es-2.0.tar.xz",
+      "sha256": "d8450d42885cd51f3db39fe64219a7a003eeb432b4caa00428285fe6ab224303"
+    },
+    {
+      "file": "baseline/francese-fr/omw-fr-2.0.tar.xz",
+      "sha256": "a96a1fd046676313a919156502a2b8e6504b8387ea24a58320534d2c9a7da70a"
+    },
+    {
+      "file": "baseline/portoghese-pt/omw-pt-2.0.tar.xz",
+      "sha256": "ee1d2b1686299cbed057aba34468576aaa977270902a836c24a01c1f64772c5d"
+    },
+    {
+      "file": "baseline/giapponese-ja/omw-ja-2.0.tar.xz",
+      "sha256": "dd9d1ee444d5877298083706f011fde4159f3e10cfe48b95f1c334a2a385af44"
+    },
+    {
+      "file": "baseline/indonesiano-id/omw-id-2.0.tar.xz",
+      "sha256": "54a01d197fcf29e3127bc60ea0d5067b3386439d6e1099a3530fcbae0d8154fc"
+    },
+    {
+      "file": "baseline/tedesco-de/odenet-deWordNet.xml",
+      "sha256": "9305fb147b61d78c4915f30155a6c309f76d3a45a5fd9ff2a19c30e461a4e094"
+    }
+  ],
+  "aggregate": {
+    "all_unique_ids": 1123667,
+    "distinct_ili_total": 105610,
+    "ili_shared_at_least_two_languages": 84725,
+    "ili_9_languages": 762,
+    "source_records": 1123668,
+    "coordinates_assigned": 0,
+    "indexed_senses": 1123643,
+    "indexed_forms": 935299,
+    "indexed_ili": 105609
+  }
+}
