@@ -1,7 +1,7 @@
 """Constrained CSS cascade and document discovery. No URL execution or imports."""
 import re
 from functools import lru_cache
-from dataclasses import dataclass
+from dataclasses import dataclass,field
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit,urlunsplit,urlencode
 from engine import address,NavError,clean
@@ -12,13 +12,20 @@ SIMPLE=re.compile(r"^(?:(?:[A-Za-z][A-Za-z0-9-]*|\*)?)(?:(?:[.#]"+IDENT+r")|(?:\
 MAX_RULES=256
 MAX_CSS=256000
 
-def declarations(raw):
-    out={}
+def declarations(raw,only_important=None):
+    out={};priority={}
     if not isinstance(raw,str):return out
     for part in raw[:4096].split(";"):
         key,sep,val=part.partition(":")
         if not sep:continue
         key=key.strip().lower();val=val.strip().lower()
+        match=re.search(r"\s*!\s*important\s*$",val)
+        imp=bool(match)
+        if match:val=val[:match.start()].strip()
+        if only_important is not None and imp!=only_important:continue
+        if key in priority and priority[key] and not imp:continue
+        priority[key]=imp
+        if re.fullmatch(r"#[0-9a-f]{3}",val):val="#"+ "".join(c*2 for c in val[1:])
         if "url(" in val or "expression(" in val or "!" in val or "\\" in val:continue
         if key=="display" and val=="none" or key=="visibility" and val=="hidden":out["hidden"]=True
         if key=="font-weight":
@@ -54,6 +61,7 @@ def declarations(raw):
 
 def selector(raw):
     raw=raw.strip()
+    raw=re.sub(r"""\[([A-Za-z][A-Za-z0-9_-]*)=(["'])([A-Za-z0-9_-]+)\2\]""",r"[\1=\3]",raw)
     if not raw or len(raw)>250 or any(x in raw for x in (":","+","~","\\","@")):return None
     parts=re.split(r"\s*(>)\s*|\s+",raw);parts=[p for p in parts if p]
     tokens=[];rels=[];next_rel=" "
@@ -99,6 +107,7 @@ class Rule:
     sel:tuple
     values:dict
     order:int
+    important:dict=field(default_factory=dict)
 
 def parse_css(css):
     if not isinstance(css,str):return []
@@ -117,19 +126,21 @@ def parse_css(css):
         if depth:break
         block=raw[left+1:right-1];pos=right
         if prefix.startswith("@") or "{" in block or "}" in block:continue
-        values=declarations(block)
-        if not values:continue
+        values=declarations(block,False);important=declarations(block,True)
+        if not values and not important:continue
         for item in prefix.split(",")[:16]:
             sel=selector(item)
-            if sel and len(out)<MAX_RULES:out.append(Rule(sel,values,len(out)))
+            if sel and len(out)<MAX_RULES:out.append(Rule(sel,values,len(out),important))
     return out
 
 def cascade(rules,frames,inline):
     out={}
     # Match only simple/short selectors against a bounded ancestry.
-    for rule in sorted((r for r in rules if matches(r.sel,frames[-32:])),key=lambda r:(r.sel[2],r.order)):
-        out.update(rule.values)
-    out.update(declarations(inline))
+    matched=sorted((r for r in rules if matches(r.sel,frames[-32:])),key=lambda r:(r.sel[2],r.order))
+    for rule in matched:out.update(rule.values)
+    out.update(declarations(inline,False))
+    for rule in matched:out.update(rule.important)
+    out.update(declarations(inline,True))
     return out
 
 def same_url(base,href):
