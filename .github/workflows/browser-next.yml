@@ -1,0 +1,36 @@
+name: PENSAI Browser 1.0 Alpha 1
+on:
+  push:
+    branches: ['browser-next/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Frozen RC4 and browser prototype
+        run: |
+          git diff --exit-code d176fffc83e60c0d0f6c8f6082543187989a3b0a HEAD -- . ':!browser_next' ':!.github/workflows/browser-next.yml'
+          git diff --exit-code b0a36cf064c6aa9053db14c8f15e8e5838156aaa HEAD -- operational
+          cmp navigator_daily/engine.py browser_next/engine.py
+          cmp browser_proto/engine.py browser_next/engine.py
+      - name: Native codecs and Tk desktop dependencies
+        run: sudo apt-get update -q && sudo apt-get install -y python3-tk python3-pil poppler-utils ffmpeg xvfb xauth
+      - name: Unit tests and actual desktop integration
+        run: |
+          /usr/bin/python3 -m unittest discover -s browser_next -p 'test_*.py' -v
+          xvfb-run -a /usr/bin/python3 browser_next/browser.py --ui-smoke
+      - name: Actual local audio and video playback (synthetic fixtures)
+        run: xvfb-run -a /usr/bin/python3 browser_next/media_smoke.py
+  public-https:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live HTTPS rendering and live research
+        run: python3 browser_next/smoke.py
