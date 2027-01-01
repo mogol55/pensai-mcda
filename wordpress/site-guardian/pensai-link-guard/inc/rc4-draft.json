@@ -1,0 +1,211 @@
+{
+  "version": "pensai-mcda-0.2",
+  "policy": {
+    "version": "1.0",
+    "minimum_score": 0.65,
+    "criteria": [
+      {
+        "key": "impact",
+        "label": "Impatto sul portale",
+        "weight": 0.3,
+        "direction": "benefit",
+        "scale": {
+          "type": "unit",
+          "meaning_min": "Beneficio minimo",
+          "meaning_max": "Massimo beneficio"
+        }
+      },
+      {
+        "key": "cost",
+        "label": "Convenienza delle risorse",
+        "weight": 0.15,
+        "direction": "benefit",
+        "scale": {
+          "type": "unit",
+          "meaning_min": "Impegno e costo elevati",
+          "meaning_max": "Impegno e costo contenuti"
+        }
+      },
+      {
+        "key": "time",
+        "label": "Rapidità di verifica e intervento",
+        "weight": 0.15,
+        "direction": "benefit",
+        "scale": {
+          "type": "unit",
+          "meaning_min": "Tempi lunghi",
+          "meaning_max": "Tempi brevi"
+        }
+      },
+      {
+        "key": "safety",
+        "label": "Sicurezza operativa e reversibilità",
+        "weight": 0.2,
+        "direction": "benefit",
+        "scale": {
+          "type": "unit",
+          "meaning_min": "Rischi elevati o difficile rollback",
+          "meaning_max": "Rischi contenuti e rollback facile"
+        }
+      },
+      {
+        "key": "ethics",
+        "label": "Coerenza etica e trasparenza",
+        "weight": 0.2,
+        "direction": "benefit",
+        "scale": {
+          "type": "unit",
+          "meaning_min": "Contributo scarso",
+          "meaning_max": "Contributo elevato"
+        }
+      }
+    ]
+  },
+  "case": {
+    "title": "PENSAI.EU - Site Guardian SG-EXAMPLE",
+    "objective": "Valutare gli interventi di manutenzione e trasparenza di PENSAI.EU, preservando contenuti, reversibilità e unico motore RC4. Nessuna autorizzazione automatica.",
+    "deadline": "2027-01-08",
+    "priority": "MEDIUM",
+    "proposer_id": "SITE_GUARDIAN"
+  },
+  "alternatives": [
+    {
+      "id": "A_MENU",
+      "name": "Riparare e verificare la navigazione",
+      "values": {
+        "impact": null,
+        "cost": null,
+        "time": null,
+        "safety": null,
+        "ethics": null
+      },
+      "source": "Bozza tecnica: valutazioni e attestazioni ancora da verificare.",
+      "gates": {
+        "logic": "UNKNOWN",
+        "ethics": "UNKNOWN",
+        "safety": "UNKNOWN",
+        "feasibility": "UNKNOWN",
+        "uncertainty": "UNKNOWN",
+        "revisability": "UNKNOWN"
+      },
+      "risk_level": null,
+      "confidence": null,
+      "evidence": []
+    },
+    {
+      "id": "B_CPU",
+      "name": "Completare i collegamenti alla documentazione CPU",
+      "values": {
+        "impact": null,
+        "cost": null,
+        "time": null,
+        "safety": null,
+        "ethics": null
+      },
+      "source": "Bozza tecnica: valutazioni e attestazioni ancora da verificare.",
+      "gates": {
+        "logic": "UNKNOWN",
+        "ethics": "UNKNOWN",
+        "safety": "UNKNOWN",
+        "feasibility": "UNKNOWN",
+        "uncertainty": "UNKNOWN",
+        "revisability": "UNKNOWN"
+      },
+      "risk_level": null,
+      "confidence": null,
+      "evidence": []
+    },
+    {
+      "id": "C_VERIFY",
+      "name": "Verificare collegamenti non risolti e possibili duplicazioni",
+      "values": {
+        "impact": null,
+        "cost": null,
+        "time": null,
+        "safety": null,
+        "ethics": null
+      },
+      "source": "Bozza tecnica: valutazioni e attestazioni ancora da verificare.",
+      "gates": {
+        "logic": "UNKNOWN",
+        "ethics": "UNKNOWN",
+        "safety": "UNKNOWN",
+        "feasibility": "UNKNOWN",
+        "uncertainty": "UNKNOWN",
+        "revisability": "UNKNOWN"
+      },
+      "risk_level": null,
+      "confidence": null,
+      "evidence": []
+    },
+    {
+      "id": "D_POSTCHECK",
+      "name": "Eseguire un collaudo pubblico mirato",
+      "values": {
+        "impact": null,
+        "cost": null,
+        "time": null,
+        "safety": null,
+        "ethics": null
+      },
+      "source": "Bozza tecnica: valutazioni e attestazioni ancora da verificare.",
+      "gates": {
+        "logic": "UNKNOWN",
+        "ethics": "UNKNOWN",
+        "safety": "UNKNOWN",
+        "feasibility": "UNKNOWN",
+        "uncertainty": "UNKNOWN",
+        "revisability": "UNKNOWN"
+      },
+      "risk_level": null,
+      "confidence": null,
+      "evidence": []
+    },
+    {
+      "id": "E_NONE",
+      "name": "Non intervenire e monitorare",
+      "values": {
+        "impact": null,
+        "cost": null,
+        "time": null,
+        "safety": null,
+        "ethics": null
+      },
+      "source": "Bozza tecnica: valutazioni e attestazioni ancora da verificare.",
+      "gates": {
+        "logic": "UNKNOWN",
+        "ethics": "UNKNOWN",
+        "safety": "UNKNOWN",
+        "feasibility": "UNKNOWN",
+        "uncertainty": "UNKNOWN",
+        "revisability": "UNKNOWN"
+      },
+      "risk_level": null,
+      "confidence": null,
+      "evidence": []
+    },
+    {
+      "id": "F_CUSTOM",
+      "name": "Intervento aggiuntivo proposto dall’amministratore",
+      "values": {
+        "impact": null,
+        "cost": null,
+        "time": null,
+        "safety": null,
+        "ethics": null
+      },
+      "source": "Bozza tecnica: valutazioni e attestazioni ancora da verificare.",
+      "gates": {
+        "logic": "UNKNOWN",
+        "ethics": "UNKNOWN",
+        "safety": "UNKNOWN",
+        "feasibility": "UNKNOWN",
+        "uncertainty": "UNKNOWN",
+        "revisability": "UNKNOWN"
+      },
+      "risk_level": null,
+      "confidence": null,
+      "evidence": []
+    }
+  ]
+}
