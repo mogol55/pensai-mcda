@@ -8,7 +8,7 @@ def main():
     parser.add_argument("request", nargs="?")
     parser.add_argument("--serve", action="store_true")
     parser.add_argument("--port", type=int, default=8766)
-    parser.add_argument("--audit", default="pensai_mcda_02_audit.sqlite3")
+    parser.add_argument("--audit", default="pensai_mcda_rc5_audit.sqlite3")
     args = parser.parse_args()
     if args.serve and args.request is None:
         sys.argv = ["pensai","--audit",args.audit,"serve","--port",str(args.port)]

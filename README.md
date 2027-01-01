@@ -1,3 +1,11 @@
+# PENSAI MCDA — candidato RC5 (non distribuire)
+
+**Branch di sviluppo isolato.** Regola fondativa proposta: [rischio residuo](governance/RISK-RESIDUAL.md). [Specifiche e limiti del candidato](operational/RISK_RESIDUAL_RC5.md).
+
+RC4 congelato e consolidamento 0.2.2 restano sul ramo main. Studio, Connect, Hub, Hardening e Site Guardian NON sono migrati a RC5 e non devono essere eseguiti come insieme con questo candidato. Le sezioni seguenti documentano la baseline di partenza.
+
+---
+
 # PENSAI MCDA
 
 ## PENSAI 0.2.2 — ecosistema consolidato su RC4

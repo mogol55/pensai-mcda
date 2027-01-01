@@ -43,7 +43,8 @@
         "feasibility": "PASS",
         "uncertainty": "PASS",
         "revisability": "PASS",
-        "safety": "PASS"
+        "safety": "PASS",
+        "risk_minimization": "PASS"
       },
       "risk_level": 0.2,
       "confidence": 0.8,
@@ -69,7 +70,8 @@
         "feasibility": "PASS",
         "uncertainty": "PASS",
         "revisability": "PASS",
-        "safety": "PASS"
+        "safety": "PASS",
+        "risk_minimization": "PASS"
       },
       "risk_level": 0.2,
       "confidence": 0.8,

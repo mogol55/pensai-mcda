@@ -99,7 +99,7 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(candidate(r)["review_triggers"],["BELOW_MINIMUM_SCORE"])
     def test_tie_no_risk_or_id_fallback(self):
         r=fixture();r["alternatives"][1]["values"]=r["alternatives"][0]["values"].copy()
-        r["alternatives"][1]["risk_level"]=0
+        r["alternatives"][1]["risk_level"]=0.01
         out=decide(r);self.assertEqual(out["via_unica"]["status"],"ASTENSIONE")
         self.assertIsNone(out["via_unica"]["option_id"]);self.assertEqual(out["diagnostic"]["tied_ids"],["A","B"])
     def test_determinism_excluding_event_metadata(self):

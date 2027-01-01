@@ -13,11 +13,14 @@ from pensai_app.scoring import (
     _number, _weights,
 )
 
-GATES = ("logic", "ethics", "safety", "feasibility", "uncertainty", "revisability")
+GATES = ("logic", "ethics", "safety", "feasibility", "uncertainty", "revisability", "risk_minimization")
 STATES = ("PASS", "FAIL", "UNKNOWN")
 PRIORITIES = ("LOW", "MEDIUM", "HIGH", "CRITICAL")
 POLICY = {
     "risk_threshold": 0.7,
+    # Regola fondativa: nessuna pretesa di rischio nullo; riduzione dichiarata e non compensabile.
+    "residual_risk_zero_allowed": False,
+    "risk_minimization_gate_required": True,
     # Soglia fondativa di revisione: distinta dal minimo MCDA,
     # che può causare astensione prima di selezionare un candidato.
     "score_threshold": 0.4,
@@ -106,6 +109,8 @@ def normalize(data):
         gates = require_obj(opt["gates"], GATES, p+".gates")
         gates = {k: enum(gates[k], STATES, p+".gates."+k) for k in GATES}
         risk = unit(opt["risk_level"], p+".risk_level", True)
+        if risk == 0:
+            raise ValidationError(p+".risk_level", "zero_residual_risk_forbidden")
         confidence = unit(opt["confidence"], p+".confidence", True)
         ev = opt["evidence"]
         if not isinstance(ev, list) or len(ev) > 30:
@@ -200,7 +205,7 @@ def decide(data):
         if state["priority"] == "CRITICAL": triggers.append("PRIORITY_CRITICAL")
         status = "APPROVAZIONE_UMANA_RICHIESTA" if triggers else "RACCOMANDAZIONE"
         reasons = ["Tutte le condizioni formali di ammissibilità dichiarate sono soddisfatte.",
-                   "Punteggio SAW massimo univoco e soglia minima raggiunta."]
+                   "Punteggio SAW massimo univoco e soglia minima raggiunta; minimizzazione del rischio dichiarata, non certificata."]
     else:
         status = "ASTENSIONE"
         if reason == "unknown_value": triggers = ["UNKNOWN_RATING"]; reasons = ["Valutazione ignota dopo i controlli formali.", "Nessuna classifica giustificata."]
@@ -214,7 +219,7 @@ def decide(data):
     actions = {
         "24h": ["Controllare le cause di astensione e raccogliere evidenze mancanti." if not selected
                 else "Presentare l'esito formale e le evidenze a un responsabile umano."],
-        "72h": ["Richiedere verifica indipendente delle valutazioni e ricalcolare se cambiano."],
+        "72h": ["Richiedere verifica indipendente delle valutazioni e delle mitigazioni del rischio residuo; ricalcolare se cambiano."],
         "7-30gg": ["Registrare risultati osservati, errori e proposta di revisione delle regole."]}
     if status != "RACCOMANDAZIONE":
         actions["24h"].append("Non procedere senza nuova valutazione e controllo umano.")
@@ -225,9 +230,11 @@ def decide(data):
         "diagnostic": diagnostic, "via_unica": via, "actions": actions,
         "non_fare": ["Non interpretare score/confidence come probabilità di successo.",
                      "Non scambiare le attestazioni fornite per una verifica effettiva del motore.",
-                     "Non automatizzare decisioni ad alto impatto o vincolanti."],
+                     "Non automatizzare decisioni ad alto impatto o vincolanti.",
+                     "Non dichiarare rischio residuo nullo né sostituirlo con una stima positiva fittizia."],
         "signals": ["Nuova evidenza o contraddizione", "Variazione di rischio, fattibilità o condizioni",
-                    "Esito osservato divergente dalle stime"],
+                    "Esito osservato divergente dalle stime",
+                    "Disponibile una mitigazione ulteriore o un’alternativa comparabile a rischio inferiore"],
         "metadata": {"algorithm_version": ALGORITHM_VERSION, "foundation_version": FOUNDATION_VERSION,
                      "software_version": __version__, "governance_version": GOVERNANCE_VERSION,
                      "scoring_version": VERSION, "timestamp": datetime.now(timezone.utc).isoformat(),

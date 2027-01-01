@@ -13,7 +13,7 @@ from .http import make_server
 def main():
     parser = argparse.ArgumentParser(prog="python -m pensai")
     parser.add_argument("--version", action="version", version=__version__)
-    parser.add_argument("--audit", default=os.environ.get("PENSAI_AUDIT", "pensai_mcda_02_audit.sqlite3"))
+    parser.add_argument("--audit", default=os.environ.get("PENSAI_AUDIT", "pensai_mcda_rc5_audit.sqlite3"))
     sub = parser.add_subparsers(dest="command", required=True)
     cli = sub.add_parser("decide")
     cli.add_argument("input", help="Percorso JSON, oppure - per stdin")

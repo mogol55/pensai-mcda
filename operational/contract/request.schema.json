@@ -192,6 +192,14 @@
                   "FAIL",
                   "UNKNOWN"
                 ]
+              },
+              "risk_minimization": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "UNKNOWN"
+                ],
+                "description": "Riduzione e valutazione del rischio residuo dichiarate; evidenza da revisione umana."
               }
             },
             "required": [
@@ -200,7 +208,8 @@
               "safety",
               "feasibility",
               "uncertainty",
-              "revisability"
+              "revisability",
+              "risk_minimization"
             ],
             "additionalProperties": false
           },
@@ -208,13 +217,14 @@
             "anyOf": [
               {
                 "type": "number",
-                "minimum": 0,
-                "maximum": 1
+                "maximum": 1,
+                "exclusiveMinimum": 0
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Rischio residuo dichiarato 0 < r <= 1; null = ignoto. Lo zero non è ammesso."
           },
           "confidence": {
             "anyOf": [

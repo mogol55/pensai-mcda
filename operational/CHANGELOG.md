@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0rc5 — candidato, 2027-01-01
+- Foundation 0.2, governance 0.2.2: rischio residuo non nullo e gate obbligatorio `risk_minimization`.
+- Contratti governati, UI locale e test aggiornati; scoring Python e Rust RC2 invariati.
+- Audit predefinito separato; nessuna migrazione o distribuzione automatica. RC4 congelato resta operativo nel proprio ambiente sperimentale.
+
 ## 0.2.0-rc2 — 2026-12-21
 - Conservati i sei sorgenti Foundation 0.1 originali, verificati tramite SHA-256.
 - Integrati gate ed evidence_gate originali, trigger di revisione umana e audit a catena.

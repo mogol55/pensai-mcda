@@ -7,4 +7,4 @@ if [[ ! -x "$PENSAI_RUST_BIN" ]]; then
   printf '%s\n' 'NO-GO: binario Rust mancante. Compilare e collaudare prima con bash collauda.sh.' >&2
   exit 2
 fi
-exec python3 -m pensai --audit "${PENSAI_AUDIT:-./pensai_mcda_rc4_audit.sqlite3}" serve --host 127.0.0.1 --port "${PENSAI_PORT:-8766}"
+exec python3 -m pensai --audit "${PENSAI_AUDIT:-./pensai_mcda_rc5_audit.sqlite3}" serve --host 127.0.0.1 --port "${PENSAI_PORT:-8766}"

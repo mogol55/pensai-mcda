@@ -99,7 +99,7 @@ class BridgeBoundaryTests(unittest.TestCase):
 @unittest.skipUnless(os.environ.get("PENSAI_RUST_BIN"),"richiede binario Rust compilato")
 class RealRustIntegration(unittest.TestCase):
     def test_real_rust_normal_tie_veto_unknown_review_and_empty(self):
-        for mode in ("normal","tie","veto","unknown","review","empty","all_excluded","threshold"):
+        for mode in ("normal","tie","veto","unknown","review","empty","all_excluded","threshold","risk_not_minimized","risk_unknown"):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as d:
                 r = fixture()
                 if mode=="tie": r["alternatives"][1]["values"]=copy.deepcopy(r["alternatives"][0]["values"])
@@ -110,6 +110,9 @@ class RealRustIntegration(unittest.TestCase):
                 if mode=="all_excluded":
                     for a in r["alternatives"]:a["gates"]["safety"]="UNKNOWN"
                 if mode=="threshold":r["policy"]["minimum_score"]=1
+                if mode=="risk_not_minimized":r["alternatives"][1]["gates"]["risk_minimization"]="FAIL"
+                if mode=="risk_unknown":
+                    for a in r["alternatives"]:a["risk_level"]=None
                 audit = Path(d)/"audit.sqlite3"
                 out = process(r,audit)
                 self.assertEqual(out["metadata"]["rust_verification"],"MATCHED")

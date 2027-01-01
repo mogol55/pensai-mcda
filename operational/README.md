@@ -1,6 +1,9 @@
-# PENSAI MCDA 0.2 RC4 — candidato di rilascio
+# PENSAI MCDA 0.2 RC5 — candidato di revisione del rischio residuo
 
-**NO-GO per l'uso operativo non validato.** Candidato separato dalla baseline congelata.
+**NO-GO per l'uso operativo non validato.** RC5 è un candidato separato dalla baseline RC4 congelata; non è compatibile automaticamente con Site Guardian, Studio, Connect e Hub.
+
+- [Regola del rischio residuo e condizioni di migrazione](RISK_RESIDUAL_RC5.md)
+- Rischio dichiarato: 0 < r ≤ 1 oppure null (ignoto). Gate obbligatorio `risk_minimization` non compensabile; il motore non certifica la minimizzazione.
 La governance Python resta l'autorità formale; il motore Rust RC2 effettua la verifica indipendente
 dello scoring. Il gate sicurezza è obbligatorio, non compensabile e non certifica la sicurezza reale.
 
