@@ -39,6 +39,9 @@ Il motore può restituire una raccomandazione provvisoria o un’astensione. Non
 
 ## Principi
 
+Proposta di revisione: [regola fondativa del rischio residuo](governance/RISK-RESIDUAL.md).
+Il [candidato RC5](https://github.com/mogol55/pensai-mcda/tree/candidate/rc5-rischio-residuo) è isolato; non sostituisce RC4 congelato e non autorizza migrazioni.
+
 - vincoli conformi, non conformi o ignoti;
 - violazioni non compensabili dal punteggio;
 - gestione esplicita dell’incertezza;
