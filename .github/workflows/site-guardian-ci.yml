@@ -1,0 +1,29 @@
+name: Site Guardian integrity
+on:
+  push:
+    paths:
+      - 'wordpress/site-guardian/**'
+      - '.github/workflows/site-guardian-ci.yml'
+  pull_request:
+    paths:
+      - 'wordpress/site-guardian/**'
+      - '.github/workflows/site-guardian-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: wordpress/site-guardian
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: sha256sum -c SHA256SUMS
+      - run: python3 tests/verify-package.py
+      - run: |
+          php --version
+          find pensai-link-guard -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l tests/test-antiregression.php
+          php tests/test-antiregression.php

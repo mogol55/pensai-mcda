@@ -1,0 +1,86 @@
+{
+  "schema": "pensai-site-public-reference-1",
+  "site": "https://pensai.eu",
+  "plugin_version": "3.0.0",
+  "baseline_id": "6f4b8957-6609-4bc3-89e9-30be5bf8c2dc",
+  "baseline_created_at": "2027-01-01T15:18:59+00:00",
+  "status": "COINCIDE_LOCALMENTE",
+  "baseline_sha256": "0c619212f1b32a0be494a39cfe08c8bb218ccc81b36aff025fb26ae210447a60",
+  "observed_sha256": "0c619212f1b32a0be494a39cfe08c8bb218ccc81b36aff025fb26ae210447a60",
+  "source": "Dashboard Site Guardian, comunicato dal titolare del sito",
+  "scope": "WORDPRESS_LOCAL_NO_HTTP_NO_RESTORE",
+  "inventory": {
+    "public_nonprotected_documents": 43,
+    "primary_menu_items_including_children": 18,
+    "plugin_components": 10,
+    "themes": 4,
+    "stored_references": 1,
+    "max_references": 8
+  },
+  "mandatory_checks": {
+    "browser_audit": true,
+    "browser_codice": true,
+    "browser_demo": true,
+    "browser_gate": true,
+    "browser_in_progetti": true,
+    "browser_menu": true,
+    "browser_senza_autocollegamento": true,
+    "contenuto_senza_link_locali_mancanti": true,
+    "cpu_configurazione": true,
+    "cpu_documentazione": true,
+    "menu_principale": true,
+    "menu_senza_oggetti_mancanti": true,
+    "pagina:contatti": true,
+    "pagina:demo": true,
+    "pagina:metodo": true,
+    "pagina:pensai-browser": true,
+    "pagina:progetti": true,
+    "pagina:progetti-2": true,
+    "pagina:risolvo-2": true,
+    "pagina:servizi-esterni-e-dati": true
+  },
+  "changes": {
+    "settings": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "documents": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "menu": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "plugins": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "themes": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "theme_code": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "checks": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    }
+  },
+  "total_changes": 0,
+  "plugin_zip_sha256": "2661c721dd5cf29cc664f79dde47cd1f2881a284d7f0b67f2a2629121d7bbe14",
+  "rc4_frozen_commit": "b0a36cf064c6aa9053db14c8f15e8e5838156aaa",
+  "baseline_export_independently_verified": false,
+  "backup_restore_independently_verified": false,
+  "risk_level": null,
+  "execution_authorized": false
+}
