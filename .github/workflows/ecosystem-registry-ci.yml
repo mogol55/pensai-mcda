@@ -1,0 +1,35 @@
+name: Ecosystem Registry integrity
+on:
+  push:
+    paths:
+      - 'wordpress/site-guardian-3.1/**'
+      - '.github/workflows/ecosystem-registry-ci.yml'
+  pull_request:
+    paths:
+      - 'wordpress/site-guardian-3.1/**'
+      - '.github/workflows/ecosystem-registry-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: wordpress/site-guardian-3.1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: sha256sum -c SHA256SUMS
+      - run: python3 tests/verify-package.py
+      - run: |
+          php --version
+          find pensai-link-guard tests -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/test-antiregression.php
+          php tests/test-registry.php
+          tmp="$(mktemp -d)"
+          cp -a pensai-link-guard "$tmp/"
+          printf ' ' >> "$tmp/pensai-link-guard/inc/ecosystem-registry.json"
+          php tests/test-registry.php "$tmp/pensai-link-guard" invalid
+          rm "$tmp/pensai-link-guard/inc/ecosystem-registry.json"
+          php tests/test-registry.php "$tmp/pensai-link-guard" invalid

@@ -1,0 +1,246 @@
+{
+  "schema": "pensai-ecosystem-registry-1",
+  "version": "1.0.0",
+  "observed_on": "2027-01-01",
+  "repository": "mogol55/pensai-mcda",
+  "scope": "PUBLIC_DOCUMENTARY_SNAPSHOT",
+  "records": [
+    {
+      "id": "rc4",
+      "group": "motore",
+      "name": "PENSAI MCDA RC4",
+      "branch": "security/rc4-candidate",
+      "commit": "b0a36cf064c6aa9053db14c8f15e8e5838156aaa",
+      "status": "CONGELATO",
+      "gate": "NON_ATTESTATO",
+      "note": "Unico motore decisionale di riferimento; nessuna autorizzazione automatica.",
+      "refs": []
+    },
+    {
+      "id": "rc5",
+      "group": "motore",
+      "name": "PENSAI MCDA RC5",
+      "branch": "candidate/rc5-rischio-residuo",
+      "commit": "599433a63023ced6d2027a12d6bf78a4835b006d",
+      "status": "CANDIDATO",
+      "gate": "APERTO",
+      "note": "Proposta di gate di minimizzazione del rischio residuo; non adottata. RC4 resta immutato.",
+      "refs": [
+        {
+          "kind": "pr",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": "consolidato",
+      "group": "prodotti",
+      "name": "PENSAI 0.2.2",
+      "branch": "main",
+      "commit": "7a7e50f29f4200343aff0fde56935d429333f426",
+      "status": "CONSOLIDATO",
+      "gate": "NON_ATTESTATO",
+      "note": "Studio, Connect, Hub e Hardening riuniti nel ramo principale; non equivale a certificazione.",
+      "refs": []
+    },
+    {
+      "id": "unificato",
+      "group": "prodotti",
+      "name": "PENSAI Unificato 1.0",
+      "branch": "freeze/1.0-2026-12-31",
+      "commit": "1138da465fb372f96c5ccef2e29704394762f4e0",
+      "status": "PILOTA",
+      "gate": "NON_ATTESTATO",
+      "note": "Pilota locale congelato; non dichiarato release di produzione.",
+      "refs": []
+    },
+    {
+      "id": "studio",
+      "group": "prodotti",
+      "name": "Studio 0.1",
+      "branch": "studio/0.1-rc4",
+      "commit": "c7818562c7b323ad5525fd03aa6382342ec1ad6b",
+      "status": "SPERIMENTALE",
+      "gate": "NON_ATTESTATO",
+      "note": "Interfaccia guidata sopra RC4; componente del consolidato 0.2.2.",
+      "refs": []
+    },
+    {
+      "id": "connect",
+      "group": "prodotti",
+      "name": "Connect 0.1",
+      "branch": "connect/0.1-rc4",
+      "commit": "d121ec991c0d7fa24849278aaf16d7b4a6b849ef",
+      "status": "SPERIMENTALE",
+      "gate": "NON_ATTESTATO",
+      "note": "Adattatori e archivio; componente del consolidato. PR storica in bozza, non attestazione.",
+      "refs": [
+        {
+          "kind": "pr",
+          "number": 4
+        }
+      ]
+    },
+    {
+      "id": "hub",
+      "group": "prodotti",
+      "name": "Hub 0.2",
+      "branch": "hub/0.2-rc4",
+      "commit": "d346c60d0a02f23fb4398099fb45f112e5ec2c22",
+      "status": "SPERIMENTALE",
+      "gate": "NON_ATTESTATO",
+      "note": "Adattatori, preflight procedurale e memoria minima; componente del consolidato.",
+      "refs": [
+        {
+          "kind": "pr",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "id": "hardening",
+      "group": "prodotti",
+      "name": "Hardening 0.2.1",
+      "branch": "hardening/0.2.1-rc4",
+      "commit": "1e2e631c04670c2b3c082c1b1d9908e77f65bf3a",
+      "status": "SPERIMENTALE",
+      "gate": "NON_ATTESTATO",
+      "note": "Controlli e regressioni sugli adattatori; componente del consolidato.",
+      "refs": [
+        {
+          "kind": "pr",
+          "number": 6
+        }
+      ]
+    },
+    {
+      "id": "sapiens",
+      "group": "conoscenza",
+      "name": "SAPIENS 1.1",
+      "branch": "sapiens/1.1-validation-rc4",
+      "commit": "f09f2b9326c80219ff16f419238b6f9230486d1e",
+      "status": "SPERIMENTALE",
+      "gate": "BLOCCATO",
+      "note": "Pubblicazione integrale del patrimonio non autorizzata; nessun contenuto storico incluso.",
+      "refs": []
+    },
+    {
+      "id": "logos",
+      "group": "conoscenza",
+      "name": "LOGOS 1.0",
+      "branch": "logos/1.0-experimental-rc4",
+      "commit": "315a3cc9cb1a8b343684e9149a1348cd92c91daa",
+      "status": "SPERIMENTALE",
+      "gate": "NON_ATTESTATO",
+      "note": "Terminologia consultiva; definizioni da revisionare, nessuna certificazione linguistica.",
+      "refs": []
+    },
+    {
+      "id": "logos_sts",
+      "group": "conoscenza",
+      "name": "LOGOS + STS 1.1",
+      "branch": "logos-sts/1.1-experimental-rc4",
+      "commit": "7c75028f3573a9c05a45339bdabc0e31aed3abba",
+      "status": "SPERIMENTALE",
+      "gate": "BLOCCATO",
+      "note": "Corpus con licenza non accertata; nessuna pubblicazione o importazione dei dati.",
+      "refs": []
+    },
+    {
+      "id": "governance",
+      "group": "governance",
+      "name": "GOVERNANCE 1.0",
+      "branch": "governance/1.0-experimental-rc4",
+      "commit": "559b0421c5bb6520ec3445aef6857edf4857f13e",
+      "status": "SPERIMENTALE",
+      "gate": "NON_ATTESTATO",
+      "note": "Registro consultivo; classificazione normativa non determinata.",
+      "refs": []
+    },
+    {
+      "id": "tra",
+      "group": "governance",
+      "name": "TRA 1.1",
+      "branch": "tra/1.1-experimental-rc4",
+      "commit": "a56f8b2a38a1256a939284886eb24e03688daa5d",
+      "status": "SPERIMENTALE",
+      "gate": "NON_ATTESTATO",
+      "note": "Profilo locale consultivo; nessuna promozione di gate o calcolo concorrente.",
+      "refs": []
+    },
+    {
+      "id": "navigator",
+      "group": "navigazione",
+      "name": "NAVIGATOR 1.0",
+      "branch": "navigator/1.0-experimental-rc4",
+      "commit": "3a7070f8401ba0f6e88f70ae7b764e8c458e6e96",
+      "status": "SPERIMENTALE",
+      "gate": "NON_ATTESTATO",
+      "note": "Laboratorio di ricerca documentale, distinto dal motore RC4.",
+      "refs": []
+    },
+    {
+      "id": "daily",
+      "group": "navigazione",
+      "name": "Navigator Daily 1.1",
+      "branch": "daily/1.1-rc4",
+      "commit": "0bb4d067f006d2a15c963abced284a278c7ae259",
+      "status": "SPERIMENTALE",
+      "gate": "NON_ATTESTATO",
+      "note": "Navigazione documentale desktop; progetto locale.",
+      "refs": []
+    },
+    {
+      "id": "browser3",
+      "group": "navigazione",
+      "name": "PENSAI Browser 1.0 Beta 3",
+      "branch": "browser-review/1.0-beta3-rc4",
+      "commit": "8685ae4eba524029ff192fad59bf7c48fb7909c6",
+      "status": "CANDIDATO",
+      "gate": "APERTO",
+      "note": "Audit riportato favorevole per il solo perimetro documentale; 70/70 probe offline. Limiti di riproduzione, non approvazione di rilascio.",
+      "refs": [
+        {
+          "kind": "pr",
+          "number": 18
+        },
+        {
+          "kind": "issue",
+          "number": 16
+        }
+      ]
+    },
+    {
+      "id": "browser4",
+      "group": "navigazione",
+      "name": "PENSAI Browser 1.0 Beta 4",
+      "branch": "browser-external/1.0-beta4-rc4",
+      "commit": "895e712465b684200fad98c3dde46b75cded36d6",
+      "status": "CANDIDATO",
+      "gate": "APERTO",
+      "note": "Candidato successivo: il precedente audit non si trasferisce. Necessario nuovo riesame indipendente e decisione umana.",
+      "refs": [
+        {
+          "kind": "issue",
+          "number": 16
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "group": "portale",
+      "name": "Site Guardian 3.0",
+      "branch": "release/site-guardian-3.0.0",
+      "commit": "57b5edfaff74fc4817130e550e9e52353b6ed9bc",
+      "status": "CONGELATO",
+      "gate": "NON_ATTESTATO",
+      "note": "Archivio del riferimento locale comunicato dal titolare e pacchetto con test offline; PR ancora in bozza. Non è verifica HTTP o certificazione.",
+      "refs": [
+        {
+          "kind": "pr",
+          "number": 19
+        }
+      ]
+    }
+  ]
+}
